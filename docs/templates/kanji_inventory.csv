@@ -1,0 +1,4 @@
+char,meaning_ko,korean_name,grade,jlpt,travel_use,travel_scene,priority,status,used_in_situations,candidate_words,memo
+水,물,물 수,小1,N5,TRUE,편의점/식당/표지판,1,used,conbini_drinks,"水,水道","기본 음료와 표지판에 바로 쓰임"
+茶,차 다,차 차/다,小2,N5,TRUE,편의점/카페/식당,1,used,conbini_drinks,"お茶,緑茶,紅茶","소1은 아니지만 여행에서 자주 봄"
+駅,역,역 역,小3,N5,TRUE,역/길찾기,1,unused,,"駅,駅前","여행 필수라 예외적으로 우선 후보"

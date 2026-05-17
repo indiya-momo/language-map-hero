@@ -1,0 +1,84 @@
+# AI Content Generation Prompt
+
+Use this prompt with another AI to draft Language Map content. After generation, review and edit the result before putting it into Google Sheets.
+
+```text
+일본어 학습 앱 "언어맵"의 콘텐츠 초안을 만들어줘.
+
+앱의 핵심은 단어 암기가 아니라, 한자를 중심으로 일본어 세계가 조금씩 열리는 탐험형 학습이야.
+
+이번 상황 주제:
+[여기에 상황 주제 입력]
+
+참고 inventory:
+[여기에 kanji_inventory와 word_inventory에서 status, priority, grade, jlpt, travel_use가 보이도록 붙여넣기]
+
+예시 상황:
+- 편의점 음료
+- 학교 생활
+- 식당 주문
+- 전철역
+- 집 안 물건
+
+콘텐츠 조건:
+- 상황 1개를 만든다.
+- 상황에는 4:3 비율 일러스트 1장이 들어간다고 가정한다.
+- 한자 카드는 2~3개만 만든다.
+- 단어 카드는 정확히 4개 만든다.
+- 한자와 단어는 쉬워야 한다. 우선순위는 `일본 초등학교 1학년 수준`, `JLPT N5`, `일본 여행에서 바로 쓰이는 말`이다.
+- 초등학교 2학년 이상 한자나 N4 단어도 쓸 수 있지만, 편의점/식당/역/숙소/길찾기처럼 여행자가 바로 만나는 말이어야 한다.
+- 단어는 JLPT N5~N4 중심으로 고른다.
+- 상황은 유치하거나 식상하면 안 된다. 실제 일본에서 자연스럽게 마주칠 수 있는 장면이어야 한다.
+- 상황 일러스트는 학습용 포스터처럼 설명적이면 안 된다. 한 장면을 훔쳐보는 느낌의 자연스러운 컷이어야 한다.
+- 너무 사전식 설명은 피한다.
+- 한국어 학습자가 직관적으로 이해할 수 있게 쓴다.
+- 캐릭터 대사는 짧고 귀엽게 쓴다.
+- 캐릭터 대사는 일본어 1~3줄, 한국어 번역 1~3줄로 제한한다.
+- 결과는 구글시트에 붙여넣기 쉬운 표 형태로 작성한다.
+
+필수 출력 1: situations 시트
+컬럼:
+id, title_ko, title_ja, description, image, kanji_1, kanji_2, kanji_3, selectable_1, selectable_2, selectable_3, selectable_4, dialogue_1_ja, dialogue_1_ko, dialogue_2_ja, dialogue_2_ko, dialogue_3_ja, dialogue_3_ko, dialogue_4_ja, dialogue_4_ko, dialogue_5_ja, dialogue_5_ko
+
+필수 출력 2: words 시트
+컬럼:
+id, word, reading, meaning, kanji, readingType, learningPoint, stars, jlpt, grade, tags, character_id, character_image, character_line_ja_1, character_line_ja_2, character_line_ja_3, character_line_ko_1, character_line_ko_2, character_line_ko_3
+
+필수 출력 3: kanji 시트
+컬럼:
+char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kunyomi, note, stars, jlpt, grade, tags, connected_word_ids, character_id, character_image, character_line_ja_1, character_line_ja_2, character_line_ja_3, character_line_ko_1, character_line_ko_2, character_line_ko_3
+
+작성 규칙:
+- inventory가 제공되면 inventory 안에서 먼저 고른다.
+- status가 `unused`인 항목을 우선 사용한다.
+- priority가 `1` 또는 `2`인 항목을 우선 사용한다.
+- status가 `used`인 항목은 새 상황의 메인 선택지로 반복하지 않는다. 단, 연결 설명이나 비교 대상으로 짧게 언급할 수는 있다.
+- id는 영어 소문자와 언더스코어만 사용한다.
+- words.id는 `w_`로 시작한다.
+- situations.selectable_1~4에는 words.id를 넣는다.
+- kanji.connected_word_ids에는 연결되는 words.id를 쉼표로 넣는다.
+- words.kanji에는 단어를 구성하는 한자를 쉼표로 넣는다. 예: 緑,茶
+- readingType은 음독 중심이면 `on`, 훈독 중심이면 `kun`으로 쓴다.
+- character_image는 일단 `/images/characters/cat_food.png`를 사용한다.
+- image는 일단 `/images/situations/[상황id].png` 형태로 제안한다.
+
+마지막에 검수 메모를 따로 써줘:
+- 너무 어려울 수 있는 단어
+- JLPT/학년 확인이 필요한 항목
+- 일본 여행에서 바로 쓰이지 않거나 초급자에게 덜 중요한 항목
+- 상황이 유치하거나 식상해 보일 수 있는 지점
+- 앱 분위기에 맞게 더 귀엽게 고칠 수 있는 대사
+- 이번 초안에 사용한 inventory 항목
+- status를 `drafted` 또는 `review`로 바꿔야 할 항목
+```
+
+## Review Checklist
+
+- Does the situation have 2 to 3 kanji?
+- Does the situation have exactly 4 words?
+- Are the kanji and words either first-grade/N5 level or immediately useful for travel in Japan?
+- Does the situation feel natural rather than childish, textbook-like, or generic?
+- Are the word ids used consistently across `situations`, `words`, and `kanji`?
+- Are the explanations short enough for a mobile card?
+- Are character lines short and easy to understand?
+- Are all image paths public paths beginning with `/images/`?

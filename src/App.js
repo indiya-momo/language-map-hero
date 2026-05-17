@@ -183,7 +183,8 @@ const INITIAL_SITUATIONS = [
     description: "고양이가 음료 코너에서 무엇을 살지 고르는 장면",
     thumbnail: "",
     image: "",
-    wordIds: ["w_gyunyu", "w_ryokucha"],
+    kanjiIds: ["水", "茶"],
+    wordIds: ["w_mizu", "w_gyunyu", "w_ryokucha", "w_kocha"],
     dialogues: [
       { ja: "水？", ko: "물?" },
       { ja: "...お茶？", ko: "...차?" },
@@ -278,6 +279,7 @@ function normalizeWord(row) {
 }
 
 function normalizeSituation(row) {
+  const kanjiIds = [row.kanji_1, row.kanji_2, row.kanji_3].filter(Boolean);
   const wordIds = [
     row.selectable_1,
     row.selectable_2,
@@ -298,6 +300,7 @@ function normalizeSituation(row) {
     description: row.description || "",
     thumbnail: row.image || "",
     image: row.image || "",
+    kanjiIds,
     wordIds,
     dialogues,
   };
@@ -308,10 +311,30 @@ function normalizeKanji(rows) {
     if (!row.char) return acc;
     acc[row.char] = {
       meaning: row.meaning_ko || "",
+      koreanName: row.korean_name || row.meaning_ko || "",
+      radical: row.radical || "",
+      radicalMeaning: row.radical_meaning || "",
+      structure: row.structure || "",
       onyomi: row.onyomi || "",
       kunyomi: row.kunyomi || "",
       note: row.note || "",
+      stars: Number(row.stars || 0),
+      jlpt: row.jlpt || "",
+      grade: row.grade || "",
+      tags: splitList(row.tags),
       connectedWordIds: splitList(row.connected_word_ids),
+      characterId: row.character_id || "",
+      characterImage: row.character_image || "",
+      characterLinesJa: [
+        row.character_line_ja_1,
+        row.character_line_ja_2,
+        row.character_line_ja_3,
+      ].filter(Boolean),
+      characterLinesKo: [
+        row.character_line_ko_1,
+        row.character_line_ko_2,
+        row.character_line_ko_3,
+      ].filter(Boolean),
     };
     return acc;
   }, {});
@@ -781,6 +804,7 @@ function WordScreen({
   const [selectedSituation, setSelectedSituation] = useState(null);
   const [selectedWord, setSelectedWord] = useState(null);
   const [selectedKanji, setSelectedKanji] = useState(null);
+  const [learnedKanji, setLearnedKanji] = useState(new Set());
 
   function openSituation(sit) {
     setSelectedSituation(sit);
@@ -894,7 +918,11 @@ function WordScreen({
     if (!selectedSituation) return null;
     const sceneWords = selectedSituation.wordIds
       .map((id) => words.find((w) => w.id === id))
-      .filter(Boolean);
+      .filter(Boolean)
+      .slice(0, 4);
+    const sceneKanji = (selectedSituation.kanjiIds || [])
+      .filter(Boolean)
+      .slice(0, 3);
     return (
       <div
         className="situation-screen"
@@ -956,14 +984,7 @@ function WordScreen({
           <div>
             <div
               style={{
-                height: 30,
-                width: 210,
-                border: `4px solid ${C.gold}`,
-                borderRadius: 3,
-                marginBottom: 14,
-                display: "flex",
-                alignItems: "center",
-                paddingLeft: 12,
+                marginBottom: 10,
                 color: C.gold,
                 fontSize: 16,
                 fontWeight: 800,
@@ -975,12 +996,11 @@ function WordScreen({
               className="situation-card-grid situation-kanji-grid"
               style={{
                 display: "grid",
+                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
                 gap: 18,
               }}
             >
-              {["水", "茶"].map((k) => {
-                const info = kanjiInfo[k] || {};
-                const yomi = info.kunyomi || kataToHira(info.onyomi || "");
+              {sceneKanji.map((k) => {
                 return (
                   <button
                     key={k}
@@ -988,44 +1008,24 @@ function WordScreen({
                     onClick={() => openKanji(k)}
                     style={{
                       borderRadius: 16,
-                      background: C.panel,
-                      border: `2px solid ${C.border}`,
+                      background: "#f0e6c8",
+                      border: "2px solid #f0e6c8",
                       textAlign: "left",
                       cursor: "pointer",
                       boxShadow: "0 10px 22px rgba(40,32,18,0.08)",
                     }}
                   >
-                    <div
+                    <span
+                      className="situation-kanji-char"
                       style={{
-                        fontSize: 13,
-                        color: k === "水" ? C.kunColor : C.onColor,
+                        lineHeight: 1,
+                        color: C.gold,
+                        fontFamily: "'Noto Serif JP', serif",
+                        fontWeight: 800,
                       }}
                     >
-                      {yomi}
-                    </div>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "baseline",
-                        gap: 18,
-                        marginTop: 2,
-                      }}
-                    >
-                      <span
-                        className="situation-kanji-char"
-                        style={{
-                          lineHeight: 1,
-                          color: C.gold,
-                          fontFamily: "'Noto Serif JP', serif",
-                          fontWeight: 800,
-                        }}
-                      >
-                        {k}
-                      </span>
-                      <span style={{ fontSize: 16, color: C.text }}>
-                        {info.meaning || ""}
-                      </span>
-                    </div>
+                      {k}
+                    </span>
                   </button>
                 );
               })}
@@ -1035,14 +1035,7 @@ function WordScreen({
           <div>
             <div
               style={{
-                height: 30,
-                width: 210,
-                border: `4px solid ${C.gold}`,
-                borderRadius: 3,
-                marginBottom: 14,
-                display: "flex",
-                alignItems: "center",
-                paddingLeft: 12,
+                marginBottom: 10,
                 color: C.gold,
                 fontSize: 16,
                 fontWeight: 800,
@@ -1122,34 +1115,465 @@ function WordScreen({
       onyomi: "",
       kunyomi: "",
     };
-    const related = words.filter((w) => w.kanji.includes(selectedKanji));
+    const relatedIds = info.connectedWordIds || [];
+    const related =
+      relatedIds.length > 0
+        ? relatedIds.map((id) => words.find((w) => w.id === id)).filter(Boolean)
+        : words.filter((w) => w.kanji.includes(selectedKanji));
+    const exampleWords = related.slice(0, 2);
+    const kunyomiReading = info.kunyomi || "";
+    const kunExamples = exampleWords.filter(
+      (word) => kunyomiReading && word.reading.includes(kunyomiReading)
+    );
+    const onExamples = exampleWords.filter((word) => !kunExamples.includes(word));
+    const isKanjiLearned = learnedKanji.has(selectedKanji);
+    const handleKanjiQuestionClick = () => {
+      setLearnedKanji((prev) => new Set([...prev, selectedKanji]));
+    };
+    const kanjiMetaRows = [
+      {
+        key: "stars",
+        items: info.stars ? ["★".repeat(info.stars)] : [],
+      },
+      {
+        key: "level",
+        items: [info.jlpt ? `JLPT ${info.jlpt}` : null].filter(Boolean),
+      },
+      {
+        key: "grade",
+        items: [info.grade || null].filter(Boolean),
+      },
+      {
+        key: "tags",
+        items: (info.tags || []).map((tag) => `#${tag}`),
+      },
+    ].filter((row) => row.items.length > 0);
+    const badge = (label, color) => (
+      <span
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: 18,
+          height: 18,
+          borderRadius: "50%",
+          background: `${color}cc`,
+          color: "#fff",
+          fontSize: 10,
+          fontWeight: 800,
+          marginRight: 5,
+        }}
+      >
+        {label}
+      </span>
+    );
+    const softBadge = (label, color) => (
+      <span
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          borderRadius: 999,
+          background: "transparent",
+          color,
+          fontSize: 10,
+          fontWeight: 900,
+          padding: 0,
+          flexShrink: 0,
+        }}
+      >
+        {label}
+      </span>
+    );
+    const exampleWordCard = (word) => (
+      <button
+        key={word.id}
+        onClick={() => openWordById(word.id)}
+        style={{
+          width: "100%",
+          textAlign: "left",
+          padding: "10px 12px",
+          borderRadius: 12,
+          background: C.panel,
+          border: `1px solid ${C.border}`,
+          cursor: "pointer",
+          marginTop: 8,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 13,
+            color: C.onColor,
+            marginBottom: 4,
+            fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
+          }}
+        >
+          {word.reading}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            justifyContent: "space-between",
+            gap: 8,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 24,
+              color: C.gold,
+              fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
+              fontWeight: 800,
+            }}
+          >
+            {word.word}
+          </span>
+          <span style={{ fontSize: 14, color: C.text }}>{word.meaning}</span>
+        </div>
+      </button>
+    );
     return (
       <div
         style={{
-          maxWidth: 720,
+          maxWidth: 440,
           margin: "0 auto",
-          display: "flex",
-          flexDirection: "column",
-          gap: 12,
         }}
       >
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <div style={{ fontSize: 44 }}>
-            <BrickChar ch={selectedKanji} isBrown={true} size={88} />
+        <div
+          style={{
+            background: C.panel,
+            border: `1px solid ${C.border}`,
+            borderRadius: 18,
+            padding: "24px 20px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              gap: 14,
+              alignItems: "flex-start",
+              marginBottom: 18,
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 12,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 72,
+                    color: C.text,
+                    fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
+                    fontWeight: 800,
+                    lineHeight: 1,
+                  }}
+                >
+                  {selectedKanji}
+                </span>
+              </div>
+            </div>
+
+            {kanjiMetaRows.length > 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-end",
+                  gap: 2,
+                  maxWidth: 160,
+                }}
+              >
+                {kanjiMetaRows.map((row) => (
+                  <div key={row.key} style={{ display: "flex", gap: 5 }}>
+                    {row.items.map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        title="추후 이 카테고리로 모아보기"
+                        style={{
+                          border: "none",
+                          background: "transparent",
+                          color: chip.startsWith("★") ? `${C.gold}aa` : C.textMuted,
+                          fontSize: chip.startsWith("★") ? 13 : 11,
+                          fontWeight: 800,
+                          padding: "1px 4px",
+                          whiteSpace: "nowrap",
+                          cursor: "pointer",
+                        }}
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
-          <div>
-            <div style={{ fontSize: 18, color: C.gold }}>{selectedKanji}</div>
-            <div style={{ fontSize: 13, color: C.textMuted }}>
-              {info.meaning}
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 10,
+            }}
+          >
+            <div
+              style={{
+                background: "transparent",
+                borderRadius: 12,
+                padding: "2px 0",
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
+              {softBadge("부수", C.textMuted)}
+              <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+                <span style={{ fontSize: 18, color: C.textDim, fontWeight: 800 }}>
+                  {info.radical || "-"}
+                </span>
+                <span style={{ fontSize: 12, color: C.textMuted }}>
+                  {info.radicalMeaning || ""}
+                </span>
+              </div>
             </div>
-            <div style={{ marginTop: 6, fontSize: 12, color: C.onColor }}>
-              音: {kataToHira(info.onyomi || "")}
-            </div>
-            <div style={{ fontSize: 12, color: C.kunColor }}>
-              訓: {info.kunyomi || ""}
+
+            <div
+              style={{
+                background: "transparent",
+                borderRadius: 12,
+                padding: "2px 0",
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
+              {softBadge("한", C.textMuted)}
+              <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+                <span
+                  style={{
+                    fontSize: 18,
+                    color: C.textDim,
+                    fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
+                    fontWeight: 800,
+                  }}
+                >
+                  {selectedKanji}
+                </span>
+                <span style={{ fontSize: 12, color: C.textMuted }}>
+                  {info.koreanName || info.meaning || "-"}
+                </span>
+              </div>
             </div>
           </div>
-          <div style={{ marginLeft: "auto" }}>
+
+          <div
+            style={{
+              marginTop: 14,
+            }}
+          >
+            <div
+              style={{
+                background: C.cardInset,
+                borderRadius: 10,
+                padding: "12px 14px",
+                fontSize: 13,
+                color: C.textDim,
+                lineHeight: 1.8,
+              }}
+            >
+              {info.structure && (
+                <div style={{ color: C.text, marginBottom: 8 }}>
+                  {info.structure}
+                </div>
+              )}
+              <div>{info.note || `${selectedKanji}가 들어간 단어를 살펴본다.`}</div>
+            </div>
+          </div>
+
+          <div
+            style={{
+              marginTop: 14,
+            }}
+          >
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <div>
+                <div
+                  style={{
+                    background: `${C.onColor}14`,
+                    borderRadius: 10,
+                    padding: 8,
+                  }}
+                >
+                  <div
+                    style={{
+                      color: C.onColor,
+                      fontSize: 13,
+                      padding: "2px 4px",
+                    }}
+                  >
+                    {badge("음", C.onColor)}
+                    {kataToHira(info.onyomi || "") || "-"}
+                  </div>
+                  {onExamples.map(exampleWordCard)}
+                </div>
+              </div>
+              <div>
+                <div
+                  style={{
+                    background: `${C.kunColor}14`,
+                    borderRadius: 10,
+                    padding: 8,
+                  }}
+                >
+                  <div
+                    style={{
+                      color: C.kunColor,
+                      fontSize: 13,
+                      padding: "2px 4px",
+                    }}
+                  >
+                    {badge("훈", C.kunColor)}
+                    {info.kunyomi || "-"}
+                  </div>
+                  {kunExamples.map(exampleWordCard)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={handleKanjiQuestionClick}
+            style={{
+              width: "100%",
+              marginTop: 16,
+              minHeight: isKanjiLearned ? 260 : 216,
+              borderRadius: 18,
+              background: isKanjiLearned ? "#ffffff" : C.brownDark,
+              border: "none",
+              padding: isKanjiLearned ? "24px 12px" : "64px 12px",
+              color: C.gold,
+              fontSize: isKanjiLearned ? 13 : 22,
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            {isKanjiLearned ? (
+              <span
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                gap: 18,
+                width: "100%",
+                minHeight: 210,
+              }}
+            >
+              <span
+                style={{
+                  width: 180,
+                  height: 180,
+                  borderRadius: 18,
+                  background: C.panel,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  overflow: "hidden",
+                  flexShrink: 0,
+                }}
+              >
+                {info.characterImage ? (
+                  <img
+                    src={info.characterImage}
+                    alt={info.characterId || "character"}
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                ) : (
+                  "🐱"
+                )}
+              </span>
+              <span
+                style={{
+                  position: "relative",
+                  flex: 1,
+                  background: C.panel,
+                  border: `1.5px solid ${C.textMuted}88`,
+                  borderRadius: 28,
+                  padding: "18px 20px",
+                  color: C.text,
+                  lineHeight: 1.5,
+                  textAlign: "left",
+                  boxShadow: "0 6px 16px rgba(40,32,18,0.08)",
+                }}
+              >
+                <span
+                  style={{
+                    position: "absolute",
+                    left: -16,
+                    top: 34,
+                    width: 30,
+                    height: 30,
+                    background: C.panel,
+                    borderLeft: `1.5px solid ${C.textMuted}88`,
+                    borderBottom: `1.5px solid ${C.textMuted}88`,
+                    transform: "rotate(45deg)",
+                    borderRadius: "0 0 0 4px",
+                  }}
+                />
+                <span
+                  style={{
+                    position: "absolute",
+                    left: -2,
+                    top: 30,
+                    width: 14,
+                    height: 40,
+                    background: C.panel,
+                    zIndex: 1,
+                  }}
+                />
+                <span style={{ position: "relative", zIndex: 2, display: "block" }}>
+                  {(info.characterLinesJa?.length || info.characterLinesKo?.length) ? (
+                    <>
+                      {info.characterLinesJa?.map((line) => (
+                        <div
+                          key={`kanji-ja-${line}`}
+                          style={{
+                            fontFamily: "'Noto Serif JP', serif",
+                            fontSize: 16,
+                            fontWeight: 800,
+                          }}
+                        >
+                          {line}
+                        </div>
+                      ))}
+                      {info.characterLinesKo?.length > 0 && (
+                        <div style={{ marginTop: 6, color: C.textMuted, fontSize: 12 }}>
+                          {info.characterLinesKo.map((line) => (
+                            <div key={`kanji-ko-${line}`}>{line}</div>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <>좋아. {selectedKanji}가 MAP에 추가됐어.</>
+                  )}
+                </span>
+              </span>
+            </span>
+            ) : (
+              "?"
+            )}
+          </button>
+
+          <div style={{ marginTop: 12, textAlign: "center" }}>
             <button
               onClick={() => {
                 setSelectedKanji(null);
@@ -1162,45 +1586,8 @@ function WordScreen({
                 cursor: "pointer",
               }}
             >
-              ← 닫기
+              ← 돌아가기
             </button>
-          </div>
-        </div>
-
-        <div>
-          <div
-            style={{
-              fontSize: 13,
-              color: C.text,
-              fontWeight: 700,
-              marginBottom: 8,
-            }}
-          >
-            이 한자가 들어간 단어
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            {related.map((rw) => (
-              <button
-                key={rw.id}
-                onClick={() => openWordById(rw.id)}
-                style={{
-                  textAlign: "left",
-                  padding: 10,
-                  borderRadius: 8,
-                  background: C.panel,
-                  border: `1px solid ${C.border}`,
-                  cursor: "pointer",
-                }}
-              >
-                <div style={{ fontSize: 14, color: C.text }}>
-                  {rw.word}{" "}
-                  <small style={{ color: C.textMuted }}>{rw.reading}</small>
-                </div>
-                <div style={{ fontSize: 12, color: C.textMuted }}>
-                  {rw.meaning}
-                </div>
-              </button>
-            ))}
           </div>
         </div>
       </div>
@@ -1881,12 +2268,14 @@ export default function App() {
         }
         .situation-image-card {
           width: 100%;
-          min-height: 42vh;
-          max-height: 430px;
+          aspect-ratio: 4 / 3;
+          min-height: 0;
+          max-height: none;
           border-radius: 0 0 22px 22px;
         }
         .situation-image-placeholder {
-          min-height: 42vh;
+          min-height: 0;
+          height: 100%;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -1909,11 +2298,15 @@ export default function App() {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .situation-kanji-card {
-          min-height: 78px;
+          aspect-ratio: 1 / 1;
+          min-height: 0;
           padding: 12px 14px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
         .situation-kanji-char {
-          font-size: 34px;
+          font-size: 42px;
         }
         .situation-word-card {
           min-height: 94px;
@@ -1927,13 +2320,12 @@ export default function App() {
             max-width: 1040px;
             grid-template-columns: minmax(360px, 480px) minmax(360px, 1fr);
             gap: 28px;
-            align-items: stretch;
-            min-height: calc(100vh - 110px);
+            align-items: start;
             padding-bottom: 0;
           }
           .situation-image-card,
           .situation-image-placeholder {
-            min-height: calc(100vh - 120px);
+            min-height: 0;
           }
           .situation-content {
             justify-content: flex-end;
@@ -1943,10 +2335,10 @@ export default function App() {
             grid-template-columns: repeat(2, minmax(180px, 240px));
           }
           .situation-kanji-grid {
-            grid-template-columns: repeat(2, minmax(180px, 240px));
+            grid-template-columns: repeat(3, minmax(110px, 150px));
           }
           .situation-kanji-card {
-            min-height: 110px;
+            min-height: 0;
             padding: 16px 20px;
           }
           .situation-kanji-char {
@@ -1963,7 +2355,7 @@ export default function App() {
         @media (max-width: 420px) {
           .situation-image-card,
           .situation-image-placeholder {
-            min-height: 40vh;
+            min-height: 0;
           }
         }
       `}</style>
