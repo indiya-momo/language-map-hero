@@ -1,0 +1,14 @@
+[
+  {
+    "id": "conbini_drinks",
+    "title_ko": "편의점",
+    "title_ja": "コンビニ",
+    "image": "/images/situations/conbini_cat.png",
+    "selectable_1": "w_gyunyu",
+    "selectable_2": "w_ryokucha",
+    "dialogue_1_ja": "水？",
+    "dialogue_1_ko": "물?",
+    "dialogue_2_ja": "…お茶？",
+    "dialogue_2_ko": "…차?"
+  }
+]

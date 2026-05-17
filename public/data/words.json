@@ -1,0 +1,37 @@
+[
+  {
+    "id": "w_gyunyu",
+    "word": "牛乳",
+    "reading": "ぎゅうにゅう",
+    "meaning": "우유",
+    "kanji": "牛,乳"
+  },
+  {
+    "id": "w_ryokucha",
+    "word": "緑茶",
+    "reading": "りょくちゃ",
+    "meaning": "녹차",
+    "kanji": "緑,茶"
+  },
+  {
+    "id": "w_kocha",
+    "word": "紅茶",
+    "reading": "こうちゃ",
+    "meaning": "홍차",
+    "kanji": "紅,茶"
+  },
+  {
+    "id": "w_ocha",
+    "word": "お茶",
+    "reading": "おちゃ",
+    "meaning": "차(茶)",
+    "kanji": "茶"
+  },
+  {
+    "id": "w_mizu",
+    "word": "水",
+    "reading": "みず",
+    "meaning": "물",
+    "kanji": "水"
+  }
+]

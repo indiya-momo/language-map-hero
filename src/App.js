@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 
 // ─────────────────────────────────────────────
 // DATA
@@ -15,6 +15,11 @@ const INITIAL_KANJI_INFO = {
   山: { meaning: "메 산", onyomi: "サン", kunyomi: "やま" },
   火: { meaning: "불 화", onyomi: "カ", kunyomi: "ひ" },
   水: { meaning: "물 수", onyomi: "スイ", kunyomi: "みず" },
+  牛: { meaning: "소 우", onyomi: "ギュウ", kunyomi: "うし" },
+  乳: { meaning: "젖 유", onyomi: "ニュウ", kunyomi: "ちち" },
+  緑: { meaning: "초록 록", onyomi: "リョク", kunyomi: "みどり" },
+  茶: { meaning: "차 다", onyomi: "チャ", kunyomi: "" },
+  紅: { meaning: "붉을 홍", onyomi: "コウ", kunyomi: "べに" },
   人: { meaning: "사람 인", onyomi: "ジン", kunyomi: "ひと" },
   口: { meaning: "입 구", onyomi: "コウ", kunyomi: "くち" },
   手: { meaning: "손 수", onyomi: "シュ", kunyomi: "て" },
@@ -112,29 +117,120 @@ const INITIAL_WORDS = [
     readingType: "kun",
     desc: "손과 발을 함께 이르는 말.",
   },
+  {
+    id: "w_gyunyu",
+    word: "牛乳",
+    reading: "ぎゅうにゅう",
+    meaning: "우유",
+    kanji: ["牛", "乳"],
+    readingType: "on",
+    breakdown: "牛(ぎゅう) + 乳(にゅう)",
+    learningPoint: "牛乳는 한 글자씩 따로 해석하기보다 ぎゅうにゅう로 통째로 외우는 고정 단어.",
+    characterLine: "...맛있어. 6점.",
+    exampleJa: "牛乳を買います。",
+    exampleKo: "우유를 삽니다.",
+    desc: "편의점 음료 코너에서 자주 보는 기본 단어.",
+  },
+  {
+    id: "w_ryokucha",
+    word: "緑茶",
+    reading: "りょくちゃ",
+    meaning: "녹차",
+    kanji: ["緑", "茶"],
+    readingType: "on",
+    breakdown: "緑(りょく) + 茶(ちゃ)",
+    learningPoint: "茶가 들어간 단어들은 お茶, 紅茶처럼 차 종류로 확장된다.",
+    characterLine: "お茶、買う。緑茶。",
+    exampleJa: "緑茶をください。",
+    exampleKo: "녹차 주세요.",
+    desc: "緑은 초록, 茶는 차. 둘이 합쳐 녹차.",
+  },
+  {
+    id: "w_kocha",
+    word: "紅茶",
+    reading: "こうちゃ",
+    meaning: "홍차",
+    kanji: ["紅", "茶"],
+    readingType: "on",
+    breakdown: "紅(こう) + 茶(ちゃ)",
+    learningPoint: "緑茶와 같은 茶 계열 단어. 앞 글자가 차 종류를 바꾼다.",
+    characterLine: "...お茶?",
+    exampleJa: "紅茶もあります。",
+    exampleKo: "홍차도 있어요.",
+    desc: "紅은 붉은색, 茶는 차. 둘이 합쳐 홍차.",
+  },
+  {
+    id: "w_ocha",
+    word: "お茶",
+    reading: "おちゃ",
+    meaning: "차",
+    kanji: ["茶"],
+    readingType: "on",
+    breakdown: "お + 茶(ちゃ)",
+    learningPoint: "일상에서는 茶 앞에 お를 붙여 お茶라고 자주 말한다.",
+    characterLine: "...お茶?",
+    exampleJa: "お茶を飲みます。",
+    exampleKo: "차를 마십니다.",
+    desc: "차를 부드럽게 말하는 기본 표현.",
+  },
+];
+
+const INITIAL_SITUATIONS = [
+  {
+    id: "conbini_drinks",
+    title: "편의점 음료",
+    titleJa: "コンビニの飲み物",
+    description: "고양이가 음료 코너에서 무엇을 살지 고르는 장면",
+    thumbnail: "",
+    image: "",
+    wordIds: ["w_gyunyu", "w_ryokucha"],
+    dialogues: [
+      { ja: "水？", ko: "물?" },
+      { ja: "...お茶？", ko: "...차?" },
+      { ja: "牛乳は...今はいい。", ko: "우유는... 지금은 됐어." },
+      { ja: "お茶、買う。緑茶。", ko: "차, 살래. 녹차." },
+      { ja: "...美味しい。6点。", ko: "...맛있어. 6점." },
+    ],
+  },
+  {
+    id: "school",
+    title: "学校",
+    thumbnail: "",
+    image: "",
+    wordIds: ["w1", "w2", "w4"],
+  },
+  {
+    id: "home",
+    title: "家の中",
+    thumbnail: "",
+    image: "",
+    wordIds: ["w8", "w10"],
+  },
 ];
 
 // ─────────────────────────────────────────────
 // 색상
 // ─────────────────────────────────────────────
 const C = {
-  bg: "#0f0e0b",
-  panel: "#161410",
-  border: "#2a2820",
-  gold: "#c6a84b",
-  goldLight: "#e8d080",
+  bg: "#f5f3ee",
+  panel: "#ffffff",
+  border: "#ddd8cc",
+  gold: "#8a6d22",
+  goldLight: "#a8842a",
   brown: "#7a5c2e",
-  brownDark: "#3d2e14",
-  brownLight: "#b8864a",
-  gray: "#2e2c26",
-  grayMid: "#3a3830",
-  grayLight: "#5a5648",
-  text: "#e8e4d9",
-  textDim: "#8a8472",
-  textMuted: "#4a4838",
-  green: "#4a7a5a",
-  onColor: "#ff7070",
-  kunColor: "#70aaff",
+  brownDark: "#ebe4d4",
+  brownLight: "#9a7b3a",
+  gray: "#eceae4",
+  grayMid: "#d8d4cc",
+  grayLight: "#6a665c",
+  text: "#1c1a16",
+  textDim: "#5a5648",
+  textMuted: "#8a8472",
+  green: "#3d7a52",
+  onColor: "#c53030",
+  kunColor: "#2563eb",
+  cardInset: "#f0ece4",
+  illoBg: "#e8e6e0",
 };
 
 // ─────────────────────────────────────────────
@@ -152,6 +248,63 @@ function getReadingColor(type) {
   return C.goldLight;
 }
 
+function splitList(value = "") {
+  if (Array.isArray(value)) return value;
+  return String(value)
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function normalizeWord(row) {
+  return {
+    ...row,
+    kanji: splitList(row.kanji),
+    readingType: row.readingType || "on",
+    desc: row.desc || `${row.word}는 ${row.meaning}을 뜻하는 단어.`,
+  };
+}
+
+function normalizeSituation(row) {
+  const wordIds = [
+    row.selectable_1,
+    row.selectable_2,
+    row.selectable_3,
+    row.selectable_4,
+  ].filter(Boolean);
+  const dialogues = [1, 2, 3, 4, 5]
+    .map((i) => ({
+      ja: row[`dialogue_${i}_ja`],
+      ko: row[`dialogue_${i}_ko`],
+    }))
+    .filter((line) => line.ja || line.ko);
+
+  return {
+    id: row.id,
+    title: row.title_ko,
+    titleJa: row.title_ja,
+    description: row.description || "",
+    thumbnail: row.image || "",
+    image: row.image || "",
+    wordIds,
+    dialogues,
+  };
+}
+
+function normalizeKanji(rows) {
+  return rows.reduce((acc, row) => {
+    if (!row.char) return acc;
+    acc[row.char] = {
+      meaning: row.meaning_ko || "",
+      onyomi: row.onyomi || "",
+      kunyomi: row.kunyomi || "",
+      note: row.note || "",
+      connectedWordIds: splitList(row.connected_word_ids),
+    };
+    return acc;
+  }, {});
+}
+
 // ─────────────────────────────────────────────
 // 벽돌 한자 셀
 // ─────────────────────────────────────────────
@@ -165,7 +318,7 @@ function BrickChar({ ch, isBrown, size = 40 }) {
         flexShrink: 0,
         background: isBrown
           ? `linear-gradient(145deg, ${C.brownLight}, ${C.brown})`
-          : `linear-gradient(145deg, #2a2820, ${C.grayMid})`,
+          : `linear-gradient(145deg, ${C.gray}, ${C.grayMid})`,
         border: isBrown
           ? `1.5px solid ${C.goldLight}66`
           : `1.5px solid ${C.grayLight}33`,
@@ -608,6 +761,7 @@ function WordScreen({
   onLearn,
   words,
   setWords,
+  situations,
   kanjiInfo,
   setKanjiInfo,
 }) {
@@ -615,31 +769,6 @@ function WordScreen({
   const [selectedSituation, setSelectedSituation] = useState(null);
   const [selectedWord, setSelectedWord] = useState(null);
   const [selectedKanji, setSelectedKanji] = useState(null);
-
-  // SAMPLE SITUATIONS: 실제 앱 데이터로 교체하세요.
-  const SITUATIONS = [
-    {
-      id: "s1",
-      title: "駅のホーム",
-      thumbnail: "",
-      image: "",
-      wordIds: ["w6", "w5"],
-    },
-    {
-      id: "s2",
-      title: "学校",
-      thumbnail: "",
-      image: "",
-      wordIds: ["w1", "w2", "w4"],
-    },
-    {
-      id: "s3",
-      title: "家の中",
-      thumbnail: "",
-      image: "",
-      wordIds: ["w8", "w10"],
-    },
-  ];
 
   function openSituation(sit) {
     setSelectedSituation(sit);
@@ -676,35 +805,42 @@ function WordScreen({
           gap: 12,
         }}
       >
-        {SITUATIONS.map((s) => (
+        {situations.map((s) => (
           <div
             key={s.id}
             onClick={() => openSituation(s)}
             style={{
               cursor: "pointer",
               border: `1px solid ${C.border}`,
-              borderRadius: 10,
-              padding: 8,
+              borderRadius: 16,
+              padding: 10,
               background: C.panel,
+              boxShadow: "0 8px 24px rgba(40,32,18,0.08)",
             }}
           >
             <div
               style={{
                 height: 96,
-                background: "#0b0b0b",
+                background: C.illoBg,
                 borderRadius: 8,
                 marginBottom: 8,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 color: C.textMuted,
+                fontSize: 12,
               }}
             >
-              Illustration
+              {s.id === "conbini_drinks" ? "편의점 음료 일러스트" : "Illustration"}
             </div>
             <div style={{ color: C.text, fontSize: 13, fontWeight: 700 }}>
               {s.title}
             </div>
+            {s.titleJa && (
+              <div style={{ fontSize: 11, color: C.gold, marginTop: 2 }}>
+                {s.titleJa}
+              </div>
+            )}
             <div style={{ fontSize: 11, color: C.textMuted, marginTop: 4 }}>
               {s.wordIds.length}개의 단어
             </div>
@@ -722,26 +858,50 @@ function WordScreen({
       .filter(Boolean);
     return (
       <div
-        style={{ display: "grid", gridTemplateColumns: "1fr 360px", gap: 12 }}
+        style={{
+          display: "grid",
+          gridTemplateColumns: "minmax(280px,1fr) minmax(260px,360px)",
+          gap: 16,
+          alignItems: "start",
+        }}
       >
         <div
           style={{
-            borderRadius: 12,
+            borderRadius: 18,
             overflow: "hidden",
             border: `1px solid ${C.border}`,
-            background: "#080807",
+            background: C.illoBg,
+            minHeight: 420,
+            position: "relative",
           }}
         >
           <div
             style={{
-              height: 360,
+              minHeight: 420,
               display: "flex",
+              flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
               color: C.textMuted,
+              padding: 24,
+              textAlign: "center",
             }}
           >
-            Full Illustration
+            <div
+              style={{
+                fontSize: 54,
+                fontFamily: "'Noto Serif JP', serif",
+                color: C.gold,
+                marginBottom: 10,
+              }}
+            >
+              水・茶・乳
+            </div>
+            <div style={{ fontSize: 14, color: C.textDim, lineHeight: 1.6 }}>
+              편의점 음료 코너 일러스트 영역
+              <br />
+              나중에 시트의 image 경로로 교체
+            </div>
           </div>
         </div>
 
@@ -755,6 +915,18 @@ function WordScreen({
           >
             <div style={{ fontSize: 16, color: C.text, fontWeight: 700 }}>
               {selectedSituation.title}
+              {selectedSituation.titleJa && (
+                <span
+                  style={{
+                    marginLeft: 8,
+                    fontSize: 12,
+                    color: C.gold,
+                    fontWeight: 500,
+                  }}
+                >
+                  {selectedSituation.titleJa}
+                </span>
+              )}
             </div>
             <div>
               <button
@@ -774,36 +946,100 @@ function WordScreen({
             </div>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {selectedSituation.description && (
+            <div style={{ fontSize: 12, color: C.textDim, lineHeight: 1.6 }}>
+              {selectedSituation.description}
+            </div>
+          )}
+
+          {selectedSituation.dialogues?.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {selectedSituation.dialogues.map((line, idx) => (
+                <div
+                  key={`${line.ja}-${idx}`}
+                  style={{
+                    alignSelf: idx % 2 === 0 ? "flex-start" : "flex-end",
+                    maxWidth: "88%",
+                    background: C.panel,
+                    border: `1px solid ${C.border}`,
+                    borderRadius: 18,
+                    padding: "10px 12px",
+                    boxShadow: "0 4px 14px rgba(40,32,18,0.07)",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: 18,
+                      fontWeight: 800,
+                      color: C.text,
+                      fontFamily: "'Noto Serif JP', serif",
+                    }}
+                  >
+                    {line.ja}
+                  </div>
+                  <div style={{ fontSize: 12, color: C.textMuted, marginTop: 4 }}>
+                    {line.ko}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div
+            style={{
+              marginTop: 6,
+              fontSize: 12,
+              color: C.textMuted,
+              fontWeight: 700,
+            }}
+          >
+            아래 단어를 선택해서 카드로 이동
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
             {sceneWords.map((w) => {
               const isLearned = learned.has(w.id);
               return (
                 <div
                   key={w.id}
                   style={{
-                    borderRadius: 10,
-                    padding: 10,
-                    background: C.bg,
+                    borderRadius: 14,
+                    padding: 12,
+                    background: C.panel,
                     border: `1px solid ${isLearned ? C.brownDark : C.border}`,
                     display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
+                    flexDirection: "column",
+                    gap: 10,
                   }}
                 >
                   <div
                     onClick={() => openWordById(w.id)}
                     style={{ cursor: "pointer", textAlign: "left" }}
                   >
-                    <div style={{ fontSize: 14, color: C.text }}>
-                      {w.word}{" "}
-                      <small style={{ color: C.textMuted }}>{w.reading}</small>
+                    <div
+                      style={{
+                        fontSize: 28,
+                        color: C.gold,
+                        fontFamily: "'Noto Serif JP', serif",
+                        fontWeight: 800,
+                      }}
+                    >
+                      {w.word}
                     </div>
                     <div style={{ fontSize: 12, color: C.textMuted }}>
+                      {w.reading}
+                    </div>
+                    <div style={{ fontSize: 13, color: C.text, marginTop: 4 }}>
                       {w.meaning}
                     </div>
                   </div>
                   <div
-                    style={{ display: "flex", gap: 8, alignItems: "center" }}
+                    style={{
+                      display: "flex",
+                      gap: 8,
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
                   >
                     <div style={{ display: "flex", gap: 6 }}>
                       {w.kanji.map((k) => {
@@ -836,17 +1072,17 @@ function WordScreen({
                       })}
                     </div>
                     <button
-                      onClick={() => onLearn(w.id)}
+                      onClick={() => openWordById(w.id)}
                       style={{
                         background: C.brownDark,
                         border: `1px solid ${C.brownLight}55`,
-                        color: C.goldLight,
+                        color: C.gold,
                         padding: "6px 10px",
                         borderRadius: 8,
                         cursor: "pointer",
                       }}
                     >
-                      {learned.has(w.id) ? "학습완료" : "학습"}
+                      {learned.has(w.id) ? "다시 보기" : "카드 보기"}
                     </button>
                   </div>
                 </div>
@@ -963,6 +1199,10 @@ function WordScreen({
           onLearn={() => onLearn(selectedWord.id)}
           words={words}
           kanjiInfo={kanjiInfo}
+          onKanjiSelect={(k) => {
+            setSelectedKanji(k);
+            setPhase("kanji");
+          }}
           onNavigate={(w) => {
             setSelectedWord(w);
             setPhase("word");
@@ -1008,7 +1248,15 @@ function WordScreen({
   );
 }
 
-function WordCard({ word, isLearned, onLearn, words, kanjiInfo, onNavigate }) {
+function WordCard({
+  word,
+  isLearned,
+  onLearn,
+  words,
+  kanjiInfo,
+  onKanjiSelect,
+  onNavigate,
+}) {
   const rColor = getReadingColor(word.readingType);
 
   return (
@@ -1034,12 +1282,14 @@ function WordCard({ word, isLearned, onLearn, words, kanjiInfo, onNavigate }) {
             const info = kanjiInfo[k] || {};
             return (
               <div
+                onClick={() => onKanjiSelect?.(k)}
                 key={k}
                 style={{
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
                   gap: 4,
+                  cursor: onKanjiSelect ? "pointer" : "default",
                 }}
               >
                 <span style={{ fontSize: 9, color: rColor }}>
@@ -1092,7 +1342,7 @@ function WordCard({ word, isLearned, onLearn, words, kanjiInfo, onNavigate }) {
         </div>
         <div
           style={{
-            background: "#0d0c0a",
+            background: C.cardInset,
             borderRadius: 10,
             padding: "12px 14px",
             fontSize: 12,
@@ -1101,7 +1351,41 @@ function WordCard({ word, isLearned, onLearn, words, kanjiInfo, onNavigate }) {
             marginBottom: 14,
           }}
         >
-          {word.desc}
+          <div>{word.desc}</div>
+          {word.breakdown && (
+            <div style={{ marginTop: 8 }}>
+              <strong style={{ color: C.text }}>한자 분해:</strong>{" "}
+              {word.breakdown}
+            </div>
+          )}
+          {word.learningPoint && (
+            <div style={{ marginTop: 8 }}>
+              <strong style={{ color: C.text }}>포인트:</strong>{" "}
+              {word.learningPoint}
+            </div>
+          )}
+          {word.characterLine && (
+            <div
+              style={{
+                marginTop: 8,
+                padding: "8px 10px",
+                borderRadius: 8,
+                background: C.panel,
+                color: C.gold,
+                fontWeight: 700,
+              }}
+            >
+              {word.characterLine}
+            </div>
+          )}
+          {word.exampleJa && (
+            <div style={{ marginTop: 8, color: C.text }}>
+              {word.exampleJa}
+              {word.exampleKo && (
+                <div style={{ color: C.textMuted }}>{word.exampleKo}</div>
+              )}
+            </div>
+          )}
         </div>
 
         <button
@@ -1135,7 +1419,7 @@ function WordCard({ word, isLearned, onLearn, words, kanjiInfo, onNavigate }) {
               <div
                 key={k}
                 style={{
-                  background: "#0d0c0a",
+                  background: C.cardInset,
                   borderRadius: 10,
                   padding: "10px 12px",
                   border: `1px solid ${C.border}`,
@@ -1247,7 +1531,43 @@ export default function App() {
   const [tab, setTab] = useState("word");
   const [learned, setLearned] = useState(new Set());
   const [words, setWords] = useState(INITIAL_WORDS);
+  const [situations, setSituations] = useState(INITIAL_SITUATIONS);
   const [kanjiInfo, setKanjiInfo] = useState(INITIAL_KANJI_INFO);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadSheetData() {
+      try {
+        const [wordsRes, situationsRes, kanjiRes] = await Promise.all([
+          fetch("/data/words.json"),
+          fetch("/data/situations.json"),
+          fetch("/data/kanji.json"),
+        ]);
+
+        if (!wordsRes.ok || !situationsRes.ok || !kanjiRes.ok) return;
+
+        const [wordsJson, situationsJson, kanjiJson] = await Promise.all([
+          wordsRes.json(),
+          situationsRes.json(),
+          kanjiRes.json(),
+        ]);
+
+        if (!isMounted) return;
+        setWords(wordsJson.map(normalizeWord));
+        setSituations(situationsJson.map(normalizeSituation));
+        setKanjiInfo(normalizeKanji(kanjiJson));
+        setLearned(new Set());
+      } catch (error) {
+        console.warn("Sheet JSON load failed; using built-in sample data.", error);
+      }
+    }
+
+    loadSheetData();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleLearn = useCallback((id) => {
     setLearned((prev) => new Set([...prev, id]));
@@ -1271,8 +1591,8 @@ export default function App() {
         @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
         ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #111; }
-        ::-webkit-scrollbar-thumb { background: #2a2820; border-radius: 2px; }
+        ::-webkit-scrollbar-track { background: ${C.gray}; }
+        ::-webkit-scrollbar-thumb { background: ${C.border}; border-radius: 2px; }
         button:hover { opacity: 0.82; }
         input:focus { border-color: #7a5c2e !important; }
       `}</style>
@@ -1379,6 +1699,7 @@ export default function App() {
             onLearn={handleLearn}
             words={words}
             setWords={setWords}
+            situations={situations}
             kanjiInfo={kanjiInfo}
             setKanjiInfo={setKanjiInfo}
           />

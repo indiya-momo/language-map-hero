@@ -1,0 +1,42 @@
+[
+  {
+    "char": "茶",
+    "meaning_ko": "차, 찻잎",
+    "onyomi": "チャ",
+    "kunyomi": "",
+    "note": "緑茶・紅茶・お茶의 핵심",
+    "connected_word_ids": "w_ryokucha,w_kocha,w_ocha"
+  },
+  {
+    "char": "牛",
+    "meaning_ko": "소",
+    "onyomi": "ギュウ",
+    "kunyomi": "うし",
+    "note": "牛乳의 앞 글자",
+    "connected_word_ids": "w_gyunyu"
+  },
+  {
+    "char": "乳",
+    "meaning_ko": "젖, 우유",
+    "onyomi": "ニュウ",
+    "kunyomi": "ちち",
+    "note": "牛乳의 뒤 글자",
+    "connected_word_ids": "w_gyunyu"
+  },
+  {
+    "char": "緑",
+    "meaning_ko": "초록",
+    "onyomi": "リョク",
+    "kunyomi": "みどり",
+    "note": "緑茶의 앞 글자",
+    "connected_word_ids": "w_ryokucha"
+  },
+  {
+    "char": "紅",
+    "meaning_ko": "붉을",
+    "onyomi": "コウ",
+    "kunyomi": "べに",
+    "note": "紅茶의 앞 글자",
+    "connected_word_ids": "w_kocha"
+  }
+]
