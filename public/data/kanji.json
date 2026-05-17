@@ -1,7 +1,15 @@
 [
   {
+    "char": "水",
+    "meaning_ko": "물",
+    "onyomi": "スイ",
+    "kunyomi": "みず",
+    "note": "편의점 음료 상황의 기본 단어",
+    "connected_word_ids": "w_mizu"
+  },
+  {
     "char": "茶",
-    "meaning_ko": "차, 찻잎",
+    "meaning_ko": "차 다",
     "onyomi": "チャ",
     "kunyomi": "",
     "note": "緑茶・紅茶・お茶의 핵심",
@@ -9,7 +17,7 @@
   },
   {
     "char": "牛",
-    "meaning_ko": "소",
+    "meaning_ko": "소 우",
     "onyomi": "ギュウ",
     "kunyomi": "うし",
     "note": "牛乳의 앞 글자",
@@ -17,7 +25,7 @@
   },
   {
     "char": "乳",
-    "meaning_ko": "젖, 우유",
+    "meaning_ko": "우유 유",
     "onyomi": "ニュウ",
     "kunyomi": "ちち",
     "note": "牛乳의 뒤 글자",
@@ -25,7 +33,7 @@
   },
   {
     "char": "緑",
-    "meaning_ko": "초록",
+    "meaning_ko": "초록 록",
     "onyomi": "リョク",
     "kunyomi": "みどり",
     "note": "緑茶의 앞 글자",
