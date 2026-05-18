@@ -249,6 +249,15 @@ function getReadingColor(type) {
   return C.goldLight;
 }
 
+function speakJapanese(text) {
+  if (!text || typeof window === "undefined" || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "ja-JP";
+  utterance.rate = 0.85;
+  window.speechSynthesis.speak(utterance);
+}
+
 function splitList(value = "") {
   if (Array.isArray(value)) return value;
   return String(value)
@@ -258,12 +267,24 @@ function splitList(value = "") {
 }
 
 function normalizeWord(row) {
+  const readingType = row.readingType || "on";
+  const readingParts = [1, 2, 3, 4]
+    .map((index) => ({
+      text: row[`reading_part_${index}`],
+      type: row[`reading_part_${index}_type`] || readingType,
+    }))
+    .filter((part) => part.text);
+
   return {
     ...row,
     kanji: splitList(row.kanji),
     tags: splitList(row.tags),
     stars: Number(row.stars || 0),
-    readingType: row.readingType || "on",
+    readingType,
+    readingParts:
+      readingParts.length > 0
+        ? readingParts
+        : [{ text: row.reading || "", type: readingType }],
     desc: row.desc || `${row.word}는 ${row.meaning}을 뜻하는 단어.`,
     characterLinesJa: [
       row.character_line_ja_1,
@@ -279,12 +300,16 @@ function normalizeWord(row) {
 }
 
 function normalizeSituation(row) {
-  const kanjiIds = [row.kanji_1, row.kanji_2, row.kanji_3].filter(Boolean);
+  const kanjiIds = [row.kanji_1, row.kanji_2, row.kanji_3, row.kanji_4].filter(Boolean);
   const wordIds = [
     row.selectable_1,
     row.selectable_2,
     row.selectable_3,
     row.selectable_4,
+    row.selectable_5,
+    row.selectable_6,
+    row.selectable_7,
+    row.selectable_8,
   ].filter(Boolean);
   const dialogues = [1, 2, 3, 4, 5]
     .map((i) => ({
@@ -919,10 +944,10 @@ function WordScreen({
     const sceneWords = selectedSituation.wordIds
       .map((id) => words.find((w) => w.id === id))
       .filter(Boolean)
-      .slice(0, 4);
+      .slice(0, 8);
     const sceneKanji = (selectedSituation.kanjiIds || [])
       .filter(Boolean)
-      .slice(0, 3);
+      .slice(0, 4);
     return (
       <div
         className="situation-screen"
@@ -996,7 +1021,6 @@ function WordScreen({
               className="situation-card-grid situation-kanji-grid"
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
                 gap: 18,
               }}
             >
@@ -1052,6 +1076,9 @@ function WordScreen({
           >
             {sceneWords.map((w) => {
               const isLearned = learned.has(w.id);
+              const wordLength = [...w.word].length;
+              const titleFontSize =
+                wordLength >= 4 ? 24 : wordLength >= 3 ? 28 : undefined;
               return (
                 <div
                   key={w.id}
@@ -1077,22 +1104,37 @@ function WordScreen({
                       style={{
                         display: "flex",
                         alignItems: "baseline",
-                        gap: 18,
+                        gap: 10,
                         marginTop: 2,
+                        flexWrap: "wrap",
+                        minWidth: 0,
                       }}
                     >
                       <span
                         className="situation-word-title"
                         style={{
+                          fontSize: titleFontSize,
                           color: C.gold,
                           fontFamily: "'Noto Serif JP', serif",
                           fontWeight: 800,
                           lineHeight: 1,
+                          flexShrink: 1,
+                          minWidth: 0,
+                          overflowWrap: "anywhere",
                         }}
                       >
                         {w.word}
                       </span>
-                      <span style={{ fontSize: 16, color: C.text }}>
+                      <span
+                        style={{
+                          fontSize: 16,
+                          color: C.text,
+                          lineHeight: 1.35,
+                          flex: "1 1 40px",
+                          minWidth: 32,
+                          overflowWrap: "break-word",
+                        }}
+                      >
                         {w.meaning}
                       </span>
                     </div>
@@ -1102,6 +1144,17 @@ function WordScreen({
             })}
           </div>
           </div>
+        </div>
+        <div className="situation-back-row">
+          <button
+            onClick={() => {
+              setSelectedSituation(null);
+              setPhase("gallery");
+            }}
+            className="situation-back-button"
+          >
+            ← 돌아가기
+          </button>
         </div>
       </div>
     );
@@ -1126,6 +1179,11 @@ function WordScreen({
       (word) => kunyomiReading && word.reading.includes(kunyomiReading)
     );
     const onExamples = exampleWords.filter((word) => !kunExamples.includes(word));
+    const kunReadingText = info.kunyomi || "-";
+    const onReadingText = kataToHira(info.onyomi || "") || "-";
+    const hasCharacterLines =
+      (info.characterLinesJa?.length || 0) > 0 ||
+      (info.characterLinesKo?.length || 0) > 0;
     const isKanjiLearned = learnedKanji.has(selectedKanji);
     const handleKanjiQuestionClick = () => {
       setLearnedKanji((prev) => new Set([...prev, selectedKanji]));
@@ -1230,6 +1288,36 @@ function WordScreen({
           </span>
           <span style={{ fontSize: 14, color: C.text }}>{word.meaning}</span>
         </div>
+      </button>
+    );
+    const speakerButton = (reading, color, label) => (
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+          speakJapanese(reading);
+        }}
+        disabled={!reading || reading === "-"}
+        aria-label={`${label} 듣기`}
+        title={`${label} 듣기`}
+        style={{
+          width: 24,
+          height: 24,
+          border: "none",
+          borderRadius: 8,
+          background: `${color}22`,
+          color,
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: 13,
+          fontWeight: 900,
+          cursor: reading && reading !== "-" ? "pointer" : "default",
+          opacity: reading && reading !== "-" ? 1 : 0.35,
+          marginLeft: "auto",
+        }}
+      >
+        🔊
       </button>
     );
     return (
@@ -1405,27 +1493,6 @@ function WordScreen({
               <div>
                 <div
                   style={{
-                    background: `${C.onColor}14`,
-                    borderRadius: 10,
-                    padding: 8,
-                  }}
-                >
-                  <div
-                    style={{
-                      color: C.onColor,
-                      fontSize: 13,
-                      padding: "2px 4px",
-                    }}
-                  >
-                    {badge("음", C.onColor)}
-                    {kataToHira(info.onyomi || "") || "-"}
-                  </div>
-                  {onExamples.map(exampleWordCard)}
-                </div>
-              </div>
-              <div>
-                <div
-                  style={{
                     background: `${C.kunColor}14`,
                     borderRadius: 10,
                     padding: 8,
@@ -1436,34 +1503,64 @@ function WordScreen({
                       color: C.kunColor,
                       fontSize: 13,
                       padding: "2px 4px",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 6,
                     }}
                   >
                     {badge("훈", C.kunColor)}
-                    {info.kunyomi || "-"}
+                    <span>{kunReadingText}</span>
+                    {speakerButton(kunReadingText, C.kunColor, "훈독")}
                   </div>
                   {kunExamples.map(exampleWordCard)}
+                </div>
+              </div>
+              <div>
+                <div
+                  style={{
+                    background: `${C.onColor}14`,
+                    borderRadius: 10,
+                    padding: 8,
+                  }}
+                >
+                  <div
+                    style={{
+                      color: C.onColor,
+                      fontSize: 13,
+                      padding: "2px 4px",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 6,
+                    }}
+                  >
+                    {badge("음", C.onColor)}
+                    <span>{onReadingText}</span>
+                    {speakerButton(onReadingText, C.onColor, "음독")}
+                  </div>
+                  {onExamples.map(exampleWordCard)}
                 </div>
               </div>
             </div>
           </div>
 
-          <button
-            onClick={handleKanjiQuestionClick}
-            style={{
-              width: "100%",
-              marginTop: 16,
-              minHeight: isKanjiLearned ? 260 : 216,
-              borderRadius: 18,
-              background: isKanjiLearned ? "#ffffff" : C.brownDark,
-              border: "none",
-              padding: isKanjiLearned ? "24px 12px" : "64px 12px",
-              color: C.gold,
-              fontSize: isKanjiLearned ? 13 : 22,
-              fontWeight: 700,
-              cursor: "pointer",
-            }}
-          >
-            {isKanjiLearned ? (
+          {hasCharacterLines && (
+            <button
+              onClick={handleKanjiQuestionClick}
+              style={{
+                width: "100%",
+                marginTop: 16,
+                minHeight: isKanjiLearned ? 260 : 216,
+                borderRadius: 18,
+                background: isKanjiLearned ? "#ffffff" : C.brownDark,
+                border: "none",
+                padding: isKanjiLearned ? "24px 12px" : "64px 12px",
+                color: C.gold,
+                fontSize: isKanjiLearned ? 13 : 22,
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {isKanjiLearned ? (
               <span
               style={{
                 display: "flex",
@@ -1568,10 +1665,11 @@ function WordScreen({
                 </span>
               </span>
             </span>
-            ) : (
-              "?"
-            )}
-          </button>
+              ) : (
+                "?"
+              )}
+            </button>
+          )}
 
           <div style={{ marginTop: 12, textAlign: "center" }}>
             <button
@@ -1645,8 +1743,6 @@ function WordScreen({
   // 화면 렌더링 분기
   return (
     <div style={{ height: "100%", padding: 16, overflow: "auto" }}>
-      <h2 style={{ marginBottom: 12 }}>VOCA</h2>
-
       {phase === "gallery" && renderGallery()}
       {phase === "situation" && renderSituation()}
       {phase === "word" && renderWordCard()}
@@ -1716,6 +1812,36 @@ function WordCard({
     onLearn();
     setShowCharacterLine(true);
   };
+  const wordSpeakerButton = (
+    <button
+      type="button"
+      onClick={(event) => {
+        event.stopPropagation();
+        speakJapanese(word.reading);
+      }}
+      disabled={!word.reading}
+      aria-label={`${word.word} 발음 듣기`}
+      title={`${word.reading} 듣기`}
+      style={{
+        width: 26,
+        height: 26,
+        border: "none",
+        borderRadius: 8,
+        background: `${C.textMuted}22`,
+        color: C.textMuted,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: 13,
+        fontWeight: 900,
+        cursor: word.reading ? "pointer" : "default",
+        alignSelf: "flex-start",
+        marginTop: 4,
+      }}
+    >
+      🔊
+    </button>
+  );
 
   return (
     <div style={{ maxWidth: 440, margin: "0 auto" }}>
@@ -1739,44 +1865,51 @@ function WordCard({
             <div
               style={{
                 display: "flex",
-                alignItems: "baseline",
-                gap: 12,
-                flexWrap: "wrap",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: 6,
               }}
             >
               <div
                 style={{
-                  fontSize: 56,
-                  color: C.text,
+                  fontSize: 16,
+                  color: C.textMuted,
+                  background: "transparent",
                   fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
-                  fontWeight: 800,
-                  lineHeight: 1,
+                  lineHeight: 1.25,
                 }}
               >
-                {word.word}
+                {word.reading}
               </div>
               <div
                 style={{
                   display: "flex",
-                  gap: 4,
                   alignItems: "center",
+                  gap: 12,
+                  flexWrap: "wrap",
                 }}
               >
-                {word.kanji.map((k) => (
-                  <span
-                    key={k}
-                    style={{
-                      fontSize: 16,
-                      color: isOnReading ? C.onColor : C.kunColor,
-                      background: isOnReading ? `${C.onColor}14` : `${C.kunColor}14`,
-                      borderRadius: 7,
-                      padding: "3px 7px",
-                      lineHeight: 1.25,
-                    }}
-                  >
-                    {readingForKanji(k)}
-                  </span>
-                ))}
+                <span
+                  style={{
+                    fontSize: 56,
+                    color: C.text,
+                    fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
+                    fontWeight: 800,
+                    lineHeight: 1,
+                  }}
+                >
+                  {word.word}
+                </span>
+                {wordSpeakerButton}
+                <span
+                  style={{
+                    fontSize: 18,
+                    color: C.text,
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {word.meaning}
+                </span>
               </div>
             </div>
             {metaChips.length > 0 && (
@@ -1823,16 +1956,6 @@ function WordCard({
               </div>
             )}
           </div>
-        </div>
-
-        <div
-          style={{
-            fontSize: 18,
-            color: C.text,
-            marginBottom: 14,
-          }}
-        >
-          {word.meaning}
         </div>
 
         <div style={sectionBoxStyle}>
@@ -2266,6 +2389,20 @@ export default function App() {
           margin: 0 auto;
           padding-bottom: 28px;
         }
+        .situation-back-button {
+          border: none;
+          background: transparent;
+          color: ${C.textMuted};
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+          padding: 6px 0;
+        }
+        .situation-back-row {
+          display: flex;
+          justify-content: center;
+          padding: 6px 0 12px;
+        }
         .situation-image-card {
           width: 100%;
           aspect-ratio: 4 / 3;
@@ -2294,10 +2431,17 @@ export default function App() {
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 10px !important;
         }
+        .situation-kanji-grid {
+          display: flex !important;
+          flex-wrap: wrap;
+          align-items: flex-start;
+        }
         .situation-word-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .situation-kanji-card {
+          width: 76px;
+          height: 76px;
           aspect-ratio: 1 / 1;
           min-height: 0;
           padding: 12px 14px;
@@ -2311,6 +2455,7 @@ export default function App() {
         .situation-word-card {
           min-height: 94px;
           padding: 12px 14px;
+          overflow: hidden;
         }
         .situation-word-title {
           font-size: 32px;
@@ -2322,6 +2467,9 @@ export default function App() {
             gap: 28px;
             align-items: start;
             padding-bottom: 0;
+          }
+          .situation-back-row {
+            grid-column: 1 / -1;
           }
           .situation-image-card,
           .situation-image-placeholder {
@@ -2335,9 +2483,12 @@ export default function App() {
             grid-template-columns: repeat(2, minmax(180px, 240px));
           }
           .situation-kanji-grid {
-            grid-template-columns: repeat(3, minmax(110px, 150px));
+            display: flex !important;
+            flex-wrap: wrap;
           }
           .situation-kanji-card {
+            width: 116px;
+            height: 116px;
             min-height: 0;
             padding: 16px 20px;
           }
@@ -2349,7 +2500,7 @@ export default function App() {
             padding: 18px 20px;
           }
           .situation-word-title {
-            font-size: 42px;
+            font-size: 38px;
           }
         }
         @media (max-width: 420px) {
@@ -2373,30 +2524,14 @@ export default function App() {
           flexShrink: 0,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span
-            style={{
-              fontSize: 22,
-              fontFamily: "'Noto Serif JP', serif",
-              color: C.gold,
-            }}
-          >
-            漢
-          </span>
-          <span
-            style={{ fontSize: 10, color: C.textMuted, letterSpacing: ".12em" }}
-          >
-            KANJI EXPLORER
-          </span>
-        </div>
-
         <div
           style={{
             display: "flex",
-            gap: 3,
+            gap: 5,
             background: C.bg,
-            borderRadius: 9,
-            padding: 3,
+            borderRadius: 12,
+            padding: 4,
+            margin: "0 auto",
           }}
         >
           {[
@@ -2407,13 +2542,13 @@ export default function App() {
               key={key}
               onClick={() => setTab(key)}
               style={{
-                padding: "5px 14px",
-                borderRadius: 6,
+                padding: "8px 24px",
+                borderRadius: 9,
                 border: "none",
                 cursor: "pointer",
                 background: tab === key ? C.brownDark : "transparent",
                 color: tab === key ? C.goldLight : C.textMuted,
-                fontSize: 12,
+                fontSize: 15,
                 fontWeight: tab === key ? 700 : 400,
                 transition: "all .15s",
               }}

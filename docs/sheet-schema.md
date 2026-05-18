@@ -18,18 +18,23 @@ Required columns:
 - `kanji_1`: First kanji card shown in the situation.
 - `kanji_2`: Second kanji card shown in the situation.
 - `kanji_3`: Third kanji card shown in the situation. Leave blank if unused.
+- `kanji_4`: Fourth kanji card shown in the situation. Leave blank if unused.
 - `selectable_1`: First word id.
 - `selectable_2`: Second word id.
 - `selectable_3`: Third word id. Leave blank if unused.
 - `selectable_4`: Fourth word id. Leave blank if unused.
+- `selectable_5`: Fifth word id. Leave blank if unused.
+- `selectable_6`: Sixth word id. Leave blank if unused.
+- `selectable_7`: Seventh word id. Leave blank if unused.
+- `selectable_8`: Eighth word id. Leave blank if unused.
 - `dialogue_1_ja` through `dialogue_5_ja`: Optional Japanese illustration dialogue.
 - `dialogue_1_ko` through `dialogue_5_ko`: Optional Korean dialogue translation.
 
 Template rule:
 
 - Image: one 4:3 illustration.
-- Kanji: 2 to 3 square cards.
-- Words: up to 4 word cards.
+- Kanji: 2 to 4 square cards.
+- Words: 4 to 8 word cards.
 - Situation choice rule: the scene should feel like a natural moment from Japan, not a childish lesson poster or generic textbook scene.
 - Travel usefulness rule: prefer situations that a learner could actually meet while traveling, such as convenience stores, restaurants, train stations, hotels, streets, shrines, cafes, shops, or public signs.
 
@@ -45,6 +50,8 @@ Required columns:
 - `meaning`: Korean meaning.
 - `kanji`: Comma-separated kanji list, for example `緑,茶`.
 - `readingType`: `on` or `kun`. Use the reading type that best explains this word in the current card.
+- `reading_part_1` through `reading_part_4`: Optional reading chunks for color display, for example `いり`, `ぐち`.
+- `reading_part_1_type` through `reading_part_4_type`: Optional chunk type, `on` or `kun`.
 - `learningPoint`: Short learning explanation.
 - `stars`: Difficulty or importance, 1 to 5.
 - `jlpt`: JLPT level, for example `N5`.
@@ -58,6 +65,7 @@ Required columns:
 Template rule:
 
 - Word card is for learning, so it should show reading, meaning, kanji breakdown, learning point, and a character reaction.
+- The top reading should use `reading` for TTS, and `reading_part_*` for red/blue visual chunks when mixed readings are needed.
 - Character lines should be short. Three lines is the maximum.
 - Word selection should prioritize Japanese elementary grade 1 kanji, JLPT N5 words, or words immediately useful during travel in Japan.
 - If a word is grade 2+ or N4, it should still be highly practical in a real travel situation.

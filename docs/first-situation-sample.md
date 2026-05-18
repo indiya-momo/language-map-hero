@@ -11,10 +11,12 @@ This is the reference sample for future situations. New situations should follow
 - `kanji_1`: `水`
 - `kanji_2`: `茶`
 - `kanji_3`: blank
+- `kanji_4`: blank
 - `selectable_1`: `w_mizu`
 - `selectable_2`: `w_gyunyu`
 - `selectable_3`: `w_ryokucha`
 - `selectable_4`: `w_kocha`
+- `selectable_5` through `selectable_8`: blank
 
 ## Kanji Cards
 
@@ -31,8 +33,8 @@ This is the reference sample for future situations. New situations should follow
 ## Template Fit
 
 - Image count: 1.
-- Kanji count: 2, within the 2 to 3 rule.
-- Word count: 4, fixed maximum.
+- Kanji count: 2, within the 2 to 4 rule.
+- Word count: 4, within the 4 to 8 rule.
 - Situation screen stays simple: image, kanji choices, word choices.
 - Detail cards carry the explanations and character reactions.
 
