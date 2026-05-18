@@ -15,6 +15,7 @@ Required columns:
 - `title_ja`: Japanese title shown under the Korean title.
 - `description`: Optional internal note.
 - `image`: Public image path, for example `/images/situations/conbini_cat.png`.
+- `thumbnail`: Optional list thumbnail image path. Use a clean background plus character image without speech bubbles when possible.
 - `kanji_1`: First kanji card shown in the situation.
 - `kanji_2`: Second kanji card shown in the situation.
 - `kanji_3`: Third kanji card shown in the situation. Leave blank if unused.
@@ -33,6 +34,7 @@ Required columns:
 Template rule:
 
 - Image: one 4:3 illustration.
+- Thumbnail: one 4:3 list image. Prefer background plus character only, without speech bubbles.
 - Kanji: 2 to 4 square cards.
 - Words: 4 to 8 word cards.
 - Situation choice rule: the scene should feel like a natural moment from Japan, not a childish lesson poster or generic textbook scene.

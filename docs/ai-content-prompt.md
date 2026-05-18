@@ -39,7 +39,7 @@ Use this prompt with another AI to draft Language Map content. After generation,
 
 필수 출력 1: situations 시트
 컬럼:
-id, title_ko, title_ja, description, image, kanji_1, kanji_2, kanji_3, kanji_4, selectable_1, selectable_2, selectable_3, selectable_4, selectable_5, selectable_6, selectable_7, selectable_8, dialogue_1_ja, dialogue_1_ko, dialogue_2_ja, dialogue_2_ko, dialogue_3_ja, dialogue_3_ko, dialogue_4_ja, dialogue_4_ko, dialogue_5_ja, dialogue_5_ko
+id, title_ko, title_ja, description, image, thumbnail, kanji_1, kanji_2, kanji_3, kanji_4, selectable_1, selectable_2, selectable_3, selectable_4, selectable_5, selectable_6, selectable_7, selectable_8, dialogue_1_ja, dialogue_1_ko, dialogue_2_ja, dialogue_2_ko, dialogue_3_ja, dialogue_3_ko, dialogue_4_ja, dialogue_4_ko, dialogue_5_ja, dialogue_5_ko
 
 필수 출력 2: words 시트
 컬럼:
@@ -64,6 +64,7 @@ char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kuny
 - reading_part_*는 화면에서 빨강/파랑으로 나눠 보여줄 발음 조각이다. 음독은 `on`, 훈독은 `kun`으로 표시한다.
 - character_image는 일단 `/images/characters/cat_food.png`를 사용한다.
 - image는 일단 `/images/situations/[상황id].png` 형태로 제안한다.
+- thumbnail은 일단 `/images/situations/[상황id]_thumb.png` 형태로 제안한다. 말풍선 없는 배경+캐릭터 버전이 좋다.
 
 마지막에 검수 메모를 따로 써줘:
 - 너무 어려울 수 있는 단어

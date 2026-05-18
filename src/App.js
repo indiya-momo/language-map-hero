@@ -323,7 +323,7 @@ function normalizeSituation(row) {
     title: row.title_ko,
     titleJa: row.title_ja,
     description: row.description || "",
-    thumbnail: row.image || "",
+    thumbnail: row.thumbnail || row.image || "",
     image: row.image || "",
     kanjiIds,
     wordIds,
@@ -881,7 +881,8 @@ function WordScreen({
           >
             <div
               style={{
-                height: 96,
+                aspectRatio: "4 / 3",
+                height: "auto",
                 background: C.illoBg,
                 borderRadius: 8,
                 marginBottom: 8,
@@ -891,9 +892,9 @@ function WordScreen({
                 fontSize: 12,
               }}
             >
-              {s.image && (
+              {s.thumbnail && (
                 <img
-                  src={s.image}
+                  src={s.thumbnail}
                   alt={s.title}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
@@ -1078,7 +1079,7 @@ function WordScreen({
               const isLearned = learned.has(w.id);
               const wordLength = [...w.word].length;
               const titleFontSize =
-                wordLength >= 4 ? 24 : wordLength >= 3 ? 28 : undefined;
+                wordLength >= 5 ? 24 : wordLength >= 4 ? 28 : undefined;
               return (
                 <div
                   key={w.id}
@@ -1091,52 +1092,54 @@ function WordScreen({
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "center",
-                    gap: 8,
+                    gap: 6,
                     cursor: "pointer",
                     boxShadow: "0 10px 22px rgba(40,32,18,0.10)",
                   }}
                 >
-                  <div style={{ textAlign: "left" }}>
-                    <div style={{ fontSize: 13, color: C.onColor }}>
-                      {w.reading}
-                    </div>
+                  <div
+                    style={{
+                      textAlign: "left",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                      minHeight: "100%",
+                    }}
+                  >
                     <div
                       style={{
-                        display: "flex",
-                        alignItems: "baseline",
-                        gap: 10,
-                        marginTop: 2,
-                        flexWrap: "wrap",
-                        minWidth: 0,
+                        fontSize: 13,
+                        color: C.textMuted,
+                        minHeight: 18,
+                        fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
                       }}
                     >
-                      <span
-                        className="situation-word-title"
-                        style={{
-                          fontSize: titleFontSize,
-                          color: C.gold,
-                          fontFamily: "'Noto Serif JP', serif",
-                          fontWeight: 800,
-                          lineHeight: 1,
-                          flexShrink: 1,
-                          minWidth: 0,
-                          overflowWrap: "anywhere",
-                        }}
-                      >
-                        {w.word}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: 16,
-                          color: C.text,
-                          lineHeight: 1.35,
-                          flex: "1 1 40px",
-                          minWidth: 32,
-                          overflowWrap: "break-word",
-                        }}
-                      >
-                        {w.meaning}
-                      </span>
+                      {w.reading}
+                    </div>
+                    <span
+                      className="situation-word-title"
+                      style={{
+                        fontSize: titleFontSize,
+                        color: C.gold,
+                        fontFamily: "'Noto Serif JP', serif",
+                        fontWeight: 800,
+                        lineHeight: 1.08,
+                        marginTop: 2,
+                        overflowWrap: "anywhere",
+                      }}
+                    >
+                      {w.word}
+                    </span>
+                    <div
+                      style={{
+                        fontSize: 14,
+                        color: C.text,
+                        lineHeight: 1.35,
+                        marginTop: 6,
+                        overflowWrap: "break-word",
+                      }}
+                    >
+                      {w.meaning}
                     </div>
                   </div>
                 </div>

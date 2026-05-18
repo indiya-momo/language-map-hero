@@ -2,8 +2,9 @@
   {
     "id": "conbini_drinks",
     "title_ko": "편의점1",
-    "title_ja": "コンビニ",
+    "title_ja": "コンビニ1",
     "description": "고양이 모모가 편의점에서 음료 고르기",
+    "thumbnail": "/images/situations/conbini_cat2.png",
     "image": "/images/situations/conbini_cat.png",
     "kanji_1": "水",
     "kanji_2": "茶",
@@ -12,13 +13,38 @@
     "selectable_1": "w_omizu",
     "selectable_2": "w_gyunyu",
     "selectable_3": "w_ryokucha",
-    "selectable_4": "w_kocha"
+    "selectable_4": "w_kocha",
+    "selectable_5": "",
+    "selectable_6": "",
+    "selectable_7": "",
+    "selectable_8": ""
+  },
+  {
+    "id": "conbini_sandwich",
+    "title_ko": "편의점2",
+    "title_ja": "コンビニ2",
+    "description": "토끼 루가 편의점 샌드위치 코너에서 여러 맛을 보고 좋아하는 장면",
+    "thumbnail": "/images/situations/conbini_sandwich2.png",
+    "image": "/images/situations/conbini_sandwich.png",
+    "kanji_1": "海",
+    "kanji_2": "老",
+    "kanji_3": "玉",
+    "kanji_4": "子",
+    "selectable_1": "w_ham",
+    "selectable_2": "w_cheese",
+    "selectable_3": "w_rettuce",
+    "selectable_4": "w_potato",
+    "selectable_5": "w_fruit",
+    "selectable_6": "w_cream",
+    "selectable_7": "w_ebi",
+    "selectable_8": "w_tamago"
   },
   {
     "id": "station_wayfinding",
     "title_ko": "역1",
-    "title_ja": "駅",
+    "title_ja": "駅1",
     "description": "강아지 포도가 일본 역 안에서 입구와 출구 표지판을 보며 길을 찾는 장면",
+    "thumbnail": "/images/situations/station_wayfinding2.png",
     "image": "/images/situations/station_wayfinding.png",
     "kanji_1": "駅",
     "kanji_2": "口",
@@ -27,6 +53,10 @@
     "selectable_1": "w_eki",
     "selectable_2": "w_iriguchi",
     "selectable_3": "w_deguchi",
-    "selectable_4": "w_kippu"
+    "selectable_4": "w_kippu",
+    "selectable_5": "",
+    "selectable_6": "",
+    "selectable_7": "",
+    "selectable_8": ""
   }
 ]

@@ -8,6 +8,7 @@ This is the reference sample for future situations. New situations should follow
 - `title_ko`: `편의점 음료`
 - `title_ja`: `コンビニの飲み物`
 - `image`: `/images/situations/conbini_cat.png`
+- `thumbnail`: `/images/situations/conbini_cat_thumb.png` if a clean no-speech-bubble thumbnail exists. Otherwise the app falls back to `image`.
 - `kanji_1`: `水`
 - `kanji_2`: `茶`
 - `kanji_3`: blank
