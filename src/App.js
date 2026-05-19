@@ -708,6 +708,94 @@ function buildKanjiMap(learnedWords, learnedKanji = new Set(), allWords = []) {
   };
 }
 
+function getKanjiMapRowChars(mapSourceWords, learnedKanji, limit = 5) {
+  return [
+    ...new Set([
+      ...[...learnedKanji].map(normalizeKanjiChar),
+      ...mapSourceWords.flatMap((word) => word.kanji.map(normalizeKanjiChar)),
+    ]),
+  ]
+    .filter(Boolean)
+    .slice(0, limit);
+}
+
+function MahjongKanjiTile({
+  char,
+  info = {},
+  isLearned = true,
+  compact = false,
+  onClick,
+}) {
+  const readingSource = info.kunyomi || info.onyomi || "";
+  const reading = kataToHira(
+    String(readingSource).split(/[,.、・\s/／]+/)[0] || ""
+  );
+  const width = compact ? 58 : 92;
+  const kanjiSize = compact ? 30 : 42;
+  const readingSize = compact ? 10 : 12;
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        width,
+        flex: "0 0 auto",
+        border: "none",
+        borderRadius: 10,
+        padding: 0,
+        background: "linear-gradient(180deg, #fffdf7 0%, #f3ead3 78%, #e7dbc0 100%)",
+        boxShadow:
+          "0 4px 0 #cdb891, 0 10px 18px rgba(40,32,18,0.12), inset 0 1px 0 rgba(255,255,255,.75)",
+        overflow: "hidden",
+        cursor: onClick ? "pointer" : "default",
+        opacity: isLearned ? 1 : 0.42,
+        filter: isLearned ? "none" : "grayscale(0.25)",
+      }}
+    >
+      <div
+        style={{
+          height: compact ? 5 : 7,
+          background: "linear-gradient(90deg, #d4921f, #f2cf63)",
+        }}
+      />
+      <div style={{ padding: compact ? "6px 4px 8px" : "10px 8px 12px" }}>
+        <div
+          style={{
+            minHeight: compact ? 14 : 18,
+            fontSize: readingSize,
+            color: "#c53030",
+            fontFamily: "'Noto Sans JP', sans-serif",
+            textAlign: "center",
+            lineHeight: 1.1,
+          }}
+        >
+          {reading}
+        </div>
+        <div
+          style={{
+            height: 1,
+            background: "#dcc9a8",
+            margin: compact ? "3px 2px" : "5px 4px",
+          }}
+        />
+        <div
+          style={{
+            fontSize: kanjiSize,
+            color: "#c53030",
+            fontFamily: "'Noto Serif JP', serif",
+            fontWeight: 900,
+            textAlign: "center",
+            lineHeight: 1,
+          }}
+        >
+          {char}
+        </div>
+      </div>
+    </button>
+  );
+}
+
 function MapScreen({ learned, learnedKanji, words, kanjiInfo }) {
   const [mapMode, setMapMode] = useState("zone");
   const offsetRef = useRef({ x: 0, y: 0 });
@@ -1018,10 +1106,7 @@ function MapScreen({ learned, learnedKanji, words, kanjiInfo }) {
       { right: "12%", top: 294, rotate: "-5deg" },
       { left: "28%", top: 470, rotate: "2deg" },
     ];
-    const previewKanji = [
-      ...new Set(mapSourceWords.flatMap((word) => word.kanji)),
-    ].slice(0, 8);
-    const previewWords = mapSourceWords.slice(0, 4);
+    const previewKanji = getKanjiMapRowChars(mapSourceWords, learnedKanji, 5);
 
     return (
       <div
@@ -1216,7 +1301,7 @@ function MapScreen({ learned, learnedKanji, words, kanjiInfo }) {
           style={{
             maxWidth: 520,
             width: "100%",
-            minHeight: 260,
+            minHeight: 190,
             margin: "18px auto 0",
             display: "block",
             border: `1px solid ${C.border}`,
@@ -1275,9 +1360,11 @@ function MapScreen({ learned, learnedKanji, words, kanjiInfo }) {
             <div
               style={{
                 display: "flex",
-                flexWrap: "wrap",
+                flexWrap: "nowrap",
                 gap: 8,
                 marginTop: 18,
+                justifyContent: "center",
+                overflowX: "auto",
               }}
             >
               {previewKanji.map((char) => {
@@ -1285,69 +1372,13 @@ function MapScreen({ learned, learnedKanji, words, kanjiInfo }) {
                   learnedKanji.has(char) ||
                   mapWords.some((word) => word.kanji.includes(char));
                 return (
-                  <div
+                  <MahjongKanjiTile
                     key={char}
-                    style={{
-                      width: 54,
-                      height: 54,
-                      borderRadius: 14,
-                      background: "#f0e6c8",
-                      border: "2px solid #f0e6c8",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: C.gold,
-                      fontFamily: "'Noto Serif JP', serif",
-                      fontSize: 30,
-                      fontWeight: 900,
-                      opacity: isLearnedKanji ? 1 : 0.38,
-                    }}
-                  >
-                    {char}
-                  </div>
-                );
-              })}
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                gap: 8,
-                marginTop: 14,
-              }}
-            >
-              {previewWords.map((word) => {
-                const isLearnedWord = learned.has(word.id);
-                return (
-                  <div
-                    key={word.id}
-                    style={{
-                      minHeight: 48,
-                      borderRadius: 14,
-                      background: isLearnedWord
-                        ? C.panel
-                        : "rgba(255,255,255,.42)",
-                      border: `1.5px solid ${C.border}`,
-                      padding: "8px 10px",
-                      opacity: isLearnedWord ? 1 : 0.44,
-                    }}
-                  >
-                    <div
-                      style={{
-                        color: C.gold,
-                        fontFamily: "'Noto Serif JP', serif",
-                        fontSize: 20,
-                        fontWeight: 900,
-                        lineHeight: 1.05,
-                      }}
-                    >
-                      {isLearnedWord ? word.word : "?"}
-                    </div>
-                    <div style={{ color: C.textMuted, fontSize: 11, marginTop: 2 }}>
-                      {isLearnedWord ? word.meaning : "미발견"}
-                    </div>
-                  </div>
+                    char={char}
+                    info={kanjiInfo[char] || {}}
+                    isLearned={isLearnedKanji}
+                    compact
+                  />
                 );
               })}
             </div>
@@ -1357,466 +1388,128 @@ function MapScreen({ learned, learnedKanji, words, kanjiInfo }) {
     );
   }
 
-  const {
-    kanjiPos,
-    wordPos,
-    displayWords,
-    kanjiArr,
-    wordsByKanji,
-    categoryRegions,
-    canvasW,
-    canvasH,
-  } = buildKanjiMap(mapWords, learnedKanji, selectedCategoryWords);
-  const selectedWord = selectedWordId
-    ? displayWords.find((word) => word.id === selectedWordId)
-    : null;
-  const activeConnections = selectedKanji
-    ? displayWords
-        .filter((word) => learned.has(word.id) && word.kanji.includes(selectedKanji))
-        .map((word) => ({ kanji: selectedKanji, word }))
-    : selectedWord && learned.has(selectedWord.id)
-      ? selectedWord.kanji.map((kanji) => ({ kanji, word: selectedWord }))
-      : [];
+  const rowKanji = getKanjiMapRowChars(mapSourceWords, learnedKanji, 5);
 
   return (
     <div
       style={{
-        position: "relative",
         height: "100%",
-        overflow: "hidden",
-        cursor: isPanning.current ? "grabbing" : "grab",
+        overflow: "auto",
+        padding: 16,
+        background:
+          "linear-gradient(180deg, #f8f4e8 0%, #f2ead8 52%, #eef1df 100%)",
       }}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
     >
       <div
         style={{
-          position: "absolute",
-          top: 14,
-          left: 14,
-          zIndex: 20,
-          display: "flex",
-          gap: 8,
-          alignItems: "center",
+          maxWidth: 520,
+          margin: "0 auto",
+          minHeight: "calc(100% - 32px)",
+          display: "grid",
+          gridTemplateRows: "auto 1fr",
+          gap: 14,
         }}
       >
-        <button
-          type="button"
-          onClick={() => {
-            setMapMode("zone");
-            setSelectedKanji(null);
-            setSelectedWordId(null);
-            offsetRef.current = { x: 0, y: 0 };
-            setOffsetState({ x: 0, y: 0 });
-          }}
+        <div
           style={{
-            border: `1px solid ${C.border}`,
-            borderRadius: 999,
-            background: "rgba(255,255,255,.82)",
-            color: C.text,
-            padding: "8px 12px",
-            fontSize: 12,
-            fontWeight: 800,
-            boxShadow: "0 8px 18px rgba(70,54,30,.10)",
-            cursor: "pointer",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 10,
           }}
         >
-          ← 구역 맵
-        </button>
-        {modeToggle}
-      </div>
-      {/* 그리드 배경 */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          pointerEvents: "none",
-          backgroundImage: `linear-gradient(${C.border}44 1px,transparent 1px),linear-gradient(90deg,${C.border}44 1px,transparent 1px)`,
-          backgroundSize: "40px 40px",
-          backgroundPosition: `${offsetState.x % 40}px ${offsetState.y % 40}px`,
-        }}
-      />
-
-      {/* 캔버스 */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          transform: `translate(${offsetState.x}px,${offsetState.y}px)`,
-          width: canvasW,
-          height: canvasH,
-        }}
-      >
-        {/* 연결선 SVG */}
-        {categoryRegions.map((region) => (
-          <div
-            key={region.category}
+          <button
+            type="button"
+            onClick={() => {
+              setMapMode("zone");
+              setSelectedKanji(null);
+              setSelectedWordId(null);
+            }}
             style={{
-              position: "absolute",
-              left: region.x,
-              top: region.y,
-              width: region.width,
-              height: region.height,
-              borderRadius: 28,
-              background: `linear-gradient(135deg, ${region.bg}, rgba(255,255,255,0.08))`,
-              border: `1px solid ${region.color}22`,
-              boxShadow: `inset 0 0 0 1px rgba(255,255,255,0.28), 0 18px 45px ${region.color}12`,
-              pointerEvents: "none",
+              border: `1px solid ${C.border}`,
+              borderRadius: 999,
+              background: "rgba(255,255,255,.82)",
+              color: C.text,
+              padding: "8px 12px",
+              fontSize: 12,
+              fontWeight: 800,
+              cursor: "pointer",
             }}
           >
-            <div
-              style={{
-                position: "absolute",
-                left: 18,
-                top: 14,
-                color: `${region.color}cc`,
-                fontSize: 11,
-                fontWeight: 900,
-                letterSpacing: ".08em",
-              }}
-            >
-              {region.label}
-            </div>
-            <div
-              style={{
-                position: "absolute",
-                right: 18,
-                bottom: 12,
-                color: `${region.color}33`,
-                fontSize: 32,
-                fontFamily: "'Noto Serif JP', serif",
-                fontWeight: 800,
-                letterSpacing: ".04em",
-              }}
-            >
-              {region.ja}
-            </div>
-          </div>
-        ))}
-        <svg
+            ← 구역 맵
+          </button>
+          {modeToggle}
+        </div>
+
+        <div
           style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            pointerEvents: "none",
-            overflow: "visible",
+            borderRadius: 28,
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,.82), rgba(245,238,220,.9))",
+            border: `1px solid ${C.border}`,
+            boxShadow: "0 18px 42px rgba(70,54,30,0.10)",
+            padding: "28px 16px 32px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 22,
+            position: "relative",
+            overflow: "hidden",
           }}
         >
-          <defs>
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="1.5" result="b" />
-              <feMerge>
-                <feMergeNode in="b" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          {activeConnections.map(({ kanji, word }) => {
-            const kp = kanjiPos[kanji];
-            const wp = wordPos[word.id];
-            if (!kp || !wp) return null;
-            const isOn = word.readingType === "on";
-            const isSpecial = word.readingType !== "on" && word.readingType !== "kun";
-            return (
-              <line
-                key={`${kanji}-${word.id}`}
-                x1={kp.x + 38}
-                y1={kp.y + 68}
-                x2={wp.x + 54}
-                y2={wp.y + 39}
-                stroke={
-                  isSpecial ? "#b08a35aa" : isOn ? "#ff7070aa" : "#70aaffaa"
-                }
-                strokeWidth="2.5"
-                strokeDasharray="5 6"
-                filter="url(#glow)"
-              />
-            );
-          })}
-        </svg>
-
-        {/* 한자 중심 노드 */}
-        {kanjiArr.map((k) => {
-          const info = kanjiInfo[k] || {};
-          const kp = kanjiPos[k];
-          const isSelected = selectedKanji === k;
-            const isLearnedKanji =
-            learnedKanji.has(k) || mapWords.some((word) => word.kanji.includes(k));
-            const isActiveKanji =
-              isSelected || selectedWord?.kanji.includes(k);
-          return (
-            <button
-              key={k}
-              type="button"
-              onClick={() => {
-                setSelectedWordId(null);
-                setSelectedKanji((current) => (current === k ? null : k));
-              }}
-              style={{
-                position: "absolute",
-                left: kp.x - 34,
-                top: kp.y,
-                width: 144,
-                border: "none",
-                padding: 0,
-                background: "transparent",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 3,
-                cursor: "pointer",
-                opacity: isLearnedKanji ? 1 : 0.42,
-                filter: isLearnedKanji ? "none" : "grayscale(0.35)",
-              }}
-            >
-              <div
-                style={{
-                  width: "100%",
-                  display: "grid",
-                  gridTemplateColumns: "34px 76px 34px",
-                  alignItems: "end",
-                  minHeight: 28,
-                  marginBottom: 2,
-                }}
-              >
-                <div
-                  style={{
-                    color: C.kunColor,
-                    fontSize: 9,
-                    lineHeight: 1.2,
-                    textAlign: "right",
-                    overflowWrap: "anywhere",
-                  }}
-                >
-                  {info.kunyomi || ""}
-                </div>
-                <div />
-                <div
-                  style={{
-                    color: C.onColor,
-                    fontSize: 9,
-                    lineHeight: 1.2,
-                    textAlign: "left",
-                    overflowWrap: "anywhere",
-                  }}
-                >
-                  {kataToHira(info.onyomi || "")}
-                </div>
-              </div>
-              <div
-                style={{
-                  width: 76,
-                  height: 76,
-                  borderRadius: 16,
-                  background: "#f0e6c8",
-                  border: `2px solid ${isActiveKanji ? C.gold : "#f0e6c8"}`,
-                  boxShadow: isActiveKanji
-                    ? `0 0 0 4px ${C.gold}22, 0 12px 24px rgba(40,32,18,0.14)`
-                    : "0 10px 22px rgba(40,32,18,0.08)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 44,
-                  fontFamily: "'Noto Serif JP', serif",
-                  color: C.gold,
-                  fontWeight: 800,
-                }}
-              >
-                {k}
-              </div>
-              <div
-                style={{
-                  width: 76,
-                  fontSize: 9,
-                  color: C.textMuted,
-                  textAlign: "center",
-                  lineHeight: 1.25,
-                }}
-              >
-                {info.meaning || ""}
-              </div>
-            </button>
-          );
-        })}
-
-        {/* 단어 노드 */}
-        {displayWords.map((w) => {
-          const wp = wordPos[w.id];
-          if (!wp) return null;
-          const isLearnedWord = learned.has(w.id);
-          const isSelectedWord = selectedWordId === w.id;
-          const wordLength = [...w.word].length;
-          const titleFontSize =
-            wordLength >= 5 ? 19 : wordLength >= 4 ? 21 : wordLength >= 3 ? 23 : 25;
-          return (
-            <button
-              key={w.id}
-              type="button"
-              onClick={() => {
-                if (!isLearnedWord) return;
-                setSelectedKanji(null);
-                setSelectedWordId((current) => (current === w.id ? null : w.id));
-              }}
-              style={{
-                position: "absolute",
-                left: wp.x,
-                top: wp.y,
-                width: 108,
-                border: "none",
-                padding: 0,
-                background: "transparent",
-                textAlign: "left",
-                cursor: isLearnedWord ? "pointer" : "default",
-              }}
-            >
-              <div
-                style={{
-                  minHeight: 78,
-                  background: isLearnedWord ? C.panel : "rgba(255,255,255,0.22)",
-                  border: isLearnedWord
-                    ? `2px solid ${isSelectedWord ? C.gold : C.border}`
-                    : `1.5px dashed ${C.border}88`,
-                  borderRadius: 16,
-                  padding: "8px 10px",
-                  textAlign: "left",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  boxShadow: isLearnedWord
-                    ? "0 10px 22px rgba(40,32,18,0.10)"
-                    : "none",
-                  overflow: "hidden",
-                  opacity: isLearnedWord ? 1 : 0.34,
-                  filter: isLearnedWord ? "none" : "grayscale(0.4)",
-                  cursor: isLearnedWord ? "pointer" : "default",
-                }}
-              >
-                {isLearnedWord ? (
-                  <>
-                    <div
-                      style={{
-                        fontSize: 11,
-                        color: C.textMuted,
-                        minHeight: 14,
-                        fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
-                        lineHeight: 1.1,
-                      }}
-                    >
-                      {w.reading}
-                    </div>
-                    <div
-                      style={{
-                        color: C.gold,
-                        fontFamily: "'Noto Serif JP', serif",
-                        fontSize: titleFontSize,
-                        fontWeight: 800,
-                        lineHeight: 1.08,
-                        marginTop: 2,
-                        overflowWrap: "anywhere",
-                      }}
-                    >
-                      {w.word}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: 12,
-                        color: C.text,
-                        lineHeight: 1.25,
-                        marginTop: 4,
-                        overflowWrap: "break-word",
-                      }}
-                    >
-                      {w.meaning}
-                    </div>
-                  </>
-                ) : null}
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* HUD */}
-      <div
-        style={{
-          position: "absolute",
-          top: 14,
-          right: 14,
-          zIndex: 10,
-          background: "rgba(0,0,0,0.7)",
-          backdropFilter: "blur(8px)",
-          border: `1px solid ${C.border}`,
-          borderRadius: 8,
-          padding: "8px 14px",
-          display: "flex",
-          gap: 14,
-          pointerEvents: "none",
-        }}
-      >
-        {selectedCategory && (
-          <div style={{ textAlign: "center" }}>
-            <div style={{ fontSize: 10, color: C.gold, fontWeight: 900 }}>
-              {selectedCategory}
-            </div>
-            <div
-              style={{
-                fontSize: 8,
-                color: C.textMuted,
-                letterSpacing: ".08em",
-                marginTop: 1,
-              }}
-            >
-              구역
-            </div>
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              opacity: 0.28,
+              backgroundImage:
+                "linear-gradient(rgba(130,110,72,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(130,110,72,.12) 1px, transparent 1px)",
+              backgroundSize: "38px 38px",
+              pointerEvents: "none",
+            }}
+          />
+          <div style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
+            <div style={{ color: C.gold, fontSize: 22, fontWeight: 900 }}>한자 맵</div>
           </div>
-        )}
-        {[
-          ["완료", mapWords.length],
-          ["한자", kanjiArr.length],
-        ].map(([l, v]) => (
-          <div key={l} style={{ textAlign: "center" }}>
-            <div style={{ fontSize: 16, color: C.gold, lineHeight: 1 }}>
-              {v}
-            </div>
-            <div
-              style={{
-                fontSize: 8,
-                color: C.textMuted,
-                letterSpacing: ".08em",
-                marginTop: 1,
-              }}
-            >
-              {l}
-            </div>
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              display: "flex",
+              flexWrap: "nowrap",
+              gap: 10,
+              justifyContent: "center",
+              width: "100%",
+              maxWidth: 520,
+              overflowX: "auto",
+              padding: "0 4px",
+            }}
+          >
+            {rowKanji.map((char) => {
+              const isLearnedKanji =
+                learnedKanji.has(char) ||
+                mapWords.some((word) => word.kanji.includes(char));
+              return (
+                <MahjongKanjiTile
+                  key={char}
+                  char={char}
+                  info={kanjiInfo[char] || {}}
+                  isLearned={isLearnedKanji}
+                />
+              );
+            })}
           </div>
-        ))}
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          bottom: 12,
-          left: "50%",
-          transform: "translateX(-50%)",
-          fontSize: 10,
-          color: C.textMuted,
-          pointerEvents: "none",
-          whiteSpace: "nowrap",
-        }}
-      >
-        드래그로 이동
+        </div>
       </div>
     </div>
   );
 }
 
-// ─────────────────────────────────────────────
 /* ---------- VOCA WordScreen (상황 갤러리 -> 상황 상세 -> 기존 WordCard 호출) ---------- */
 function WordScreen({
   learned,
+  learnedKanji,
   onLearn,
   onLearnKanji,
   words,
@@ -2022,34 +1715,41 @@ function WordScreen({
               한자
             </div>
             <div
-              className="situation-card-grid situation-kanji-grid"
+              className="situation-kanji-grid"
               style={{
                 display: "grid",
-                gap: 18,
+                gridTemplateColumns: `repeat(${Math.max(sceneKanji.length, 1)}, minmax(0, 1fr))`,
+                gap: 8,
+                width: "100%",
               }}
             >
               {sceneKanji.map((k) => {
+                const isLearned = learnedKanji.has(normalizeKanjiChar(k));
                 return (
                   <button
                     key={k}
                     className="situation-kanji-card"
                     onClick={() => openKanji(k)}
                     style={{
-                      borderRadius: 16,
-                      background: "#f0e6c8",
-                      border: "2px solid #f0e6c8",
+                      borderRadius: 8,
+                      background: isLearned
+                        ? "linear-gradient(180deg, #fffdf7 0%, #f7f0df 72%, #e8dcc2 100%)"
+                        : C.panel,
+                      border: `2px solid ${isLearned ? "#1f1f1f" : C.border}`,
                       textAlign: "left",
                       cursor: "pointer",
-                      boxShadow: "0 10px 22px rgba(40,32,18,0.08)",
+                      boxShadow: isLearned
+                        ? "0 3px 0 #b6ab96, 0 8px 14px rgba(40,32,18,0.16), inset 0 1px 0 rgba(255,255,255,.85)"
+                        : "0 6px 14px rgba(40,32,18,0.08)",
                     }}
                   >
                     <span
                       className="situation-kanji-char"
                       style={{
                         lineHeight: 1,
-                        color: C.gold,
+                        color: "#232323",
                         fontFamily: "'Noto Serif JP', serif",
-                        fontWeight: 800,
+                        fontWeight: 900,
                       }}
                     >
                       {k}
@@ -3788,25 +3488,24 @@ export default function App() {
           gap: 10px !important;
         }
         .situation-kanji-grid {
-          display: flex !important;
-          flex-wrap: wrap;
-          align-items: flex-start;
+          display: grid !important;
+          width: 100%;
         }
         .situation-word-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+          width: 100%;
         }
         .situation-kanji-card {
-          width: 76px;
-          height: 76px;
+          width: 100%;
           aspect-ratio: 1 / 1;
           min-height: 0;
-          padding: 12px 14px;
+          padding: 7px 6px;
           display: flex;
           align-items: center;
           justify-content: center;
         }
         .situation-kanji-char {
-          font-size: 42px;
+          font-size: clamp(30px, 9vw, 48px);
         }
         .situation-word-card {
           min-height: 94px;
@@ -3838,18 +3537,11 @@ export default function App() {
           .situation-word-grid {
             grid-template-columns: repeat(2, minmax(180px, 240px));
           }
-          .situation-kanji-grid {
-            display: flex !important;
-            flex-wrap: wrap;
-          }
           .situation-kanji-card {
-            width: 116px;
-            height: 116px;
-            min-height: 0;
-            padding: 16px 20px;
+            padding: 8px 7px;
           }
           .situation-kanji-char {
-            font-size: 44px;
+            font-size: clamp(40px, 4.8vw, 52px);
           }
           .situation-word-card {
             min-height: 140px;
@@ -3952,6 +3644,7 @@ export default function App() {
         {tab === "word" && (
           <WordScreen
             learned={learned}
+            learnedKanji={learnedKanji}
             onLearn={handleLearn}
             onLearnKanji={handleLearnKanji}
             words={words}
