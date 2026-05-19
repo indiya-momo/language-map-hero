@@ -43,11 +43,11 @@ id, title_ko, title_ja, description, image, thumbnail, kanji_1, kanji_2, kanji_3
 
 필수 출력 2: words 시트
 컬럼:
-id, word, reading, meaning, kanji, readingType, reading_part_1, reading_part_1_type, reading_part_2, reading_part_2_type, reading_part_3, reading_part_3_type, reading_part_4, reading_part_4_type, learningPoint, stars, jlpt, grade, tags, character_id, character_image, character_line_ja_1, character_line_ja_2, character_line_ja_3, character_line_ko_1, character_line_ko_2, character_line_ko_3
+id, word, reading, meaning, kanji, readingType, reading_part_1, reading_part_1_type, reading_part_2, reading_part_2_type, reading_part_3, reading_part_3_type, reading_part_4, reading_part_4_type, learningPoint, stars, jlpt, grade, tags, character_id, character_image, character_line_ja, character_line_ko
 
 필수 출력 3: kanji 시트
 컬럼:
-char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kunyomi, note, stars, jlpt, grade, tags, connected_word_ids, character_id, character_image, character_line_ja_1, character_line_ja_2, character_line_ja_3, character_line_ko_1, character_line_ko_2, character_line_ko_3
+char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kunyomi, note, stars, jlpt, grade, tags, connected_word_ids, character_id, character_image, character_line_ja, character_line_ko
 
 작성 규칙:
 - inventory가 제공되면 inventory 안에서 먼저 고른다.
@@ -59,9 +59,14 @@ char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kuny
 - situations.selectable_1~8에는 words.id를 넣는다.
 - kanji.connected_word_ids에는 연결되는 words.id를 쉼표로 넣는다.
 - words.kanji에는 단어를 구성하는 한자를 쉼표로 넣는다. 예: 緑,茶
-- readingType은 음독 중심이면 `on`, 훈독 중심이면 `kun`으로 쓴다.
+- readingType은 `on`, `kun`, `mixed`, `special`, `katakana` 중 하나를 쓴다.
 - reading은 단어 전체 발음이다. TTS는 이 값을 읽는다.
-- reading_part_*는 화면에서 빨강/파랑으로 나눠 보여줄 발음 조각이다. 음독은 `on`, 훈독은 `kun`으로 표시한다.
+- 발음이 한 종류면 `readingType`만 적어도 된다. 섞이면 `readingType`은 `mixed`로 두고 `reading_part_*`를 채운다.
+- reading_part_*는 화면에서 색으로 나눠 보여줄 발음 조각이다.
+- reading_part_*_type은 `on`, `kun`, `kata`, `special` 중 하나다. 가타카나·外来語 조각은 `kata`를 쓴다.
+- kanji에는 한자만 넣는다. 가타카나만 있는 단어는 `kanji`에 `-`를 쓴다. `生ビール`처럼 한자+가타카나는 `kanji`에 `生`만 넣는다.
+- `reading_part_1`은 `kanji` 첫 글자, `reading_part_2`는 두 번째 글자… 순서를 맞춘다. 한자맵에서 허브 옆 좌·우는 **그 글자의 part type**으로 정해진다 (훈=왼쪽, 음=오른쪽).
+- 2글자 이상 한자 단어는 한자맵용으로 part/type을 채우는 것을 권장한다.
 - character_image는 일단 `/images/characters/cat_food.png`를 사용한다.
 - image는 일단 `/images/situations/[상황id].png` 형태로 제안한다.
 - thumbnail은 일단 `/images/situations/[상황id]_thumb.png` 형태로 제안한다. 말풍선 없는 배경+캐릭터 버전이 좋다.

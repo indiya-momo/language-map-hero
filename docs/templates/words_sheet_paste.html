@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>words 시트 붙여넣기</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        max-width: 960px;
+        margin: 24px auto;
+        padding: 0 16px;
+        line-height: 1.5;
+      }
+      .steps {
+        background: #f5f0e6;
+        border: 1px solid #dcc9a8;
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+      }
+      button {
+        font-size: 15px;
+        font-weight: 700;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 999px;
+        background: #5c4a32;
+        color: #f2cf63;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+      button.secondary {
+        background: #fff;
+        color: #5c4a32;
+        border: 1px solid #dcc9a8;
+      }
+      #status {
+        margin-top: 10px;
+        min-height: 1.2em;
+        color: #2563eb;
+        font-weight: 600;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 12px;
+        margin-top: 16px;
+      }
+      td,
+      th {
+        border: 1px solid #ccc;
+        padding: 4px 6px;
+        white-space: nowrap;
+      }
+      th {
+        background: #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>words 시트 붙여넣기</h1>
+    <div class="steps">
+      <strong>구글 시트에 열 자동 분할로 넣는 방법</strong>
+      <ol>
+        <li>아래 <b>「표 복사」</b> 버튼 클릭</li>
+        <li>구글 시트 <b>words</b> 탭 → 붙여넣을 칸 <b>A1</b> 선택</li>
+        <li><b>Ctrl+V</b></li>
+      </ol>
+      <p>
+        CSV/TSV 텍스트 파일을 직접 붙여넣으면 한 셀에 몰립니다.
+        <b>HTML 표 복사</b>를 쓰면 열이 나뉩니다.
+      </p>
+    </div>
+
+    <button type="button" id="copyBtn">표 복사</button>
+    <button type="button" class="secondary" id="selectBtn">표만 선택</button>
+    <div id="status"></div>
+
+    <table id="sheet-table">
+      <thead>
+        <tr>
+          <th>id</th>
+          <th>word</th>
+          <th>reading</th>
+          <th>meaning</th>
+          <th>kanji</th>
+          <th>readingType</th>
+          <th>reading_part_1</th>
+          <th>reading_part_1_type</th>
+          <th>reading_part_2</th>
+          <th>reading_part_2_type</th>
+          <th>reading_part_3</th>
+          <th>reading_part_3_type</th>
+          <th>reading_part_4</th>
+          <th>reading_part_4_type</th>
+          <th>learningPoint</th>
+          <th>stars</th>
+          <th>jlpt</th>
+          <th>grade</th>
+          <th>tags</th>
+          <th>character_id</th>
+          <th>character_image</th>
+          <th>character_line_ja_1</th>
+          <th>character_line_ja_2</th>
+          <th>character_line_ja_3</th>
+          <th>character_line_ko_1</th>
+          <th>character_line_ko_2</th>
+          <th>character_line_ko_3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>w_namabeer</td>
+          <td>生ビール</td>
+          <td>なまびーる</td>
+          <td>생맥주</td>
+          <td>生</td>
+          <td>mixed</td>
+          <td>なま</td>
+          <td>kun</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>生は「なま」で訓読み。ビールは外来語。</td>
+          <td>4</td>
+          <td>N4</td>
+          <td>中2</td>
+          <td>음식</td>
+          <td>capy_dubu</td>
+          <td></td>
+          <td>生ビール</td>
+          <td>ください</td>
+          <td></td>
+          <td>생맥주</td>
+          <td>주세요</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>w_namasakana</td>
+          <td>生魚</td>
+          <td>なまざかな</td>
+          <td>생선(날것)</td>
+          <td>生,魚</td>
+          <td>mixed</td>
+          <td>なま</td>
+          <td>kun</td>
+          <td>ざかな</td>
+          <td>kun</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>生・魚ともに訓読み。</td>
+          <td>4</td>
+          <td>N4</td>
+          <td>小2</td>
+          <td>음식</td>
+          <td>capy_dubu</td>
+          <td></td>
+          <td>生魚</td>
+          <td>新鮮</td>
+          <td></td>
+          <td>생선</td>
+          <td>신선해</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>w_gakusei</td>
+          <td>学生</td>
+          <td>がくせい</td>
+          <td>학생</td>
+          <td>学,生</td>
+          <td>on</td>
+          <td>がく</td>
+          <td>on</td>
+          <td>せい</td>
+          <td>on</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>学生は音読み。生はここで「せい」。</td>
+          <td>5</td>
+          <td>N5</td>
+          <td>小1</td>
+          <td>학교</td>
+          <td>capy_dubu</td>
+          <td></td>
+          <td>私は</td>
+          <td>学生</td>
+          <td></td>
+          <td>나는</td>
+          <td>학생</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>w_seikatsu</td>
+          <td>生活</td>
+          <td>せいかつ</td>
+          <td>생활</td>
+          <td>生,活</td>
+          <td>on</td>
+          <td>せい</td>
+          <td>on</td>
+          <td>かつ</td>
+          <td>on</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>生活は音読み。</td>
+          <td>4</td>
+          <td>N4</td>
+          <td>小4</td>
+          <td>일상</td>
+          <td>capy_dubu</td>
+          <td></td>
+          <td>生活</td>
+          <td>大切</td>
+          <td></td>
+          <td>생활</td>
+          <td>중요해</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>w_isshou</td>
+          <td>一生</td>
+          <td>いっしょう</td>
+          <td>일생</td>
+          <td>一,生</td>
+          <td>on</td>
+          <td>いっ</td>
+          <td>on</td>
+          <td>しょう</td>
+          <td>on</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>一生の「生」は「しょう」と読む。</td>
+          <td>4</td>
+          <td>N3</td>
+          <td>小5</td>
+          <td>일상</td>
+          <td>capy_dubu</td>
+          <td></td>
+          <td>一生</td>
+          <td>懸命に</td>
+          <td></td>
+          <td>일생</td>
+          <td>열심히</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <script>
+      const table = document.getElementById("sheet-table");
+      const status = document.getElementById("status");
+
+      function tableToTsv(element) {
+        return [...element.querySelectorAll("tr")]
+          .map((row) =>
+            [...row.children]
+              .map((cell) => cell.textContent.replace(/\t/g, " ").replace(/\r?\n/g, " "))
+              .join("\t")
+          )
+          .join("\n");
+      }
+
+      function selectTable() {
+        const range = document.createRange();
+        range.selectNodeContents(table);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+
+      async function copyTable() {
+        const tsv = tableToTsv(table);
+        const html = table.outerHTML;
+
+        try {
+          if (window.ClipboardItem) {
+            await navigator.clipboard.write([
+              new ClipboardItem({
+                "text/html": new Blob([html], { type: "text/html" }),
+                "text/plain": new Blob([tsv], { type: "text/plain" }),
+              }),
+            ]);
+          } else {
+            selectTable();
+            document.execCommand("copy");
+          }
+          status.textContent = "복사됨 → 구글 시트 A1에 Ctrl+V 하세요.";
+        } catch (error) {
+          selectTable();
+          document.execCommand("copy");
+          status.textContent =
+            "표를 선택해 복사했습니다 → 구글 시트 A1에 Ctrl+V 하세요.";
+        }
+      }
+
+      document.getElementById("copyBtn").addEventListener("click", copyTable);
+      document.getElementById("selectBtn").addEventListener("click", () => {
+        selectTable();
+        status.textContent = "표가 선택됨 → Ctrl+C 후 시트에 붙여넣기.";
+      });
+    </script>
+  </body>
+</html>

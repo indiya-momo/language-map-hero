@@ -1,0 +1,6 @@
+id	word	reading	meaning	kanji	readingType	reading_part_1	reading_part_1_type	reading_part_2	reading_part_2_type	reading_part_3	reading_part_3_type	reading_part_4	reading_part_4_type	learningPoint	stars	jlpt	grade	tags	character_id	character_image	character_line_ja_1	character_line_ja_2	character_line_ja_3	character_line_ko_1	character_line_ko_2	character_line_ko_3
+w_namabeer	生ビール	なまびーる	생맥주	生	mixed	なま	kun							生は「なま」で訓読み。ビールは外来語。	4	N4	中2	음식	capy_dubu		生ビール	ください		생맥주	주세요	
+w_namasakana	生魚	なまざかな	생선(날것)	生,魚	mixed	なま	kun	ざかな	kun					生・魚ともに訓読み。	4	N4	小2	음식	capy_dubu		生魚	新鮮		생선	신선해	
+w_gakusei	学生	がくせい	학생	学,生	on	がく	on	せい	on					学生は音読み。生はここで「せい」。	5	N5	小1	학교	capy_dubu		私は	学生		나는	학생	
+w_seikatsu	生活	せいかつ	생활	生,活	on	せい	on	かつ	on					生活は音読み。	4	N4	小4	일상	capy_dubu		生活	大切		생활	중요해	
+w_isshou	一生	いっしょう	일생	一,生	on	いっ	on	しょう	on					一生の「生」は「しょう」と読む。	4	N3	小5	일상	capy_dubu		一生	懸命に		일생	열심히	

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "w_namabeer",
+    "word": "生ビール",
+    "reading": "なまびーる",
+    "meaning": "생맥주",
+    "kanji": "生",
+    "readingType": "mixed",
+    "reading_part_1": "なま",
+    "reading_part_1_type": "kun",
+    "learningPoint": "生は「なま」で訓読み。ビールは外来語。",
+    "stars": "4",
+    "jlpt": "N4",
+    "grade": "中2",
+    "tags": "음식",
+    "character_id": "capy_dubu",
+    "character_line_ja": "生ビール|ください",
+    "character_line_ko": "생맥주|주세요"
+  },
+  {
+    "id": "w_gakusei",
+    "word": "学生",
+    "reading": "がくせい",
+    "meaning": "학생",
+    "kanji": "学,生",
+    "readingType": "on",
+    "reading_part_1": "がく",
+    "reading_part_1_type": "on",
+    "reading_part_2": "せい",
+    "reading_part_2_type": "on",
+    "learningPoint": "学生は音読み。生はここで「せい」。",
+    "stars": "5",
+    "jlpt": "N5",
+    "grade": "小1",
+    "tags": "학교",
+    "character_id": "capy_dubu",
+    "character_line_ja": "私は|学生",
+    "character_line_ko": "나는|학생"
+  }
+]

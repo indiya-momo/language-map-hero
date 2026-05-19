@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const SPREADSHEET_ID =
@@ -95,20 +95,248 @@ async function fetchSheet(sheetName) {
   return rowsToObjects(parseCsv(csv));
 }
 
-async function main() {
-  console.log(`Syncing Google Sheet: ${SPREADSHEET_ID}`);
+const KANJI_LEGACY_VARIANTS = {
+  靑: "青",
+};
 
-  for (const sheet of sheets) {
-    const rows = await fetchSheet(sheet.sheetName);
-    const outputPath = path.resolve(sheet.outputPath);
+function normalizeKanjiChar(value = "") {
+  const normalized = String(value).trim().normalize("NFKC");
+  return KANJI_LEGACY_VARIANTS[normalized] || normalized;
+}
 
-    await mkdir(path.dirname(outputPath), { recursive: true });
-    await writeFile(outputPath, `${JSON.stringify(rows, null, 2)}\n`, "utf8");
+function normalizeSituationRows(rows) {
+  return rows.map((row) => {
+    const next = { ...row };
+    for (let index = 1; index <= 4; index += 1) {
+      const key = `kanji_${index}`;
+      if (next[key]) next[key] = normalizeKanjiChar(next[key]);
+    }
+    return next;
+  });
+}
 
-    console.log(`- ${sheet.sheetName}: ${rows.length} rows -> ${sheet.outputPath}`);
+function normalizeKanjiRows(rows) {
+  return rows.map((row) => {
+    if (!row.char) return row;
+    return { ...row, char: normalizeKanjiChar(row.char) };
+  });
+}
+
+const READING_PATCH_KEYS = new Set([
+  "reading",
+  "readingType",
+  "kanji",
+  "reading_part_1",
+  "reading_part_1_type",
+  "reading_part_2",
+  "reading_part_2_type",
+  "reading_part_3",
+  "reading_part_3_type",
+  "reading_part_4",
+  "reading_part_4_type",
+]);
+
+function kataToHira(value = "") {
+  return String(value).replace(/[\u30A1-\u30F6]/g, (char) =>
+    String.fromCharCode(char.charCodeAt(0) - 0x60)
+  );
+}
+
+function isKatakanaWord(value = "") {
+  const text = String(value).trim();
+  if (!text) return false;
+  return [...text].every(
+    (char) =>
+      (char >= "\u30A0" && char <= "\u30FF") || char === "ー" || char === "・"
+  );
+}
+
+function hasKanjiColumn(value = "") {
+  const text = String(value).trim();
+  return Boolean(text && text !== "-");
+}
+
+function splitKanjiList(value = "") {
+  return String(value)
+    .split(",")
+    .map((item) => normalizeKanjiChar(item.trim()))
+    .filter((item) => item && item !== "-" && item !== "ー");
+}
+
+function countReadingParts(row) {
+  let count = 0;
+  for (let index = 1; index <= 4; index += 1) {
+    if (String(row[`reading_part_${index}`] || "").trim()) count += 1;
+  }
+  return count;
+}
+
+function validateWordRowsForKanjiMap(words) {
+  words.forEach((row) => {
+    if (row.readingType === "katakana" || !hasKanjiColumn(row.kanji)) return;
+
+    const kanji = splitKanjiList(row.kanji);
+    const partCount = countReadingParts(row);
+    if (kanji.length >= 2 && partCount > 0 && partCount !== kanji.length) {
+      console.warn(
+        `  ! map reading parts: ${row.id} kanji=${kanji.length} parts=${partCount} (should match 1:1)`
+      );
+    }
+  });
+}
+
+function normalizeWordRow(row) {
+  const next = { ...row };
+  const word = String(next.word || "").trim();
+
+  if (!hasKanjiColumn(next.kanji)) {
+    next.kanji = "-";
   }
 
-  console.log("Done.");
+  if (!next.readingType) {
+    if (next.kanji === "-" && isKatakanaWord(word)) {
+      next.readingType = "katakana";
+    } else if (next.kanji !== "-") {
+      next.readingType = "on";
+    }
+  }
+
+  if (next.readingType === "katakana") {
+    next.kanji = "-";
+    if (!next.reading && word) {
+      next.reading = kataToHira(word);
+    }
+  }
+
+  return next;
+}
+
+function mergeWordReadingPatches(words, patches) {
+  if (!patches.length) {
+    return words.map(normalizeWordRow);
+  }
+
+  const patchById = new Map(patches.map((row) => [row.id, row]));
+
+  return words.map((row) => {
+    const patch = patchById.get(row.id);
+    if (!patch) return normalizeWordRow(row);
+
+    const merged = { ...row };
+    Object.entries(patch).forEach(([key, value]) => {
+      if (key === "id" || !READING_PATCH_KEYS.has(key)) return;
+      if (value !== undefined && value !== null && String(value).trim() !== "") {
+        merged[key] = String(value).trim();
+      }
+    });
+    return normalizeWordRow(merged);
+  });
+}
+
+function mergeWordLocalOverlay(words, localRows) {
+  if (!localRows.length) return words;
+
+  const byId = new Map(words.map((row) => [row.id, row]));
+  localRows.forEach((row) => {
+    if (!row.id) return;
+    byId.set(row.id, { ...(byId.get(row.id) || {}), ...row });
+    console.log(`  ~ local word: ${row.id}`);
+  });
+
+  return [...byId.values()];
+}
+
+function mergeWordSupplements(words, situations, supplements, { allowUpsert = false } = {}) {
+  const wordIds = new Set(words.map((row) => row.id));
+  const referencedIds = new Set();
+
+  situations.forEach((situation) => {
+    for (let index = 1; index <= 8; index += 1) {
+      const wordId = situation[`selectable_${index}`];
+      if (wordId) referencedIds.add(wordId);
+    }
+  });
+
+  const merged = [...words];
+  supplements.forEach((row) => {
+    if (!row.id) return;
+
+    const existingIndex = merged.findIndex((item) => item.id === row.id);
+    if (existingIndex >= 0) {
+      if (!allowUpsert) return;
+      merged[existingIndex] = { ...merged[existingIndex], ...row };
+      console.log(`  ~ supplement word: ${row.id}`);
+      return;
+    }
+
+    if (!referencedIds.has(row.id)) return;
+    merged.push(row);
+    wordIds.add(row.id);
+    console.log(`  + supplement word: ${row.id}`);
+  });
+
+  return merged;
+}
+
+async function loadJsonIfExists(filePath) {
+  try {
+    return JSON.parse(await readFile(filePath, "utf8"));
+  } catch {
+    return [];
+  }
+}
+
+async function writeJson(outputPath, rows) {
+  await mkdir(path.dirname(outputPath), { recursive: true });
+  await writeFile(outputPath, `${JSON.stringify(rows, null, 2)}\n`, "utf8");
+}
+
+async function main() {
+  const localMode = process.argv.includes("--local");
+  const dataDir = path.resolve("public/data");
+
+  let situations;
+  let words;
+  let kanji;
+
+  if (localMode) {
+    console.log("Local data mode (Google Sheet skipped).");
+    situations = normalizeSituationRows(
+      await loadJsonIfExists(path.join(dataDir, "situations.json"))
+    );
+    words = await loadJsonIfExists(path.join(dataDir, "words.json"));
+    kanji = normalizeKanjiRows(await loadJsonIfExists(path.join(dataDir, "kanji.json")));
+  } else {
+    console.log(`Syncing Google Sheet: ${SPREADSHEET_ID}`);
+    situations = normalizeSituationRows(await fetchSheet("situations"));
+    words = await fetchSheet("words");
+    kanji = normalizeKanjiRows(await fetchSheet("kanji"));
+  }
+
+  const supplements = await loadJsonIfExists(path.join(dataDir, "words.supplement.json"));
+  const readingPatches = await loadJsonIfExists(path.join(dataDir, "words.reading-patch.json"));
+  const localWords = await loadJsonIfExists(path.join(dataDir, "words.local.json"));
+
+  words = mergeWordLocalOverlay(words, localWords);
+  words = mergeWordSupplements(words, situations, supplements, {
+    allowUpsert: localMode,
+  });
+  words = mergeWordReadingPatches(words, readingPatches);
+  validateWordRowsForKanjiMap(words);
+
+  const outputs = [
+    { sheetName: "situations", rows: situations, outputPath: "public/data/situations.json" },
+    { sheetName: "words", rows: words, outputPath: "public/data/words.json" },
+    { sheetName: "kanji", rows: kanji, outputPath: "public/data/kanji.json" },
+  ];
+
+  for (const sheet of outputs) {
+    const outputPath = path.resolve(sheet.outputPath);
+    await writeJson(outputPath, sheet.rows);
+    console.log(`- ${sheet.sheetName}: ${sheet.rows.length} rows -> ${sheet.outputPath}`);
+  }
+
+  console.log(localMode ? "Done (local)." : "Done.");
 }
 
 main().catch((error) => {

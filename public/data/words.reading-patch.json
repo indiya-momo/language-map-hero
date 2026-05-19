@@ -1,0 +1,111 @@
+[
+  {
+    "id": "w_gyunyu",
+    "reading_part_1": "ぎゅう",
+    "reading_part_1_type": "on",
+    "reading_part_2": "にゅう",
+    "reading_part_2_type": "on"
+  },
+  {
+    "id": "w_coffee",
+    "reading": "こーひー",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_juice",
+    "reading": "じゅーす",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_beer",
+    "reading": "びーる",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_soda",
+    "reading": "そーだ",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_ebi",
+    "reading_part_1": "えび",
+    "reading_part_1_type": "special"
+  },
+  {
+    "id": "w_ham",
+    "reading": "はむ",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_cheese",
+    "reading": "ちーず",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_rettuce",
+    "reading": "れたす",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_potato",
+    "reading": "ぽてと",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_fruit",
+    "reading": "ふるーつ",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_cream",
+    "reading": "くりーむ",
+    "kanji": "-",
+    "readingType": "katakana"
+  },
+  {
+    "id": "w_iriguchi",
+    "readingType": "mixed",
+    "reading_part_1": "いり",
+    "reading_part_1_type": "kun",
+    "reading_part_2": "ぐち",
+    "reading_part_2_type": "on"
+  },
+  {
+    "id": "w_deguchi",
+    "readingType": "mixed",
+    "reading_part_1": "で",
+    "reading_part_1_type": "kun",
+    "reading_part_2": "ぐち",
+    "reading_part_2_type": "on"
+  },
+  {
+    "id": "w_aoiro",
+    "reading_part_1": "あお",
+    "reading_part_1_type": "kun",
+    "reading_part_2": "いろ",
+    "reading_part_2_type": "kun"
+  },
+  {
+    "id": "w_akairo",
+    "reading_part_1": "あか",
+    "reading_part_1_type": "kun",
+    "reading_part_2": "いろ",
+    "reading_part_2_type": "kun"
+  },
+  {
+    "id": "w_kiiro",
+    "reading_part_1": "き",
+    "reading_part_1_type": "kun",
+    "reading_part_2": "いろ",
+    "reading_part_2_type": "kun"
+  }
+]

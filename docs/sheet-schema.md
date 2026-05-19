@@ -50,10 +50,10 @@ Required columns:
 - `word`: Japanese word, for example `緑茶`.
 - `reading`: Hiragana reading, for example `りょくちゃ`.
 - `meaning`: Korean meaning.
-- `kanji`: Comma-separated kanji list, for example `緑,茶`.
-- `readingType`: `on` or `kun`. Use the reading type that best explains this word in the current card.
-- `reading_part_1` through `reading_part_4`: Optional reading chunks for color display, for example `いり`, `ぐち`.
-- `reading_part_1_type` through `reading_part_4_type`: Optional chunk type, `on` or `kun`.
+- `kanji`: Comma-separated kanji list for MAP and kanji breakdown, for example `緑,茶`. Use only hanja characters. For katakana-only words, use `-`. For mixed words such as `生ビール`, list only the hanja part, for example `生`.
+- `readingType`: Word-level reading category. Allowed values: `on`, `kun`, `mixed`, `special`, `katakana`.
+- `reading_part_1` through `reading_part_4`: Optional reading chunks for colored reading display. Required when `readingType` is `mixed`.
+- `reading_part_1_type` through `reading_part_4_type`: Chunk type for each reading part. Allowed values: `on`, `kun`, `kata`, `special`.
 - `learningPoint`: Short learning explanation.
 - `stars`: Difficulty or importance, 1 to 5.
 - `jlpt`: JLPT level, for example `N5`.
@@ -61,17 +61,75 @@ Required columns:
 - `tags`: Comma-separated tags, for example `편의점,음식`. The first tag is the MAP category background.
 - `character_id`: Character id, for example `cat_food`.
 - `character_image`: Public character image path.
-- `character_line_ja_1` through `character_line_ja_3`: Character line in Japanese.
-- `character_line_ko_1` through `character_line_ko_3`: Korean translation.
+- `character_line_ja`: Character speech in Japanese. Line breaks in the cell, or `|` between lines. Example: `生ビール|ください`.
+- `character_line_ko`: Korean translation. Same format.
+- `character_line_ja_1`~`_3` / `character_line_ko_1`~`_3`: Legacy. Still works, but prefer single fields above.
 
 Template rule:
 
 - Word card is for learning, so it should show reading, meaning, kanji breakdown, learning point, and a character reaction.
-- The top reading should use `reading` for TTS, and `reading_part_*` for red/blue visual chunks when mixed readings are needed.
+- `reading` is the full pronunciation used for TTS, for example `ぎゅうにゅう`, `いりぐち`, `なまびーる`.
+- Use `reading_part_*` when the pronunciation should be shown in colored chunks.
 - The first `tags` value controls the MAP category. Put the broad world first, for example `편의점,음식` or `교통,여행`.
 - Character lines should be short. Three lines is the maximum.
 - Word selection should prioritize Japanese elementary grade 1 kanji, JLPT N5 words, or words immediately useful during travel in Japan.
 - If a word is grade 2+ or N4, it should still be highly practical in a real travel situation.
+
+### readingType
+
+| Value | When to use | Example |
+|-------|-------------|---------|
+| `on` | The whole word is mainly on-yomi | `牛乳`, `緑茶` |
+| `kun` | The whole word is mainly kun-yomi | `玉子`, `お水` |
+| `mixed` | The word mixes on, kun, and/or katakana chunks. Fill `reading_part_*` | `入り口`, `生ビール` |
+| `special` | The reading does not split cleanly into on/kun rules | `海老` |
+| `katakana` | Katakana-only word with no hanja in `kanji` | `コーヒー`, `ハム` |
+
+### reading_part_* and reading_part_*_type
+
+Use these when the reading should be split into colored chunks.
+
+**한자 맵 규칙:** `reading_part_1`은 `kanji`의 첫 글자, `reading_part_2`는 두 번째 글자… 순서가 **1:1**이어야 한다. 허브 옆 좌·우(훈=왼쪽, 음=오른쪽)는 **그 허브 글자의 part type**으로 정해진다. `map_hub` 컬럼은 쓰지 않는다.
+
+| Type | Meaning | App color | 한자 맵 위치 (해당 글자 기준) |
+|------|---------|-----------|-------------------------------|
+| `on` | On-yomi chunk | Red | 허브 **오른쪽** |
+| `kun` | Kun-yomi chunk | Blue | 허브 **왼쪽** |
+| `kata` | Katakana or loanword chunk | Separate highlight | (한자 타일 없음, 단어 카드용) |
+| `special` | Irregular / 熟字訓 chunk | Gold | 허브 **아래** |
+
+Examples:
+
+| word | reading | readingType | kanji | part1 | type1 | part2 | type2 | 맵 (`生` 허브) |
+|------|---------|-------------|-------|-------|-------|-------|-------|----------------|
+| 牛乳 | ぎゅうにゅう | `on` | 牛,乳 | `ぎゅう` | `on` | `にゅう` | `on` | — |
+| 入り口 | いりぐち | `mixed` | 入,口 | `いり` | `kun` | `ぐち` | `on` | — |
+| 生ビール | なまびーる | `mixed` | 生 | `なま` | `kun` | | | `生` **왼쪽** |
+| 学生 | がくせい | `on` | 学,生 | `がく` | `on` | `せい` | `on` | `生` **오른쪽** |
+| 一生 | いっしょう | `on` | 一,生 | `いっ` | `on` | `しょう` | `on` | `生` **오른쪽** |
+| 玉子 | たまご | `kun` | 玉,子 | leave blank | | | | |
+| 海老 | えび | `special` | 海,老 | `えび` | `special` | | | |
+| コーヒー | | `katakana` | `-` | leave blank | | | | 맵 제외 |
+
+`生` 허브 예시 (배운 단어가 `kanji`에 `生`을 포함하면 양쪽 허브에 각각 붙을 수 있음):
+
+| word | kanji | part for 生 | type | `生` 옆 위치 |
+|------|-------|-------------|------|-------------|
+| 生ビール | 生 | なま | kun | 왼쪽 |
+| 生魚 | 生,魚 | なま | kun | 왼쪽 |
+| 学生 | 学,生 | せい | on | 오른쪽 |
+| 生活 | 生,活 | せい | on | 오른쪽 |
+| 一生 | 一,生 | しょう | on | 오른쪽 |
+
+Writing order:
+
+1. Fill `word`, `reading`, and `meaning`.
+2. Fill `kanji` with hanja only (comma order = reading_part order).
+3. If every kanji chunk uses the same style, `readingType` alone may be enough for simple words.
+4. If readings differ per kanji, or the word is `mixed` / used on the kanji map, fill **one `reading_part_*` per kanji**.
+5. For katakana-only words, set `kanji` to `-` and `readingType` to `katakana`.
+6. For `生ビール`-style words, put only `生` in `kanji` and put `なま` + `kun` in `reading_part_1`.
+7. Explain loanword or irregular parts in `learningPoint`, for example `ビールは外来語`.
 
 ## kanji
 
@@ -95,8 +153,9 @@ Required columns:
 - `connected_word_ids`: Comma-separated word ids connected to this kanji.
 - `character_id`: Character id.
 - `character_image`: Public character image path.
-- `character_line_ja_1` through `character_line_ja_3`: Character line in Japanese.
-- `character_line_ko_1` through `character_line_ko_3`: Korean translation.
+- `character_line_ja`: Character speech in Japanese. Line breaks or `|` between lines.
+- `character_line_ko`: Korean translation. Same format.
+- `character_line_ja_1`~`_3` / `character_line_ko_1`~`_3`: Legacy. Still works.
 
 Template rule:
 
