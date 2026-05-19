@@ -58,7 +58,7 @@ Required columns:
 - `stars`: Difficulty or importance, 1 to 5.
 - `jlpt`: JLPT level, for example `N5`.
 - `grade`: Japanese school grade, for example `小2`.
-- `tags`: Comma-separated tags, for example `음식,편의점`.
+- `tags`: Comma-separated tags, for example `편의점,음식`. The first tag is the MAP category background.
 - `character_id`: Character id, for example `cat_food`.
 - `character_image`: Public character image path.
 - `character_line_ja_1` through `character_line_ja_3`: Character line in Japanese.
@@ -68,6 +68,7 @@ Template rule:
 
 - Word card is for learning, so it should show reading, meaning, kanji breakdown, learning point, and a character reaction.
 - The top reading should use `reading` for TTS, and `reading_part_*` for red/blue visual chunks when mixed readings are needed.
+- The first `tags` value controls the MAP category. Put the broad world first, for example `편의점,음식` or `교통,여행`.
 - Character lines should be short. Three lines is the maximum.
 - Word selection should prioritize Japanese elementary grade 1 kanji, JLPT N5 words, or words immediately useful during travel in Japan.
 - If a word is grade 2+ or N4, it should still be highly practical in a real travel situation.
