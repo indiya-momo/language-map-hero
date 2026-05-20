@@ -54,7 +54,7 @@ export function MahjongKanjiTile({
           flex: fluid ? undefined : "0 0 auto",
           borderRadius: 8,
           background: C.panel,
-          border: `2px solid ${C.border}`,
+          border: `2px solid ${plain ? "transparent" : C.border}`,
           textAlign: "center",
           cursor: onClick ? "pointer" : "default",
           boxShadow: "0 6px 14px rgba(40,32,18,0.08)",

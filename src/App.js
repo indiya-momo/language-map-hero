@@ -4,7 +4,9 @@ import { getWordKanji, normalizeKanjiChar } from "./utils/content";
 import {
   STORAGE_LEARNED,
   STORAGE_LEARNED_KANJI,
+  STORAGE_ACTIVE_DAYS,
   loadStoredSet,
+  recordActiveDay,
   saveStoredSet,
 } from "./utils/progressStorage";
 import { clearKanjiMapPan } from "./utils/kanjiMapPanStorage";
@@ -63,6 +65,7 @@ export default function App() {
 
   const handleLearn = useCallback(
     (id) => {
+      recordActiveDay();
       setLearned((prev) => new Set([...prev, id]));
       const word = words.find((item) => item.id === id);
       if (!word) return;
@@ -76,6 +79,7 @@ export default function App() {
   );
 
   const handleLearnKanji = useCallback((char) => {
+    recordActiveDay();
     setLearnedKanji((prev) => new Set([...prev, normalizeKanjiChar(char)]));
   }, []);
 
@@ -91,6 +95,7 @@ export default function App() {
     if (typeof window !== "undefined") {
       window.localStorage.removeItem(STORAGE_LEARNED);
       window.localStorage.removeItem(STORAGE_LEARNED_KANJI);
+      window.localStorage.removeItem(STORAGE_ACTIVE_DAYS);
       clearKanjiMapPan();
       clearTileLayout();
       clearMapPlayState();
@@ -173,7 +178,7 @@ export default function App() {
             {[
               ["word", "단어"],
               ["map", "맵"],
-              ["test", "테스트"],
+              ["test", "확인"],
               ["gallery", "갤러리"],
             ].map(([key, label]) => (
               <button
@@ -261,7 +266,6 @@ export default function App() {
             learned={learned}
             learnedKanji={learnedKanji}
             words={words}
-            kanjiInfo={kanjiInfo}
           />
         )}
       </div>

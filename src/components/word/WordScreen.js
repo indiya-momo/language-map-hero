@@ -69,7 +69,7 @@ export default function WordScreen({
             onClick={() => openSituation(s)}
             style={{
               cursor: "pointer",
-              border: `1px solid ${C.border}`,
+              border: "none",
               borderRadius: 16,
               padding: 8,
               background: C.panel,
@@ -296,7 +296,7 @@ export default function WordScreen({
                   style={{
                     borderRadius: 16,
                     background: isLearned ? C.brownDark : C.panel,
-                    border: `2px solid ${isLearned ? C.brownLight : C.border}`,
+                    border: "none",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "center",

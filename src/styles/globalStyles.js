@@ -15,8 +15,17 @@ export function getGlobalStyles() {
           padding-left: max(10px, env(safe-area-inset-left, 0px));
           padding-right: max(10px, env(safe-area-inset-right, 0px));
         }
-        .app-tab {
-          min-height: 34px;
+          .app-tab {
+            min-height: 34px;
+          }
+        .ip-banner__img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center top;
+          display: block;
         }
         .map-kanji-hud__hint {
           line-height: 1.35;

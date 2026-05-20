@@ -14,6 +14,9 @@ import {
 import { getWordKanji } from "../../utils/content";
 import KanjiScrollMap from "./KanjiScrollMap";
 import MapProgressRing from "./MapProgressRing";
+import CharacterAvatar from "../characters/CharacterAvatar";
+import CharacterSpotlight from "../characters/CharacterSpotlight";
+import { MAP_KANJI_MASCOT } from "../../constants/characters";
 
 function buildCategorySummaries(mapSourceWords) {
   return Object.values(
@@ -125,25 +128,15 @@ export default function MapScreen({
         style={{
           height: "100%",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 12,
-          opacity: 0.4,
+          padding: 24,
         }}
       >
-        <div
-          style={{
-            fontSize: 72,
-            fontFamily: "'Noto Serif JP', serif",
-            color: C.grayMid,
-          }}
-        >
-          漢
-        </div>
-        <div style={{ fontSize: 13, color: C.textMuted }}>
-          한자가 연결된 단어를 학습하면 지도가 펼쳐집니다
-        </div>
+        <CharacterSpotlight
+          characterKey="podo"
+          message="한자가 연결된 단어를 학습하면 지도가 펼쳐져요."
+        />
       </div>
     );
   }
@@ -349,11 +342,22 @@ export default function MapScreen({
           }}
         >
           <div style={{ padding: "12px 14px 8px", position: "relative", zIndex: 1 }}>
-            <div style={{ color: C.gold, fontWeight: 900, fontSize: 17 }}>
-              일본어 탐험 지도
-            </div>
-            <div style={{ color: C.textMuted, fontSize: 11, marginTop: 2 }}>
-              구역을 골라 카드를 모아보세요
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
+              <CharacterAvatar characterKey="podo" size={40} />
+              <div>
+                <div style={{ color: C.gold, fontWeight: 900, fontSize: 17 }}>
+                  일본어 탐험 지도
+                </div>
+                <div style={{ color: C.textMuted, fontSize: 11, marginTop: 2 }}>
+                  포도와 함께 구역을 골라 카드를 모아보세요
+                </div>
+              </div>
             </div>
           </div>
 
@@ -490,6 +494,14 @@ export default function MapScreen({
                     flexWrap: "wrap",
                   }}
                 >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                  }}
+                >
+                  <CharacterAvatar characterKey={MAP_KANJI_MASCOT} size={36} />
                   <div
                     style={{
                       color: C.gold,
@@ -499,6 +511,7 @@ export default function MapScreen({
                   >
                     한자 맵
                   </div>
+                </div>
                   <div
                     style={{
                       borderRadius: 999,
@@ -520,7 +533,7 @@ export default function MapScreen({
                     lineHeight: 1.4,
                   }}
                 >
-                  단어 패를 맞추며 점수를 올려요
+                  모모와 함께 단어 패를 맞추며 점수를 올려요
                 </div>
               </div>
               <div
