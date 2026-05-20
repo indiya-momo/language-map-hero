@@ -4,6 +4,17 @@ export function getLearnedKanjiGalleryChars(learnedKanji) {
   return [...learnedKanji].map(normalizeKanjiChar).filter(Boolean);
 }
 
+/** Map hubs: gallery-learned kanji + every kanji in learned words. */
+export function getMapHubChars(learnedKanji, words, learned) {
+  const chars = new Set(getLearnedKanjiGalleryChars(learnedKanji));
+  words.forEach((word) => {
+    if (!learned.has(word.id)) return;
+    if (word.readingType === "katakana") return;
+    getWordKanji(word).forEach((char) => chars.add(normalizeKanjiChar(char)));
+  });
+  return [...chars];
+}
+
 export function getLearnedKanjiPreviewChars(learnedKanji, limit = 5) {
   const chars = getLearnedKanjiGalleryChars(learnedKanji);
   if (chars.length <= limit) return chars;

@@ -1,10 +1,11 @@
 import React from "react";
 import { C } from "../../theme/colors";
+import { MapTileShell } from "../map/mapTileChrome";
 import { kataToHira } from "../../utils/content";
 
 const MAHJONG_GOLD_GRADIENT = "linear-gradient(90deg, #d4921f, #f2cf63)";
 
-export function MahjongGoldBar({ height }) {
+export function MahjongGoldBar({ height, map = false }) {
   return (
     <div
       className="mahjong-kanji-tile__gold"
@@ -12,7 +13,12 @@ export function MahjongGoldBar({ height }) {
         height,
         minHeight: height,
         flexShrink: 0,
-        background: MAHJONG_GOLD_GRADIENT,
+        background: map
+          ? "linear-gradient(90deg, #b87a14 0%, #dba828 38%, #f0d060 62%, #c9921c 100%)"
+          : MAHJONG_GOLD_GRADIENT,
+        boxShadow: map
+          ? "inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(0,0,0,0.12)"
+          : undefined,
       }}
     />
   );
@@ -26,6 +32,8 @@ export function MahjongKanjiTile({
   blackInk = false,
   plain = false,
   fluid = false,
+  tileWidth: tileWidthProp,
+  fillCell = false,
   onClick,
 }) {
   const kanjiFontSize = fluid
@@ -73,8 +81,59 @@ export function MahjongKanjiTile({
   }
 
   if (blackInk) {
-    const tileWidth = fluid ? "100%" : compact ? 72 : 92;
-    const goldBarHeight = compact ? 5 : 7;
+    const tileWidth = fillCell
+      ? "100%"
+      : fluid
+        ? "100%"
+        : tileWidthProp ?? (compact ? 72 : 92);
+    const goldBarHeight =
+      fillCell && tileWidthProp != null
+        ? Math.max(2, Math.round(tileWidthProp * 0.07))
+        : fillCell || tileWidthProp != null
+          ? 3
+          : compact
+            ? 5
+            : 7;
+    const inkKanjiSize =
+      fillCell || tileWidthProp != null
+        ? Math.round((tileWidthProp || 43) * 0.54)
+        : kanjiFontSize;
+
+    if (fillCell && tileWidthProp != null) {
+      return (
+        <div
+          className="mahjong-kanji-tile"
+          style={{ width: "100%", height: "100%", pointerEvents: "none" }}
+        >
+          <MapTileShell>
+            <div
+              style={{
+                flex: "1 1 auto",
+                minHeight: 0,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "0 2px",
+              }}
+            >
+              <div
+                style={{
+                  fontSize: inkKanjiSize,
+                  color: "#1f1f1f",
+                  fontFamily: "'Noto Serif JP', serif",
+                  fontWeight: 900,
+                  textAlign: "center",
+                  lineHeight: 1,
+                  textShadow: "0 1px 0 rgba(255,255,255,0.35)",
+                }}
+              >
+                {char}
+              </div>
+            </div>
+          </MapTileShell>
+        </div>
+      );
+    }
 
     return (
       <button
@@ -83,25 +142,36 @@ export function MahjongKanjiTile({
         className="mahjong-kanji-tile"
         style={{
           width: tileWidth,
-          flex: fluid ? undefined : "0 0 auto",
+          height: fillCell ? "100%" : undefined,
+          flex: fluid || fillCell ? undefined : "0 0 auto",
           border: "none",
-          borderRadius: 10,
+          borderRadius: fillCell ? 0 : 10,
           padding: 0,
-          background: "linear-gradient(180deg, #fffdf7 0%, #f3ead3 78%, #e7dbc0 100%)",
-          boxShadow: "0 10px 18px rgba(40,32,18,0.12), inset 0 1px 0 rgba(255,255,255,.75)",
+          background:
+            "linear-gradient(180deg, #fffdf7 0%, #f3ead3 78%, #e7dbc0 100%)",
+          boxShadow: fillCell
+            ? "inset 0 1px 0 rgba(255,255,255,.75)"
+            : "0 10px 18px rgba(40,32,18,0.12), inset 0 1px 0 rgba(255,255,255,.75)",
           overflow: "hidden",
           cursor: onClick ? "pointer" : "default",
+          pointerEvents: fillCell || (tileWidthProp != null && !onClick) ? "none" : "auto",
           display: "flex",
           flexDirection: "column",
-          aspectRatio: "92 / 93",
+          aspectRatio: fillCell || tileWidthProp != null ? undefined : "92 / 93",
+          boxSizing: "border-box",
         }}
       >
         <MahjongGoldBar height={goldBarHeight} />
         <div
           style={{
             flex: "1 1 auto",
-            minHeight: 0,
-            padding: compact ? "6px 6px" : "8px 8px",
+            minHeight: fillCell ? 0 : tileWidthProp != null ? tileWidthProp + 8 : 0,
+            padding:
+              fillCell || tileWidthProp != null
+                ? "2px 3px 2px"
+                : compact
+                  ? "6px 6px"
+                  : "8px 8px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -109,7 +179,7 @@ export function MahjongKanjiTile({
         >
           <div
             style={{
-              fontSize: kanjiFontSize,
+              fontSize: inkKanjiSize,
               color: "#232323",
               fontFamily: "'Noto Serif JP', serif",
               fontWeight: 900,
@@ -120,7 +190,7 @@ export function MahjongKanjiTile({
             {char}
           </div>
         </div>
-        <MahjongGoldBar height={goldBarHeight} />
+        {!fillCell && <MahjongGoldBar height={goldBarHeight} />}
       </button>
     );
   }
@@ -175,7 +245,7 @@ export function MahjongKanjiTile({
           style={{
             height: 1,
             background: "#dcc9a8",
-            margin: compact ? "3px 2px" : "5px 4px",
+            margin: compact ? "1px 2px" : "2px 4px",
           }}
         />
         <div

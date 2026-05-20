@@ -16,6 +16,7 @@ export function isKatakanaWord(value = "") {
 }
 
 export function getReadingColor(type) {
+  if (type === "neutral") return C.text;
   if (type === "on") return C.onColor;
   if (type === "kun") return C.kunColor;
   if (type === "kata") return C.kataColor;
@@ -144,6 +145,66 @@ export function normalizeWord(row) {
   };
 }
 
+function extractKatakanaSuffix(surface = "") {
+  const match = String(surface).match(/[\u30A0-\u30FFー・]+$/);
+  return match ? match[0] : "";
+}
+
+function splitHiraganaReadingPrefix(surface = "", reading = "") {
+  const match = String(surface).match(/^([ぁ-んー]+)/);
+  if (!match) return null;
+  const prefixHira = kataToHira(match[1]);
+  if (!prefixHira || !String(reading).startsWith(prefixHira)) return null;
+  const rest = String(reading).slice(prefixHira.length);
+  if (!rest) return null;
+  return { prefix: prefixHira, rest };
+}
+
+/** Colored yomi line on word cards: お=neutral, kanji reading=on/kun, loanword katakana=neutral. */
+export function getWordReadingDisplayParts(word) {
+  if (!word) return [];
+
+  const surface = word.word || "";
+  const reading = word.reading || "";
+  const kanji = getWordKanji(word);
+  const readingType = word.readingType || "on";
+  const parts = (word.readingParts || []).filter((part) => part.text);
+
+  if (parts.length > 1) {
+    return parts.map((part) => ({
+      text: part.text,
+      type: part.type || readingType,
+    }));
+  }
+
+  const kataSuffix = extractKatakanaSuffix(surface);
+  if (kataSuffix && kanji.length > 0) {
+    const kanjiParts = parts.length > 0 ? parts : [{ text: reading, type: readingType }];
+    return [
+      ...kanjiParts.map((part) => ({
+        text: part.text,
+        type: part.type || readingType,
+      })),
+      { text: kataSuffix, type: "neutral" },
+    ];
+  }
+
+  const prefixSplit = splitHiraganaReadingPrefix(surface, reading);
+  if (prefixSplit && kanji.length > 0) {
+    const kanjiType = parts[0]?.type || readingType;
+    return [
+      { text: prefixSplit.prefix, type: "neutral" },
+      { text: prefixSplit.rest, type: kanjiType },
+    ];
+  }
+
+  if (parts.length === 1) {
+    return [{ text: parts[0].text, type: parts[0].type || readingType }];
+  }
+
+  return reading ? [{ text: reading, type: readingType }] : [];
+}
+
 export function normalizeSituationInput(row) {
   if (row.title_ko || row.selectable_1) {
     return normalizeSituation(row);
@@ -157,7 +218,9 @@ export function normalizeSituationInput(row) {
     thumbnail: row.thumbnail || row.image || "",
     image: row.image || "",
     kanjiIds: (row.kanjiIds || []).map(normalizeKanjiChar).filter(Boolean),
-    wordIds: (row.wordIds || []).filter(Boolean),
+    wordIds: (row.wordIds || [])
+      .map((id) => String(id || "").trim())
+      .filter(Boolean),
     dialogues: row.dialogues || [],
   };
 }
@@ -177,19 +240,13 @@ export function validateSituations(situations, words) {
 }
 
 export function normalizeSituation(row) {
-  const kanjiIds = [row.kanji_1, row.kanji_2, row.kanji_3, row.kanji_4]
+  const kanjiIds = [1, 2, 3, 4, 5, 6, 7, 8]
+    .map((i) => row[`kanji_${i}`])
     .map(normalizeKanjiChar)
     .filter(Boolean);
-  const wordIds = [
-    row.selectable_1,
-    row.selectable_2,
-    row.selectable_3,
-    row.selectable_4,
-    row.selectable_5,
-    row.selectable_6,
-    row.selectable_7,
-    row.selectable_8,
-  ].filter(Boolean);
+  const wordIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    .map((i) => String(row[`selectable_${i}`] || "").trim())
+    .filter(Boolean);
   const dialogues = [1, 2, 3, 4, 5]
     .map((i) => ({
       ja: row[`dialogue_${i}_ja`],

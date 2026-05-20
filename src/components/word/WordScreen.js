@@ -3,12 +3,14 @@ import { C } from "../../theme/colors";
 import {
   kataToHira,
   getReadingColor,
+  getWordReadingDisplayParts,
   speakJapanese,
   normalizeKanjiChar,
   hasKanjiSheetEntry,
   getKanjiInfo,
   wordHasKanji,
 } from "../../utils/content";
+import { getHubSegmentType } from "../../utils/kanjiMap";
 import { MahjongKanjiTile } from "../mahjong/MahjongTiles";
 import WordCard from "./WordCard";
 
@@ -57,8 +59,8 @@ export default function WordScreen({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))",
-          gap: 12,
+          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+          gap: 10,
         }}
       >
         {situations.map((s) => (
@@ -69,9 +71,10 @@ export default function WordScreen({
               cursor: "pointer",
               border: `1px solid ${C.border}`,
               borderRadius: 16,
-              padding: 10,
+              padding: 8,
               background: C.panel,
               boxShadow: "0 8px 24px rgba(40,32,18,0.08)",
+              minWidth: 0,
             }}
           >
             <div
@@ -80,17 +83,17 @@ export default function WordScreen({
                 height: "auto",
                 background: C.illoBg,
                 borderRadius: 8,
-                marginBottom: 8,
+                marginBottom: 6,
                 position: "relative",
                 overflow: "hidden",
                 color: C.textMuted,
-                fontSize: 12,
+                fontSize: 11,
               }}
             >
               {s.thumbnail && (
                 <img
                   src={s.thumbnail}
-                  alt={s.title}
+                  alt={[s.title, s.titleJa].filter(Boolean).join(" ") || "상황"}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
@@ -117,16 +120,24 @@ export default function WordScreen({
                 {s.id === "conbini_drinks" ? "편의점 음료 일러스트" : "Illustration"}
               </div>
             </div>
-            <div style={{ color: C.text, fontSize: 13, fontWeight: 700 }}>
-              {s.title}
-            </div>
-            {s.titleJa && (
-              <div style={{ fontSize: 11, color: C.gold, marginTop: 2 }}>
-                {s.titleJa}
-              </div>
-            )}
-            <div style={{ fontSize: 11, color: C.textMuted, marginTop: 4 }}>
-              {(s.wordIds || []).length}개의 단어
+            <div
+              title={[s.title, s.titleJa].filter(Boolean).join(" ")}
+              style={{
+                color: C.text,
+                fontSize: 12,
+                fontWeight: 700,
+                lineHeight: 1.25,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
+              <span>{s.title}</span>
+              {s.titleJa ? (
+                <span style={{ color: C.gold, fontWeight: 600, marginLeft: 6 }}>
+                  {s.titleJa}
+                </span>
+              ) : null}
             </div>
           </div>
         ))}
@@ -140,7 +151,7 @@ export default function WordScreen({
     const sceneWords = (selectedSituation.wordIds || [])
       .map((id) => words.find((w) => w.id === id))
       .filter(Boolean)
-      .slice(0, 8);
+      .slice(0, 12);
     const missingWordIds = (selectedSituation.wordIds || []).filter(
       (id) => id && !words.some((w) => w.id === id)
     );
@@ -150,9 +161,10 @@ export default function WordScreen({
         missingWordIds.join(", ")
       );
     }
-    const sceneKanji = (selectedSituation.kanjiIds || [])
-      .filter(Boolean)
-      .slice(0, 4);
+    const sceneKanji = (selectedSituation.kanjiIds || []).filter(Boolean).slice(0, 8);
+    const kanjiGridCols = sceneKanji.length
+      ? Math.min(sceneKanji.length, 4)
+      : 1;
     return (
       <div
         className="situation-screen"
@@ -179,7 +191,7 @@ export default function WordScreen({
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "center top",
+                objectPosition: "center center",
                 zIndex: 1,
               }}
             />
@@ -208,9 +220,10 @@ export default function WordScreen({
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 26,
+            gap: sceneKanji.length > 0 && sceneKanji.length <= 4 ? 16 : 26,
           }}
         >
+          {sceneKanji.length > 0 && (
           <div>
             <div
               style={{
@@ -226,7 +239,7 @@ export default function WordScreen({
               className="situation-kanji-grid"
               style={{
                 display: "grid",
-                gridTemplateColumns: `repeat(${Math.max(sceneKanji.length, 1)}, minmax(0, 1fr))`,
+                gridTemplateColumns: `repeat(${kanjiGridCols}, minmax(0, 1fr))`,
                 gap: 8,
                 width: "100%",
               }}
@@ -248,7 +261,9 @@ export default function WordScreen({
               })}
             </div>
           </div>
+          )}
 
+          {sceneWords.length > 0 && (
           <div>
             <div
               style={{
@@ -269,6 +284,7 @@ export default function WordScreen({
           >
             {sceneWords.map((w) => {
               const isLearned = learned.has(w.id);
+              const isKatakanaWord = w.readingType === "katakana";
               const wordLength = [...w.word].length;
               const titleFontSize =
                 wordLength >= 5 ? 24 : wordLength >= 4 ? 28 : undefined;
@@ -298,16 +314,18 @@ export default function WordScreen({
                       minHeight: "100%",
                     }}
                   >
-                    <div
-                      style={{
-                        fontSize: 13,
-                        color: C.textMuted,
-                        minHeight: 18,
-                        fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
-                      }}
-                    >
-                      {w.reading}
-                    </div>
+                    {!isKatakanaWord && (
+                      <div
+                        style={{
+                          fontSize: 13,
+                          color: C.textMuted,
+                          minHeight: 18,
+                          fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
+                        }}
+                      >
+                        {w.reading}
+                      </div>
+                    )}
                     <span
                       className="situation-word-title"
                       style={{
@@ -316,7 +334,7 @@ export default function WordScreen({
                         fontFamily: "'Noto Serif JP', serif",
                         fontWeight: 800,
                         lineHeight: 1.08,
-                        marginTop: 2,
+                        marginTop: isKatakanaWord ? 0 : 2,
                         overflowWrap: "anywhere",
                       }}
                     >
@@ -339,6 +357,7 @@ export default function WordScreen({
             })}
           </div>
           </div>
+          )}
         </div>
         <div className="situation-back-row">
           <button
@@ -371,11 +390,12 @@ export default function WordScreen({
         ? relatedIds.map((id) => words.find((w) => w.id === id)).filter(Boolean)
         : words.filter((w) => wordHasKanji(w, selectedKanji));
     const exampleWords = related.slice(0, 2);
-    const kunyomiReading = info.kunyomi || "";
     const kunExamples = exampleWords.filter(
-      (word) => kunyomiReading && word.reading.includes(kunyomiReading)
+      (word) => getHubSegmentType(word, selectedKanji) === "kun"
     );
-    const onExamples = exampleWords.filter((word) => !kunExamples.includes(word));
+    const onExamples = exampleWords.filter(
+      (word) => getHubSegmentType(word, selectedKanji) === "on"
+    );
     const kunReadingText = info.kunyomi || "-";
     const onReadingText = kataToHira(info.onyomi || "") || "-";
     const hasCharacterLines =
@@ -440,7 +460,9 @@ export default function WordScreen({
         {label}
       </span>
     );
-    const exampleWordCard = (word) => (
+    const exampleWordCard = (word) => {
+      const readingDisplayParts = getWordReadingDisplayParts(word);
+      return (
       <button
         key={word.id}
         onClick={() => openWordById(word.id)}
@@ -458,12 +480,18 @@ export default function WordScreen({
         <div
           style={{
             fontSize: 13,
-            color: C.onColor,
             marginBottom: 4,
             fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
           }}
         >
-          {word.reading}
+          {readingDisplayParts.map((part, index) => (
+            <span
+              key={`${part.text}-${index}`}
+              style={{ color: getReadingColor(part.type) }}
+            >
+              {part.text}
+            </span>
+          ))}
         </div>
         <div
           style={{
@@ -486,7 +514,8 @@ export default function WordScreen({
           <span style={{ fontSize: 14, color: C.text }}>{word.meaning}</span>
         </div>
       </button>
-    );
+      );
+    };
     const speakerButton = (reading, color, label) => (
       <button
         type="button"
@@ -997,7 +1026,7 @@ export default function WordScreen({
 
   // 화면 렌더링 분기
   return (
-    <div style={{ height: "100%", padding: 16, overflow: "auto" }}>
+    <div style={{ height: "100%", padding: "10px 12px", overflow: "auto" }}>
       {phase === "gallery" && renderGallery()}
       {phase === "situation" && renderSituation()}
       {phase === "word" && renderWordCard()}

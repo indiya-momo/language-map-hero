@@ -65,7 +65,7 @@ char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kuny
 - reading_part_*는 화면에서 색으로 나눠 보여줄 발음 조각이다.
 - reading_part_*_type은 `on`, `kun`, `kata`, `special` 중 하나다. 가타카나·外来語 조각은 `kata`를 쓴다.
 - kanji에는 한자만 넣는다. 가타카나만 있는 단어는 `kanji`에 `-`를 쓴다. `生ビール`처럼 한자+가타카나는 `kanji`에 `生`만 넣는다.
-- `reading_part_1`은 `kanji` 첫 글자, `reading_part_2`는 두 번째 글자… 순서를 맞춘다. 한자맵에서 허브 옆 좌·우는 **그 글자의 part type**으로 정해진다 (훈=왼쪽, 음=오른쪽).
+- `reading_part_1`은 `kanji` 첫 글자, `reading_part_2`는 두 번째 글자… 순서를 맞춘다 (**`on`/`kun`/`mixed`**). **`special`**은 전체를 `reading_part_1` 한 칸에 둘 수 있다 (2한자면 앱이 반으로 분할).
 - 2글자 이상 한자 단어는 한자맵용으로 part/type을 채우는 것을 권장한다.
 - character_image는 일단 `/images/characters/cat_food.png`를 사용한다.
 - image는 일단 `/images/situations/[상황id].png` 형태로 제안한다.
@@ -91,3 +91,4 @@ char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kuny
 - Are the explanations short enough for a mobile card?
 - Are character lines short and easy to understand?
 - Are all image paths public paths beginning with `/images/`?
+- For words: are `reading_part_*` and types filled 1:1 with `kanji` when needed? Use Google Sheets conditional formatting and `part_ok` as in `docs/sheet-schema.md` (Google Sheets review setup).

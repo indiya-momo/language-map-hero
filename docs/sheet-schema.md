@@ -17,17 +17,14 @@ Required columns:
 - `image`: Public image path, for example `/images/situations/conbini_cat.png`.
 - `thumbnail`: Optional list thumbnail image path. Use a clean background plus character image without speech bubbles when possible.
 - `kanji_1`: First kanji card shown in the situation.
-- `kanji_2`: Second kanji card shown in the situation.
-- `kanji_3`: Third kanji card shown in the situation. Leave blank if unused.
-- `kanji_4`: Fourth kanji card shown in the situation. Leave blank if unused.
+- `kanji_2`: Second kanji card.
+- `kanji_3`: Third. Leave blank if unused.
+- `kanji_4`: Fourth. Leave blank if unused.
+- `kanji_5` through `kanji_8`: Optional. Up to **8** kanji slots; blanks are omitted in the app.
 - `selectable_1`: First word id.
 - `selectable_2`: Second word id.
-- `selectable_3`: Third word id. Leave blank if unused.
-- `selectable_4`: Fourth word id. Leave blank if unused.
-- `selectable_5`: Fifth word id. Leave blank if unused.
-- `selectable_6`: Sixth word id. Leave blank if unused.
-- `selectable_7`: Seventh word id. Leave blank if unused.
-- `selectable_8`: Eighth word id. Leave blank if unused.
+- `selectable_3` through `selectable_8`: More word ids. Leave blank if unused.
+- `selectable_9` through `selectable_12`: Optional. Up to **12** word slots; blanks are omitted in the app.
 - `dialogue_1_ja` through `dialogue_5_ja`: Optional Japanese illustration dialogue.
 - `dialogue_1_ko` through `dialogue_5_ko`: Optional Korean dialogue translation.
 
@@ -35,8 +32,8 @@ Template rule:
 
 - Image: one 4:3 illustration.
 - Thumbnail: one 4:3 list image. Prefer background plus character only, without speech bubbles.
-- Kanji: 2 to 4 square cards.
-- Words: 4 to 8 word cards.
+- Kanji: **4–8** square cards (only filled cells).
+- Words: **8–12** word cards (only filled cells).
 - Situation choice rule: the scene should feel like a natural moment from Japan, not a childish lesson poster or generic textbook scene.
 - Travel usefulness rule: prefer situations that a learner could actually meet while traveling, such as convenience stores, restaurants, train stations, hotels, streets, shrines, cafes, shops, or public signs.
 
@@ -81,7 +78,7 @@ Template rule:
 |-------|-------------|---------|
 | `on` | The whole word is mainly on-yomi | `牛乳`, `緑茶` |
 | `kun` | The whole word is mainly kun-yomi | `玉子`, `お水` |
-| `mixed` | The word mixes on, kun, and/or katakana chunks. Fill `reading_part_*` | `入り口`, `生ビール` |
+| `mixed` | The word mixes on, kun, and/or katakana chunks. Fill `reading_part_*` | `学生`, `生ビール` |
 | `special` | The reading does not split cleanly into on/kun rules | `海老` |
 | `katakana` | Katakana-only word with no hanja in `kanji` | `コーヒー`, `ハム` |
 
@@ -89,7 +86,9 @@ Template rule:
 
 Use these when the reading should be split into colored chunks.
 
-**한자 맵 규칙:** `reading_part_1`은 `kanji`의 첫 글자, `reading_part_2`는 두 번째 글자… 순서가 **1:1**이어야 한다. 허브 옆 좌·우(훈=왼쪽, 음=오른쪽)는 **그 허브 글자의 part type**으로 정해진다. `map_hub` 컬럼은 쓰지 않는다.
+**한자 맵 규칙 (`on` / `kun` / `mixed`):** `reading_part_1`은 `kanji`의 첫 글자, `reading_part_2`는 두 번째 글자… 순서가 **1:1**이어야 한다. 허브 옆 좌·우(훈=왼쪽, 음=오른쪽)는 **그 허브 글자의 part type**으로 정해진다. `map_hub` 컬럼은 쓰지 않는다.
+
+**예외 (`special`):** 熟字訓처럼 한 덩어리로만 적는 경우 `readingType`을 `special`로 두고 `reading_part_1`에 전체 히라가나(또는 음절)를 한 칸에 넣을 수 있다. **한자 2글자**이면 앱이 `getWordMiniSegments`에서 발음을 반으로 나눠 맵·미니패에 쓴다. 한자 3글자 이상이면 맵 색·슬롯이 부정확할 수 있으니, 가능하면 글자 수만큼 `reading_part_*`를 나누는 것을 권장한다.
 
 | Type | Meaning | App color | 한자 맵 위치 (해당 글자 기준) |
 |------|---------|-----------|-------------------------------|
@@ -103,7 +102,8 @@ Examples:
 | word | reading | readingType | kanji | part1 | type1 | part2 | type2 | 맵 (`生` 허브) |
 |------|---------|-------------|-------|-------|-------|-------|-------|----------------|
 | 牛乳 | ぎゅうにゅう | `on` | 牛,乳 | `ぎゅう` | `on` | `にゅう` | `on` | — |
-| 入り口 | いりぐち | `mixed` | 入,口 | `いり` | `kun` | `ぐち` | `on` | — |
+| 入り口 | いりぐち | `kun` | 入,口 | `いり` | `kun` | `ぐち` | `kun` | — |
+| 出口 | でぐち | `kun` | 出,口 | `で` | `kun` | `ぐち` | `kun` | — |
 | 生ビール | なまびーる | `mixed` | 生 | `なま` | `kun` | | | `生` **왼쪽** |
 | 学生 | がくせい | `on` | 学,生 | `がく` | `on` | `せい` | `on` | `生` **오른쪽** |
 | 一生 | いっしょう | `on` | 一,生 | `いっ` | `on` | `しょう` | `on` | `生` **오른쪽** |
@@ -126,10 +126,147 @@ Writing order:
 1. Fill `word`, `reading`, and `meaning`.
 2. Fill `kanji` with hanja only (comma order = reading_part order).
 3. If every kanji chunk uses the same style, `readingType` alone may be enough for simple words.
-4. If readings differ per kanji, or the word is `mixed` / used on the kanji map, fill **one `reading_part_*` per kanji**.
-5. For katakana-only words, set `kanji` to `-` and `readingType` to `katakana`.
-6. For `生ビール`-style words, put only `生` in `kanji` and put `なま` + `kun` in `reading_part_1`.
-7. Explain loanword or irregular parts in `learningPoint`, for example `ビールは外来語`.
+4. If readings differ per kanji, or the word is `mixed` / used on the kanji map, fill **one `reading_part_*` per kanji** (1:1 with `kanji` list).
+5. For `readingType` `special` (熟字訓 등), you may use **one** `reading_part_1` for the whole reading; **two kanji** works well (the app splits the string for map tiles). With **three or more** kanji, prefer one part per kanji when you need accurate per-glyph readings.
+6. For katakana-only words, set `kanji` to `-` and `readingType` to `katakana`.
+7. For `生ビール`-style words, put only `生` in `kanji` and put `なま` + `kun` in `reading_part_1`.
+8. Explain loanword or irregular parts in `learningPoint`, for example `ビールは外来語`.
+
+### Google Sheets review setup (조건부 서식·필터)
+
+AI가 words 시트에 초안을 붙여넣은 뒤, **앱과 같은 색 규칙**으로 시트에서 바로 검수할 수 있게 조건부 서식과 필터를 켜 두면 좋다. 한자 시트의 `onyomi`/`kunyomi`는 한자 카드용이고, **단어 카드·한자맵·요미 색의 진실은 words의 `reading_part_*` + `reading_part_*_type`** 이다.
+
+#### words 열 위치 (템플릿 기준)
+
+| 열 | 컬럼 |
+|----|------|
+| A | id |
+| B | word |
+| C | reading |
+| D | meaning |
+| E | kanji |
+| F | readingType |
+| G | reading_part_1 |
+| H | reading_part_1_type |
+| I | reading_part_2 |
+| J | reading_part_2_type |
+| K | reading_part_3 |
+| L | reading_part_3_type |
+| M | reading_part_4 |
+| N | reading_part_4_type |
+
+- **1행 = 헤더**, **2행부터 데이터**.
+- 아래 수식·범위는 `H2:H5000`처럼 데이터 끝까지 넉넉히 잡는다.
+
+#### 앱 색과 맞추는 배경색
+
+| type / 용도 | 배경색 | 앱 |
+|-------------|--------|-----|
+| `kun` | `#DBEAFE` | 훈독 파랑 |
+| `on` | `#FEE2E2` | 음독 빨강 |
+| `special` | `#FEF3C7` | 특수 금 |
+| `kata` | `#EDE9FE` | 가타카나 |
+| `part_ok` = CHECK | `#FCA5A5` | 수정 필요 |
+
+#### 1. type 열 조건부 서식 (H, J, L, N)
+
+가장 중요하다. **한자맵 미니패·단어 카드 강조**가 이 값을 따른다.
+
+1. **H열** 클릭(열 전체 선택) → **서식 → 조건부 서식**
+2. **사용자 지정 수식** → 아래 규칙 4개 추가 (각각 배경색 다름)
+
+| 수식 (H열) | 배경색 |
+|------------|--------|
+| `=$H2="kun"` | `#DBEAFE` |
+| `=$H2="on"` | `#FEE2E2` |
+| `=$H2="special"` | `#FEF3C7` |
+| `=$H2="kata"` | `#EDE9FE` |
+
+3. 적용 범위: `H2:H5000` (또는 데이터 끝)
+4. **J, L, N열**도 동일. 수식의 열문자만 바꾼다 (`$J2`, `$L2`, `$N2`).
+
+**팁:** H열 규칙을 만든 뒤 **다른 범위에 규칙 복사**로 J/L/N에 붙이고 열문자만 수정하면 빠르다.
+
+#### 2. part 텍스트 열도 같은 색 (G, I, K, M) — 권장
+
+part와 type이 **한 덩어리**로 보이면 `ほ`+`on`, `どう`+`on` 같은 짝을 바로 확인할 수 있다.
+
+| 열 | type을 참조하는 수식 |
+|----|----------------------|
+| G | `=$H2="kun"` 등 (H열 type 기준) |
+| I | `=$J2="kun"` 등 |
+| K | `=$L2="kun"` 등 |
+| M | `=$N2="kun"` 등 |
+
+part는 비어 있고 type만 채운 경우, 또는 그 반대면 색이 어긋나서 눈에 띈다.
+
+#### 3. readingType 열 (F)
+
+단어 **전체** 유형. type 열과 구분되게 연한 톤을 쓴다.
+
+| 수식 | 배경색 | 의미 |
+|------|--------|------|
+| `=$F2="kun"` | `#EFF6FF` | 전부 훈 |
+| `=$F2="on"` | `#FEF2F2` | 전부 음 |
+| `=$F2="mixed"` | `#FFF7ED` | part 1:1 검수 필수 |
+| `=$F2="special"` | `#FFFBEB` | 熟字訓 등 |
+| `=$F2="katakana"` | `#F5F3FF` | 가타카나 전용 |
+
+#### 4. 기본 필터
+
+1. 헤더 **1행** 아무 셀 클릭
+2. **데이터 → 필터 만들기**
+3. 열 헤더 **▼** 로 걸러 본다
+
+| 검수 목적 | 필터 |
+|-----------|------|
+| part/type 집중 | F = `mixed` |
+| 2한자 이상 | E에 `,` 포함 |
+| 의심 분류 | H~N = `on` 또는 `kun`만 |
+
+#### 5. 필터 보기 저장 (권장)
+
+매번 필터를 다시 거는 대신 **데이터 → 필터 보기 만들기**로 뷰를 저장한다.
+
+| 보기 이름 | 설정 예 |
+|-----------|---------|
+| `검수-mixed` | F = mixed |
+| `검수-2한자이상` | E에 `,` 포함 |
+| `검수-CHECK` | (아래 `part_ok` 열) O = CHECK |
+
+#### 6. 보조 열 `part_ok` (권장)
+
+**O열**(또는 비어 있는 열) 헤더에 `part_ok`, **O2** 수식:
+
+```excel
+=IF(E2="","",IF(LEN(E2)-LEN(SUBSTITUTE(E2,",",""))+1=
+ COUNTA(G2,I2,K2,M2),"OK","CHECK"))
+```
+
+| 값 | 의미 |
+|----|------|
+| OK | `kanji` 개수 = 채운 `reading_part_*` 개수 |
+| CHECK | part 비었거나 개수 불일치 → **한자맵 분할 오류** 가능 (例: 歩道 `ほどう`를 반으로 나누면 `ほど`+`う`로 깨짐) |
+
+O열 조건부 서식: `=$O2="CHECK"` → 배경 `#FCA5A5`. 필터 보기 `검수-CHECK`로 CHECK 행만 본다.
+
+#### 7. 검수 루틴 (AI 초안 → sync)
+
+1. **CHECK만** 필터 → 2한자 이상은 `reading_part_*` + type **1:1** 채우기
+2. **mixed** 필터 → G~N 색 패턴 확인 (한자마다 kun/on 맞는지)
+3. 수동 확인:
+   - 連濁 `ぐち` → **kun** (on 아님): 入り口, 出口
+   - 음독 compound: 歩道 `ほ`+`どう`, 車道 `しゃ`+`どう` (둘 다 on)
+4. `npm run sync-data` → 앱에서 단어 카드 + 한자맵 확인
+
+#### 8. 자주 하는 실수
+
+| 실수 | 결과 |
+|------|------|
+| 수식에 `$H1` 사용 | 2행부터 색 안 칠해짐 → **`$H2`** 사용 |
+| 적용 범위가 1행만 | 헤더만 색칠됨 |
+| kanji 시트만 보고 words part 생략 | 맵·색 틀어짐 |
+| 2한자 + part 비움 + reading 길이 홀수 | 앱이 읽기를 **길이 반**으로 추정 → 歩道 등 오류 |
 
 ## kanji
 

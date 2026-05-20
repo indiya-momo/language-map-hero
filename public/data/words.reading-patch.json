@@ -73,19 +73,19 @@
   },
   {
     "id": "w_iriguchi",
-    "readingType": "mixed",
+    "readingType": "kun",
     "reading_part_1": "いり",
     "reading_part_1_type": "kun",
     "reading_part_2": "ぐち",
-    "reading_part_2_type": "on"
+    "reading_part_2_type": "kun"
   },
   {
     "id": "w_deguchi",
-    "readingType": "mixed",
+    "readingType": "kun",
     "reading_part_1": "で",
     "reading_part_1_type": "kun",
     "reading_part_2": "ぐち",
-    "reading_part_2_type": "on"
+    "reading_part_2_type": "kun"
   },
   {
     "id": "w_aoiro",
@@ -107,5 +107,19 @@
     "reading_part_1_type": "kun",
     "reading_part_2": "いろ",
     "reading_part_2_type": "kun"
+  },
+  {
+    "id": "w_hodou",
+    "reading_part_1": "ほ",
+    "reading_part_1_type": "on",
+    "reading_part_2": "どう",
+    "reading_part_2_type": "on"
+  },
+  {
+    "id": "w_shadou",
+    "reading_part_1": "しゃ",
+    "reading_part_1_type": "on",
+    "reading_part_2": "どう",
+    "reading_part_2_type": "on"
   }
 ]

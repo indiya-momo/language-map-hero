@@ -7,6 +7,9 @@ import {
   loadStoredSet,
   saveStoredSet,
 } from "./utils/progressStorage";
+import { clearKanjiMapPan } from "./utils/kanjiMapPanStorage";
+import { clearTileLayout } from "./utils/kanjiMapTileStorage";
+import { clearMapPlayState } from "./utils/mapPlayStorage";
 import {
   computeWordProgress,
   getBootstrapState,
@@ -22,6 +25,7 @@ const bootstrap = getBootstrapState();
 
 export default function App() {
   const [tab, setTab] = useState("word");
+  const [kanjiMapPlayActive, setKanjiMapPlayActive] = useState(false);
   const [learned, setLearned] = useState(() => loadStoredSet(STORAGE_LEARNED));
   const [learnedKanji, setLearnedKanji] = useState(() =>
     loadStoredSet(STORAGE_LEARNED_KANJI)
@@ -87,6 +91,9 @@ export default function App() {
     if (typeof window !== "undefined") {
       window.localStorage.removeItem(STORAGE_LEARNED);
       window.localStorage.removeItem(STORAGE_LEARNED_KANJI);
+      clearKanjiMapPan();
+      clearTileLayout();
+      clearMapPlayState();
     }
   }, []);
 
@@ -94,8 +101,9 @@ export default function App() {
 
   return (
     <div
+      className="app-root"
       style={{
-        height: "100vh",
+        height: "100%",
         background: C.bg,
         color: C.text,
         fontFamily: "'Noto Sans KR', sans-serif",
@@ -108,83 +116,103 @@ export default function App() {
 
       {/* 탑바 */}
       <div
+        className="app-topbar"
         style={{
-          display: "grid",
-          gridTemplateColumns: "auto 1fr auto",
+          display: "flex",
           alignItems: "center",
-          gap: 10,
-          padding: "0 12px",
-          height: 52,
-          borderBottom: `1px solid ${C.border}`,
+          gap: 8,
+          padding: "6px 12px",
           background: C.panel,
           flexShrink: 0,
         }}
       >
-        <button
-          type="button"
-          onClick={handleResetProgress}
-          style={{
-            border: `1px solid ${C.border}`,
-            borderRadius: 999,
-            background: "rgba(255,255,255,.72)",
-            color: C.textMuted,
-            padding: "6px 10px",
-            fontSize: 11,
-            fontWeight: 700,
-            cursor: "pointer",
-            whiteSpace: "nowrap",
-          }}
-        >
-          처음부터
-        </button>
-
         <div
+          className="app-topbar-main"
           style={{
             display: "flex",
-            gap: 5,
-            background: C.bg,
-            borderRadius: 12,
-            padding: 4,
-            justifySelf: "center",
+            alignItems: "center",
+            gap: 6,
+            flex: 1,
+            minWidth: 0,
           }}
         >
-          {[
-            ["word", "단어"],
-            ["map", "맵"],
-            ["test", "테스트"],
-            ["gallery", "갤러리"],
-          ].map(([key, label]) => (
+          {!(tab === "map" && kanjiMapPlayActive) && (
             <button
-              key={key}
-              onClick={() => setTab(key)}
+              type="button"
+              className="app-topbar-reset"
+              onClick={handleResetProgress}
               style={{
-                padding: "8px 14px",
-                borderRadius: 9,
-                border: "none",
+                border: `1px solid ${C.border}`,
+                borderRadius: 999,
+                background: "rgba(255,255,255,.72)",
+                color: C.textMuted,
+                padding: "5px 9px",
+                fontSize: 10,
+                fontWeight: 700,
                 cursor: "pointer",
-                background: tab === key ? C.brownDark : "transparent",
-                color: tab === key ? C.goldLight : C.textMuted,
-                fontSize: 14,
-                fontWeight: tab === key ? 700 : 400,
-                transition: "all .15s",
+                whiteSpace: "nowrap",
+                flexShrink: 0,
               }}
             >
-              {label}
+              처음부터
             </button>
-          ))}
+          )}
+
+          <div
+            className="app-tabs"
+            style={{
+              display: "flex",
+              gap: 3,
+              background: C.bg,
+              borderRadius: 10,
+              padding: 3,
+              flex: 1,
+              minWidth: 0,
+            }}
+          >
+            {[
+              ["word", "단어"],
+              ["map", "맵"],
+              ["test", "테스트"],
+              ["gallery", "갤러리"],
+            ].map(([key, label]) => (
+              <button
+                key={key}
+                className="app-tab"
+                onClick={() => setTab(key)}
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  padding: "7px 6px",
+                  borderRadius: 8,
+                  border: "none",
+                  cursor: "pointer",
+                  background: tab === key ? C.brownDark : "transparent",
+                  color: tab === key ? C.goldLight : C.textMuted,
+                  fontSize: 13,
+                  fontWeight: tab === key ? 700 : 400,
+                  transition: "all .15s",
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div
+          className="app-topbar-progress"
           style={{
             display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-end",
-            gap: 2,
+            alignItems: "center",
+            gap: 6,
+            flexShrink: 0,
           }}
         >
           <div
+            className="app-topbar-progress-bar"
             style={{
-              width: 80,
+              width: 56,
               height: 3,
               background: C.border,
               borderRadius: 2,
@@ -200,7 +228,7 @@ export default function App() {
               }}
             />
           </div>
-          <span style={{ fontSize: 10, color: C.textMuted }}>
+          <span style={{ fontSize: 10, color: C.textMuted, whiteSpace: "nowrap" }}>
             {learned.size}/{words.length}
           </span>
         </div>
@@ -224,6 +252,7 @@ export default function App() {
             learnedKanji={learnedKanji}
             words={words}
             kanjiInfo={kanjiInfo}
+            onKanjiMapActiveChange={setKanjiMapPlayActive}
           />
         )}
         {tab === "test" && <TestScreen learned={learned} words={words} />}

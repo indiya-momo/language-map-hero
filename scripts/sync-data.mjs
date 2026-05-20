@@ -107,7 +107,7 @@ function normalizeKanjiChar(value = "") {
 function normalizeSituationRows(rows) {
   return rows.map((row) => {
     const next = { ...row };
-    for (let index = 1; index <= 4; index += 1) {
+    for (let index = 1; index <= 8; index += 1) {
       const key = `kanji_${index}`;
       if (next[key]) next[key] = normalizeKanjiChar(next[key]);
     }
@@ -177,11 +177,17 @@ function validateWordRowsForKanjiMap(words) {
 
     const kanji = splitKanjiList(row.kanji);
     const partCount = countReadingParts(row);
-    if (kanji.length >= 2 && partCount > 0 && partCount !== kanji.length) {
-      console.warn(
-        `  ! map reading parts: ${row.id} kanji=${kanji.length} parts=${partCount} (should match 1:1)`
-      );
-    }
+    if (kanji.length < 2 || partCount === 0 || partCount === kanji.length) return;
+
+    // 2한자 + part 1개: getWordMiniSegments가 발음을 길이 반으로 나눔 (例: 海老 + えび)
+    if (kanji.length === 2 && partCount === 1) return;
+
+    // 熟字訓 등 특수 읽기: 시트를 part 한 덩어리로 둘 수 있음 (맵·미니패는 per-char로 파생)
+    if (row.readingType === "special") return;
+
+    console.warn(
+      `  ! map reading parts: ${row.id} kanji=${kanji.length} parts=${partCount} (should match 1:1)`
+    );
   });
 }
 
@@ -251,7 +257,7 @@ function mergeWordSupplements(words, situations, supplements, { allowUpsert = fa
   const referencedIds = new Set();
 
   situations.forEach((situation) => {
-    for (let index = 1; index <= 8; index += 1) {
+    for (let index = 1; index <= 12; index += 1) {
       const wordId = situation[`selectable_${index}`];
       if (wordId) referencedIds.add(wordId);
     }

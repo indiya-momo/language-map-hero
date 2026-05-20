@@ -3,12 +3,14 @@ import { C } from "../../theme/colors";
 import {
   kataToHira,
   getReadingColor,
+  getWordReadingDisplayParts,
   speakJapanese,
   normalizeKanjiChar,
   hasKanjiSheetEntry,
   getKanjiInfo,
   getWordKanji,
 } from "../../utils/content";
+import { getHubSegmentType } from "../../utils/kanjiMap";
 
 export default function WordCard({
   word,
@@ -17,9 +19,8 @@ export default function WordCard({
 }) {
   const [showCharacterLine, setShowCharacterLine] = useState(false);
   const sectionBoxStyle = {
-    borderTop: `1px solid ${C.border}`,
-    paddingTop: 14,
-    marginTop: 14,
+    paddingTop: 10,
+    marginTop: 10,
   };
   const yomiBadge = (label, color) => (
     <span
@@ -45,23 +46,21 @@ export default function WordCard({
   const kanjiChars = getWordKanji(word);
   const isOnReading = word.readingType === "on";
   const isKunReading = word.readingType === "kun";
+  const isMixedReading = word.readingType === "mixed";
   const isSpecialReading = word.readingType === "special";
-  const readingParts = word.readingParts || [];
-  const readingLine =
-    readingParts.length > 1 ? (
-      <span>
-        {readingParts.map((part, index) => (
-          <span
-            key={`${part.text}-${index}`}
-            style={{ color: getReadingColor(part.type) }}
-          >
-            {part.text}
-          </span>
-        ))}
-      </span>
-    ) : (
-      word.reading
-    );
+  const readingDisplayParts = getWordReadingDisplayParts(word);
+  const readingLine = (
+    <span>
+      {readingDisplayParts.map((part, index) => (
+        <span
+          key={`${part.text}-${index}`}
+          style={{ color: getReadingColor(part.type) }}
+        >
+          {part.text}
+        </span>
+      ))}
+    </span>
+  );
   const metaChips = [
     {
       key: "stars",
@@ -119,12 +118,11 @@ export default function WordCard({
       <div
         style={{
           background: C.panel,
-          border: `1px solid ${C.border}`,
           borderRadius: 18,
-          padding: "24px 20px",
+          padding: "18px 16px",
         }}
       >
-        <div style={{ marginBottom: 18 }}>
+        <div style={{ marginBottom: 12 }}>
           <div
             style={{
               display: "flex",
@@ -144,7 +142,6 @@ export default function WordCard({
               <div
                 style={{
                   fontSize: 16,
-                  color: C.textMuted,
                   background: "transparent",
                   fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
                   lineHeight: 1.25,
@@ -265,10 +262,15 @@ export default function WordCard({
                 <span> 는 음/훈으로 나누지 않고 단어 전체로 읽어요.</span>
               </div>
             )}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
               {kanjiChars.map((k) => {
                 const info = getKanjiInfo(kanjiInfo, k);
                 const hasSheetEntry = hasKanjiSheetEntry(kanjiInfo, k);
+                const segmentType = getHubSegmentType(word, k);
+                const highlightKun =
+                  isKunReading || (isMixedReading && segmentType === "kun");
+                const highlightOn =
+                  isOnReading || (isMixedReading && segmentType === "on");
                 return (
                   <button
                     key={k}
@@ -278,7 +280,7 @@ export default function WordCard({
                       background: C.panel,
                       border: `1px solid ${C.border}`,
                       borderRadius: 10,
-                      padding: "12px 12px",
+                      padding: "10px 10px",
                       cursor: onKanjiSelect ? "pointer" : "default",
                     }}
                   >
@@ -286,12 +288,12 @@ export default function WordCard({
                       style={{
                         display: "flex",
                         alignItems: "baseline",
-                        gap: 8,
+                        gap: 6,
                       }}
                     >
                       <span
                         style={{
-                          fontSize: 48,
+                          fontSize: 34,
                           color: C.gold,
                           fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
                           lineHeight: 1,
@@ -311,10 +313,10 @@ export default function WordCard({
                             marginTop: 8,
                             fontSize: 12,
                             color: C.kunColor,
-                            background: isKunReading ? `${C.kunColor}18` : "transparent",
+                            background: highlightKun ? `${C.kunColor}18` : "transparent",
                             borderRadius: 8,
-                            padding: isKunReading ? "4px 6px" : 0,
-                            marginLeft: isKunReading ? -6 : 0,
+                            padding: highlightKun ? "4px 6px" : 0,
+                            marginLeft: highlightKun ? -6 : 0,
                           }}
                         >
                           {yomiBadge("훈", C.kunColor)}
@@ -324,10 +326,10 @@ export default function WordCard({
                           style={{
                             fontSize: 12,
                             color: C.onColor,
-                            background: isOnReading ? `${C.onColor}18` : "transparent",
+                            background: highlightOn ? `${C.onColor}18` : "transparent",
                             borderRadius: 8,
-                            padding: isOnReading ? "4px 6px" : 0,
-                            marginLeft: isOnReading ? -6 : 0,
+                            padding: highlightOn ? "4px 6px" : 0,
+                            marginLeft: highlightOn ? -6 : 0,
                           }}
                         >
                           {yomiBadge("음", C.onColor)}
@@ -356,14 +358,14 @@ export default function WordCard({
         <div
           style={{
             ...sectionBoxStyle,
-            marginBottom: 16,
+            marginBottom: 10,
           }}
         >
           <div
             style={{
               background: C.cardInset,
               borderRadius: 10,
-              padding: "12px 14px",
+              padding: "10px 12px",
               fontSize: 13,
               color: C.textDim,
               lineHeight: 1.7,
@@ -382,8 +384,8 @@ export default function WordCard({
             background: showCharacterLine ? "#ffffff" : C.brownDark,
             border: "none",
             borderRadius: 18,
-            padding: showCharacterLine ? "24px 12px" : "64px 12px",
-            minHeight: showCharacterLine ? 260 : 216,
+            padding: showCharacterLine ? "18px 12px" : "48px 12px",
+            minHeight: showCharacterLine ? 220 : 160,
             color: C.gold,
             fontSize: showCharacterLine ? 13 : 22,
             fontWeight: 700,

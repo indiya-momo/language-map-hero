@@ -1,112 +1,169 @@
-import React from "react";
+﻿import React from "react";
 import { C } from "../../theme/colors";
 import { getReadingColor, getKanjiInfo } from "../../utils/content";
+import { getHubWordSide, getWordMiniSegments } from "../../utils/kanjiMap";
 import {
-  getHubWordSide,
-  getWordMiniSegments,
-  getWordsForHub,
-  getLearnedKanjiGalleryChars,
-} from "../../utils/kanjiMap";
-import {
-  MahjongGoldBar,
-  MahjongKanjiTile,
-} from "../mahjong/MahjongTiles";
+  MAP_READING_KANJI_GAP,
+  MapReadingKanjiStack,
+  MapTileShell,
+  mapWordSegmentStyle,
+} from "./mapTileChrome";
+import { MahjongGoldBar, MahjongKanjiTile } from "../mahjong/MahjongTiles";
 
-function WordMiniTile({ segment, isFirst, isLast }) {
+const MINI_TILE_SHADOW = [
+  "inset 0 1px 0 rgba(255,255,255,0.9)",
+  "0 1px 0 #8f8982",
+  "0 2px 0 #7a746d",
+  "0 3px 0 #65605a",
+  "0 5px 12px rgba(32,26,16,0.12)",
+].join(", ");
+
+function WordMiniTile({
+  segment,
+  isFirst,
+  isLast,
+  segmentCount,
+  tileWidth = 54,
+  fillCell = false,
+  stripGold = false,
+}) {
   const color = getReadingColor(segment.type);
-  const width = 54;
-  const goldH = 4;
-  const borderRadius = isFirst
-    ? "10px 0 0 10px"
-    : isLast
-      ? "0 10px 10px 0"
-      : "0";
+  const goldH = fillCell ? Math.max(2, Math.round(tileWidth * 0.07)) : 4;
+  const kanjiSize = Math.round(tileWidth * (fillCell ? 0.48 : 0.41));
+  const readingSize = Math.max(8, Math.round(tileWidth * (fillCell ? 0.22 : 0.19)));
+  const bodyMinHeight = fillCell ? "100%" : Math.round(tileWidth * 1.07);
+  const readingKanjiGap = fillCell ? MAP_READING_KANJI_GAP : 2;
 
-  return (
-    <div
-      style={{
-        width,
+  const segmentStyle = fillCell
+    ? mapWordSegmentStyle({ isFirst, isLast, segmentCount })
+    : {
+        width: tileWidth,
         flexShrink: 0,
-        border: "none",
-        borderRadius,
+        borderRadius: isFirst ? "8px 0 0 8px" : isLast ? "0 8px 8px 0" : "0",
         padding: 0,
-        background: "linear-gradient(180deg, #fffdf7 0%, #f3ead3 78%, #e7dbc0 100%)",
-        boxShadow: isLast
-          ? "0 4px 0 #cdb891, 0 8px 14px rgba(40,32,18,0.10), inset 0 1px 0 rgba(255,255,255,.75)"
-          : "inset 0 1px 0 rgba(255,255,255,.75)",
+        background:
+          "linear-gradient(180deg, #ffffff 0%, #f8f2e8 55%, #ece4d4 100%)",
+        boxShadow: MINI_TILE_SHADOW,
         overflow: "hidden",
         display: "flex",
         flexDirection: "column",
         marginLeft: isFirst ? 0 : -1,
+        boxSizing: "border-box",
+        borderTop: "1.5px solid #4a4845",
+        borderBottom: "1.5px solid #4a4845",
+        borderLeft: isFirst ? "1.5px solid #4a4845" : "none",
+        borderRight: isLast ? "1.5px solid #4a4845" : "none",
+      };
+
+  const body = fillCell ? (
+    <MapReadingKanjiStack
+      reading={segment.reading}
+      kanji={segment.char}
+      readingColor={color}
+      readingSize={readingSize}
+      kanjiSize={kanjiSize}
+      compact
+    />
+  ) : (
+    <div
+      style={{
+        flex: 1,
+        padding: "3px 3px 4px",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: bodyMinHeight,
       }}
     >
-      <MahjongGoldBar height={goldH} />
       <div
         style={{
-          padding: "4px 3px 5px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: 58,
+          fontSize: readingSize,
+          color,
+          fontFamily: "'Noto Sans JP', sans-serif",
+          lineHeight: 1,
+          minHeight: 10,
+          textAlign: "center",
         }}
       >
-        <div
-          style={{
-            fontSize: 10,
-            color,
-            fontFamily: "'Noto Sans JP', sans-serif",
-            lineHeight: 1.1,
-            minHeight: 12,
-            textAlign: "center",
-          }}
-        >
-          {segment.reading}
-        </div>
-        <div
-          style={{
-            width: "82%",
-            height: 1,
-            background: "#dcc9a8",
-            margin: "3px 0",
-          }}
-        />
-        <div
-          style={{
-            fontSize: 22,
-            color,
-            fontFamily: "'Noto Serif JP', serif",
-            fontWeight: 900,
-            lineHeight: 1,
-          }}
-        >
-          {segment.char}
-        </div>
+        {segment.reading}
       </div>
-      <MahjongGoldBar height={goldH} />
+      <div
+        style={{
+          width: "78%",
+          height: 1,
+          background:
+            "linear-gradient(90deg, transparent, #d4c4a8 20%, #d4c4a8 80%, transparent)",
+          margin: `${readingKanjiGap}px 0`,
+        }}
+      />
+      <div
+        style={{
+          fontSize: kanjiSize,
+          color,
+          fontFamily: "'Noto Serif JP', serif",
+          fontWeight: 900,
+          lineHeight: 1,
+        }}
+      >
+        {segment.char}
+      </div>
+    </div>
+  );
+
+  return (
+    <div style={segmentStyle}>
+      {!stripGold && <MahjongGoldBar height={goldH} map={fillCell} />}
+      {body}
+      {!fillCell && !stripGold && <MahjongGoldBar height={goldH} />}
     </div>
   );
 }
 
-export function WordMiniStrip({ word }) {
+export function WordMiniStrip({ word, tileWidth = 54, fillCell = false }) {
   const segments = getWordMiniSegments(word);
   if (!segments.length) return null;
 
+  if (fillCell) {
+    return (
+      <MapTileShell>
+        <div
+          style={{
+            flex: 1,
+            minHeight: 0,
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "stretch",
+          }}
+        >
+          {segments.map((segment, index) => (
+            <WordMiniTile
+              key={`${word.id}-${segment.char}-${index}`}
+              segment={segment}
+              isFirst={index === 0}
+              isLast={index === segments.length - 1}
+              segmentCount={segments.length}
+              tileWidth={tileWidth}
+              fillCell
+              stripGold
+            />
+          ))}
+        </div>
+      </MapTileShell>
+    );
+  }
+
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        alignItems: "stretch",
-        flexShrink: 0,
-      }}
-    >
+    <div style={{ display: "flex", flexDirection: "row", alignItems: "stretch", flexShrink: 0 }}>
       {segments.map((segment, index) => (
         <WordMiniTile
           key={`${word.id}-${segment.char}-${index}`}
           segment={segment}
           isFirst={index === 0}
           isLast={index === segments.length - 1}
+          segmentCount={segments.length}
+          tileWidth={tileWidth}
+          fillCell={false}
         />
       ))}
     </div>
@@ -195,91 +252,6 @@ export function HubAnchorRow({ hubChar, hubWords, kanjiInfo, showMeaning = false
           ))}
         </div>
       )}
-    </div>
-  );
-}
-
-export function KanjiMapCanvas({
-  learnedKanji,
-  words,
-  learned,
-  kanjiInfo,
-  offset,
-  onPointerDown,
-  onPointerMove,
-  onPointerUp,
-}) {
-  const anchorChars = getLearnedKanjiGalleryChars(learnedKanji).sort((a, b) => {
-    const aCount = getWordsForHub(a, words, learned).length;
-    const bCount = getWordsForHub(b, words, learned).length;
-    if (bCount !== aCount) return bCount - aCount;
-    return a.localeCompare(b, "ja");
-  });
-
-  const hubRows = anchorChars.map((char) => ({
-    char,
-    words: getWordsForHub(char, words, learned),
-  }));
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        minHeight: 360,
-        borderRadius: 20,
-        overflow: "hidden",
-        border: `1px solid ${C.border}`,
-        background:
-          "radial-gradient(circle at 18% 18%, rgba(158,190,138,.18), transparent 28%), #f7f1df",
-        touchAction: "none",
-        cursor: "grab",
-      }}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerLeave={onPointerUp}
-    >
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          opacity: 0.35,
-          backgroundImage:
-            "linear-gradient(rgba(130,110,72,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(130,110,72,.12) 1px, transparent 1px)",
-          backgroundSize: "38px 38px",
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        style={{
-          position: "relative",
-          transform: `translate(${offset.x}px, ${offset.y}px)`,
-          minWidth: "100%",
-          minHeight: 360,
-          padding: "36px 24px 48px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 36,
-        }}
-      >
-        {hubRows.length > 0 ? (
-          hubRows.map(({ char, words: hubWords }) => (
-            <HubAnchorRow
-              key={char}
-              hubChar={char}
-              hubWords={hubWords}
-              kanjiInfo={kanjiInfo}
-            />
-          ))
-        ) : (
-          <div style={{ color: C.textMuted, fontSize: 13, textAlign: "center" }}>
-            아직 모은 한자 타일이 없어요.
-            <br />
-            단어 탭에서 단어를 열면 한자가 여기 쌓여요.
-          </div>
-        )}
-      </div>
     </div>
   );
 }

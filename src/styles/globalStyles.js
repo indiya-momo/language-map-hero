@@ -5,6 +5,102 @@ export function getGlobalStyles() {
 
         @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body, #root { height: 100%; }
+        .app-root {
+          min-height: 100vh;
+          min-height: 100dvh;
+          padding-bottom: env(safe-area-inset-bottom, 0);
+        }
+        .app-topbar {
+          padding-left: max(10px, env(safe-area-inset-left, 0px));
+          padding-right: max(10px, env(safe-area-inset-right, 0px));
+        }
+        .app-tab {
+          min-height: 34px;
+        }
+        .map-kanji-hud__hint {
+          line-height: 1.35;
+        }
+        .map-grid-shell {
+          border-radius: 16px;
+        }
+        .map-score-panel__formula-list {
+          grid-template-columns: 1fr 1fr;
+        }
+        @media (max-width: 520px) {
+          .app-topbar {
+            padding-top: 6px;
+            padding-bottom: 6px;
+            gap: 6px !important;
+          }
+          .app-topbar-main {
+            gap: 5px !important;
+          }
+          .app-topbar-reset {
+            font-size: 9px !important;
+            padding: 4px 7px !important;
+          }
+          .app-tabs {
+            padding: 2px !important;
+          }
+          .app-tab {
+            min-height: 32px;
+            padding: 6px 2px !important;
+            font-size: 11px !important;
+          }
+          .app-topbar-progress-bar {
+            width: 48px !important;
+          }
+          .map-kanji-hud__row {
+            flex-wrap: wrap;
+          }
+          .map-kanji-hud__back {
+            font-size: 12px !important;
+            padding: 7px 11px !important;
+          }
+          .map-kanji-hud__score {
+            max-width: none !important;
+            flex: 1 1 120px;
+            min-width: 100px;
+          }
+          .map-kanji-hud__score-value {
+            font-size: 20px !important;
+          }
+          .map-kanji-hud__hint {
+            font-size: 11px !important;
+          }
+          .map-screen--kanji {
+            padding: 8px 8px 6px !important;
+          }
+          .map-grid-shell {
+            border-radius: 12px;
+            min-height: 0 !important;
+          }
+          .map-score-panel--top {
+            margin-bottom: 4px !important;
+            max-height: min(40vh, 220px) !important;
+          }
+          .map-score-panel__reset,
+          .map-score-panel__back {
+            font-size: 10px !important;
+            padding: 5px 9px !important;
+          }
+          .map-score-panel__total {
+            font-size: 24px !important;
+          }
+          .map-score-panel__main {
+            min-height: 64px !important;
+          }
+          .map-scroll-rail {
+            width: 36px !important;
+            padding: 6px 4px !important;
+          }
+          .map-scroll-rail__btn {
+            width: 28px !important;
+            height: 28px !important;
+            font-size: 12px !important;
+          }
+        }
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: ${C.gray}; }
         ::-webkit-scrollbar-thumb { background: ${C.border}; border-radius: 2px; }
@@ -118,7 +214,7 @@ export function getGlobalStyles() {
             min-height: 0;
           }
           .situation-content {
-            justify-content: flex-end;
+            justify-content: flex-start;
             padding: 0 28px 72px 0;
           }
           .situation-word-grid {
