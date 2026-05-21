@@ -14,6 +14,7 @@ export default function SituationSceneImage({
   characterKey = "momo",
   characterImage = "",
   showCharacter = true,
+  characterSide = "right",
   className = "",
 }) {
   const character = CHARACTERS[characterKey];
@@ -75,7 +76,9 @@ export default function SituationSceneImage({
           aria-hidden
           style={{
             position: "absolute",
-            right: "4%",
+            ...(characterSide === "left"
+              ? { left: "6%", right: "auto" }
+              : { right: "4%", left: "auto" }),
             bottom: 0,
             width: "38%",
             height: "88%",

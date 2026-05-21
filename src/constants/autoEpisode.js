@@ -42,6 +42,13 @@ export function pickAutoReaction({ wasLearned = false, situation = null } = {}) 
   return { ...line, bucket };
 }
 
+/** Scene selectables in sheet order (id → word row). */
+export function resolveSituationSceneWords(situation, words) {
+  return (situation?.wordIds || [])
+    .map((id) => words.find((w) => w.id === id))
+    .filter((w) => w && String(w.word || "").trim());
+}
+
 /** First selectable (selectable_1) — used in 「」 prompt only, not in choice list. */
 export function getAutoEpisodePromptWord(sceneWords) {
   return sceneWords[0] || null;
@@ -52,12 +59,15 @@ export function getAutoEpisodeChoiceWords(sceneWords) {
   return sceneWords.slice(1);
 }
 
-export function getAutoEpisodePromptLabels(situation, sceneWords) {
+export function getAutoEpisodePromptLabels(situation, sceneWords, words = []) {
   const fixed = String(situation?.autoPromptLabel || "").trim();
   if (fixed) {
     return { label: fixed, labelKo: fixed };
   }
-  const first = getAutoEpisodePromptWord(sceneWords);
+  let first = getAutoEpisodePromptWord(sceneWords);
+  if (!first && situation?.wordIds?.[0]) {
+    first = words.find((w) => w.id === situation.wordIds[0]);
+  }
   if (!first) {
     return { label: "뭔가", labelKo: "뭔가" };
   }

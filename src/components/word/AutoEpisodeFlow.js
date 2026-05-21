@@ -6,11 +6,11 @@ import CharacterAvatar, {
 } from "../characters/CharacterAvatar";
 import { publicCharacterSrc } from "../../utils/characterImage";
 import {
-  fillAutoPrompt,
   getAutoEpisodeChoiceWords,
-  getAutoEpisodePromptLabels,
   pickAutoReaction,
+  resolveSituationSceneWords,
 } from "../../constants/autoEpisode";
+import { CHARACTERS } from "../../constants/characters";
 import {
   getSeriesSceneCharacterKey,
   getSituationBackground,
@@ -128,19 +128,9 @@ export default function AutoEpisodeFlow({
     image: situation.sceneCharacterImage || "",
     pose: situation.sceneCharacterPose || override.sceneCharacterPose || "default",
   });
-  const promptCharacterImage = resolveCharacterImage(sceneCharacterKey, {
-    image: situation.autoPromptCharacterImage || "",
-    pose:
-      situation.autoPromptPose ||
-      override.autoPromptPose ||
-      "think",
-  });
   const sceneWords = useMemo(
-    () =>
-      (situation.wordIds || [])
-        .map((id) => words.find((w) => w.id === id))
-        .filter(Boolean),
-    [situation.wordIds, words]
+    () => resolveSituationSceneWords(situation, words),
+    [situation, words]
   );
 
   const [step, setStep] = useState("prompt");
@@ -152,13 +142,7 @@ export default function AutoEpisodeFlow({
     [sceneWords]
   );
 
-  const promptLabels = useMemo(
-    () => getAutoEpisodePromptLabels(situation, sceneWords),
-    [situation, sceneWords]
-  );
-
-  const promptJa = fillAutoPrompt(meta.autoPromptJa, promptLabels);
-  const promptKo = fillAutoPrompt(meta.autoPromptKo, promptLabels);
+  const characterName = CHARACTERS[sceneCharacterKey]?.name || "모모";
 
   function handlePick(word) {
     const wasLearned = learned.has(word.id);
@@ -171,21 +155,20 @@ export default function AutoEpisodeFlow({
 
   const showExitLink = step === "prompt" || step === "choice";
 
-  const showSceneCharacter = step === "prompt";
-
   const reactionExpressionImage =
     step === "summary" && reaction
       ? resolveAutoReactionImage(
           situation,
           sceneCharacterKey,
           reaction.bucket,
-          promptCharacterImage || sceneCharacterImage
+          sceneCharacterImage
         )
       : "";
 
-  const activeSceneImage = showSceneCharacter
-    ? promptCharacterImage || sceneCharacterImage
-    : "";
+  const activeSceneImage =
+    step === "summary" && reactionExpressionImage
+      ? reactionExpressionImage
+      : sceneCharacterImage;
 
   return (
     <div className="auto-episode-screen">
@@ -194,16 +177,35 @@ export default function AutoEpisodeFlow({
         background={background}
         characterKey={sceneCharacterKey}
         characterImage={activeSceneImage}
-        showCharacter={showSceneCharacter}
+        showCharacter
+        characterSide="left"
       />
 
       {step === "prompt" && (
         <>
-          <SpeechBubble
-            characterKey={sceneCharacterKey}
-            linesJa={[promptJa]}
-            linesKo={[promptKo]}
-          />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              marginTop: 14,
+            }}
+          >
+            <CharacterAvatar
+              characterKey={sceneCharacterKey}
+              variant={AVATAR_VARIANT_STATIC_LABEL}
+              size={56}
+            />
+            <span
+              style={{
+                fontSize: 16,
+                fontWeight: 800,
+                color: C.text,
+              }}
+            >
+              {characterName}
+            </span>
+          </div>
           <button
             type="button"
             onClick={() => setStep("choice")}
@@ -227,16 +229,11 @@ export default function AutoEpisodeFlow({
 
       {step === "choice" && (
         <>
-          <SpeechBubble
-            characterKey={sceneCharacterKey}
-            linesJa={[promptJa]}
-            linesKo={[promptKo]}
-          />
           <div
             style={{
-              marginTop: 10,
+              marginTop: 14,
               color: C.gold,
-              fontSize: 14,
+              fontSize: 15,
               fontWeight: 800,
             }}
           >

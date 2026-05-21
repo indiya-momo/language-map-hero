@@ -4,7 +4,7 @@ import { CHARACTERS } from "../constants/characters";
 export const CHARACTER_POSES = {
   momo: {
     default: "/images/characters/momo/cat_momo.png",
-    think: "/images/characters/momo/cat_momo_think.png",
+    think: "/images/characters/momo/cat_momo.png",
     happy: "/images/characters/momo/cat_momo_happy.png",
     hmm: "/images/characters/momo/cat_momo_hmm.png",
     surprise: "/images/characters/momo/cat_momo_surprise.png",
