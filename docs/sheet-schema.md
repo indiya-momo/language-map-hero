@@ -20,9 +20,9 @@ Required columns:
 - `presentation`: `intro` (first full scene), `auto` (shared background + choice mini-game), or `event` (mid-series fixed scene).
 - `series_background`: Shared image for `auto` episodes, for example `/images/situations/conbini_cat.png`.
 - `auto_character_id`: Character for auto episodes, for example `rabbit_rue`.
-- `auto_prompt_ja` / `auto_prompt_ko`: Auto-episode line. Default JA uses `{label}` = **selectable_1** `word` (お握り, パン). Default KO uses `{label_ko}` = same row’s `meaning`. Optional `auto_prompt_label` overrides both slots.
-- `scene_character_image` / `scene_character_pose`: Default standing sprite in the scene (path wins over pose). Pose ids for Momo: `default`, `think`, `happy`, `hmm`, `surprise` → `/images/characters/momo/cat_momo_<pose>.png`.
-- `auto_prompt_character_image` / `auto_prompt_pose`: Scene sprite on the **prompt** step only (before “골라보기”). Example: `auto_prompt_pose` = `think`. The **choice** step shows background only; the speech bubble uses a gray 「모모」 badge (no pose image).
+- `auto_prompt_ja` / `auto_prompt_ko`: **시트·기획용** (에피소드 맥락 메모). Placeholders `{label}` / `{label_ko}` = **selectable_1** `word` / `meaning`. **앱 prompt 화면에는 표시하지 않음** (단어 탭 기준선 `61e696a`: 나레이션은 캐릭터 **이름만**). Optional `auto_prompt_label` = same intent as `{label}` for writers.
+- `scene_character_image` / `scene_character_pose`: Character **in the illustration** (aisle / scene), left side. Shown on prompt + choice steps. Pose ids for Momo: `default`, `think`, `happy`, `hmm`, `surprise` → `/images/characters/momo/cat_momo_<pose>.png` (missing file → `default`).
+- `auto_prompt_character_image` / `auto_prompt_pose`: **Reserved** — not used on the prompt step in the current app; scene sprite uses `scene_character_*` only.
 - `auto_reaction_ok_image` / `auto_reaction_ok_pose`, `auto_reaction_hmm_image` / `auto_reaction_hmm_pose`, `auto_reaction_new_image` / `auto_reaction_new_pose`: **Speech-bubble expression** after the player picks a word (pose id or image path). Defaults if blank: ok → `happy`, hmm → `hmm`, new → `surprise`.
 - `auto_reaction_ok_ja_1` … `auto_reaction_ok_ko_3`, `auto_reaction_hmm_ja_1` … `auto_reaction_hmm_ko_3`, `auto_reaction_new_ja_1` … `auto_reaction_new_ko_3`: **Reaction dialogue** (see [Auto-episode dialogue block](#auto-episode-dialogue-block) below). Blank slot = omitted; entire bucket blank = app uses built-in defaults in `src/constants/autoEpisode.js` until sync is wired.
 - `image`: Public image path, for example `/images/situations/conbini_cat.png`.
@@ -54,13 +54,15 @@ Template rule:
 
 For `presentation` = `auto` only. One **situation row** = one episode.
 
-**Flow in the app**
+**Flow in the app** (Word tab · `AutoEpisodeFlow` · baseline `61e696a`)
 
 | Step | What the player sees | Sheet fields |
 |------|----------------------|--------------|
-| Prompt | JA/KO line + scene pose | `auto_prompt_ja`, `auto_prompt_ko`, `auto_prompt_pose` (optional `auto_prompt_label`) |
-| Choice | Same prompt line + word buttons | `selectable_1` = prompt word only (not a button). `selectable_2` … `selectable_12` = buttons (Japanese `word` text) |
-| After pick | Random reaction line + bubble expression | `auto_reaction_*_ja_N` / `auto_reaction_*_ko_N` + `auto_reaction_*_pose` |
+| Prompt | Shared background + **character in scene** (`scene_character_*`) + narration **name only** (gray 「모모」 badge) + **골라보기** button | `series_background` or `image`, `scene_character_image` / `scene_character_pose`, `auto_character_id` |
+| Choice | Same scene + **뭐가 좋을까?** + word buttons only | `selectable_2` … `selectable_12` = buttons (`word` text). **`selectable_1` is not a button** (episode theme / `{label}` source only) |
+| After pick | Random reaction JA/KO + expression in bubble | `auto_reaction_*_ja_N` / `auto_reaction_*_ko_N` + `auto_reaction_*_pose` |
+
+> **Not shown on screen (keep in sheet for writers):** `auto_prompt_ja`, `auto_prompt_ko` — do not expect 「{label}」が食べたいな… in the prompt UI.
 
 **Reaction buckets** (app picks one line at random inside the bucket):
 
@@ -72,10 +74,10 @@ For `presentation` = `auto` only. One **situation row** = one episode.
 
 Use **3 slots** per bucket (`_1` … `_3`). Leave unused slots empty. Write **short, spoken** lines (모모: 편한 반말, 먹을 것/편의점 맥락, 교과서체 X).
 
-**Placeholders in `auto_prompt_*` only** (not in reaction cells):
+**Placeholders in `auto_prompt_*`** (writer reference only; not rendered in prompt UI):
 
-- `{label}` → `selectable_1` word (Japanese)
-- `{label_ko}` → `selectable_1` meaning (Korean)
+- `{label}` → `selectable_1` word (Japanese), e.g. パン
+- `{label_ko}` → `selectable_1` meaning (Korean), e.g. 빵
 
 Paste-ready files:
 
