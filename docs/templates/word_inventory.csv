@@ -1,6 +1,9 @@
-id,word,reading,meaning,kanji,grade_hint,jlpt,travel_use,travel_scene,priority,status,used_in_situations,source,memo
-w_mizu,水,みず,물,水,小1,N5,TRUE,편의점/식당,1,used,conbini_drinks,소1/JLPT N5/travel,기본 음료
-w_gyunyu,牛乳,ぎゅうにゅう,우유,"牛,乳",小2,N5,TRUE,편의점/카페,1,used,conbini_drinks,JLPT N5/travel,편의점 음료로 자연스러움
-w_ryokucha,緑茶,りょくちゃ,녹차,"緑,茶",小2,N5,TRUE,편의점/카페/식당,1,used,conbini_drinks,JLPT N5/travel,일본 편의점에서 자주 보임
-w_kocha,紅茶,こうちゃ,홍차,"紅,茶",小6,N5,TRUE,편의점/카페,2,used,conbini_drinks,JLPT N5/travel,한자는 어렵지만 단어는 실용적
-w_eki,駅,えき,역,駅,小3,N5,TRUE,역/길찾기,1,unused,,JLPT N5/travel,여행 필수
+id,word,reading,meaning,kanji,grade_hint,jlpt,travel_use,travel_scene,debut_situation_id,word_role,priority,status,used_in_situations,source,memo
+w_omizu,お水,おみず,물,水,小1,N5,TRUE,편의점,conbini_drinks,new,1,used,conbini_drinks,travel,
+w_ocha,お茶,おちゃ,차,茶,小2,N5,TRUE,편의점,conbini_drinks,new,1,used,conbini_drinks,travel,
+w_gyunyu,牛乳,ぎゅうにゅう,우유,"牛,乳",小2,N5,TRUE,편의점,conbini_drinks,new,1,used,conbini_drinks,travel,
+w_ryokucha,緑茶,りょくちゃ,녹차,"緑,茶",小2,N5,TRUE,편의점,conbini_drinks,new,1,used,conbini_drinks,travel,
+w_kocha,紅茶,こうちゃ,홍차,"紅,茶",小6,N5,TRUE,편의점,conbini_drinks,stretch,2,used,conbini_drinks,travel,
+w_ebi,海老,えび,새우,"海,老",小4,N4,TRUE,편의점,conbini_sandwich,new,1,used,conbini_sandwich,travel,
+w_tamago,玉子,たまご,달걀,"玉,子",小1,N5,TRUE,편의점,conbini_sandwich,new,1,used,conbini_sandwich,travel,
+w_eki,駅,えき,역,駅,小3,N5,TRUE,역,station_wayfinding,new,1,unused,,travel,

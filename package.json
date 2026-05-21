@@ -13,6 +13,7 @@
   "devDependencies": {
     "@types/react": "19.0.0",
     "@types/react-dom": "19.0.0",
+    "googleapis": "^172.0.0",
     "loader-utils": "3.2.1",
     "typescript": "5.7.2"
   },
@@ -23,6 +24,7 @@
     "serve:lan": "npx --yes serve@14 build -l tcp://0.0.0.0:3001",
     "build": "react-scripts build",
     "sync-data": "node scripts/sync-data.mjs",
+    "sheet:push": "node scripts/sheet-push-situations.mjs",
     "data:local": "node scripts/sync-data.mjs --local",
     "copy-words-template": "node scripts/copy-words-template.mjs",
     "test": "react-scripts test --env=jsdom",

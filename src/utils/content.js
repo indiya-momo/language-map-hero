@@ -217,11 +217,36 @@ export function normalizeSituationInput(row) {
     description: row.description || "",
     thumbnail: row.thumbnail || row.image || "",
     image: row.image || "",
+    seriesId: row.seriesId || "",
+    seriesTitleKo: row.seriesTitleKo || "",
+    episode: Number(row.episode) || 0,
+    presentation: row.presentation || "",
+    seriesBackground: row.seriesBackground || "",
+    autoCharacterId: row.autoCharacterId || "",
+    autoCharacterKey: row.autoCharacterKey || "",
+    autoPromptLabel: row.autoPromptLabel || "",
+    autoPromptJa: row.autoPromptJa || "",
+    autoPromptKo: row.autoPromptKo || "",
+    sceneCharacterImage: row.sceneCharacterImage || "",
+    sceneCharacterPose: row.sceneCharacterPose || "",
+    autoPromptCharacterImage: row.autoPromptCharacterImage || "",
+    autoPromptPose: row.autoPromptPose || "",
+    autoReactionOkImage: row.autoReactionOkImage || "",
+    autoReactionOkPose: row.autoReactionOkPose || "",
+    autoReactionHmmImage: row.autoReactionHmmImage || "",
+    autoReactionHmmPose: row.autoReactionHmmPose || "",
+    autoReactionNewImage: row.autoReactionNewImage || "",
+    autoReactionNewPose: row.autoReactionNewPose || "",
     kanjiIds: (row.kanjiIds || []).map(normalizeKanjiChar).filter(Boolean),
     wordIds: (row.wordIds || [])
       .map((id) => String(id || "").trim())
       .filter(Boolean),
-    dialogues: row.dialogues || [],
+    dialogues: (row.dialogues || []).map((line) => ({
+      ja: line.ja || "",
+      ko: line.ko || "",
+      characterImage: line.characterImage || "",
+      pose: line.pose || "",
+    })),
   };
 }
 
@@ -239,6 +264,26 @@ export function validateSituations(situations, words) {
   });
 }
 
+const AUTO_REACTION_BUCKETS = ["ok", "hmm", "new"];
+
+export function parseAutoReactionsFromRow(row = {}) {
+  const reactions = {};
+  AUTO_REACTION_BUCKETS.forEach((bucket) => {
+    const lines = [];
+    for (let index = 1; index <= 3; index += 1) {
+      const ja = String(row[`auto_reaction_${bucket}_ja_${index}`] || "").trim();
+      const ko = String(row[`auto_reaction_${bucket}_ko_${index}`] || "").trim();
+      if (ja || ko) {
+        lines.push({ ja, ko });
+      }
+    }
+    if (lines.length) {
+      reactions[bucket] = lines;
+    }
+  });
+  return reactions;
+}
+
 export function normalizeSituation(row) {
   const kanjiIds = [1, 2, 3, 4, 5, 6, 7, 8]
     .map((i) => row[`kanji_${i}`])
@@ -247,13 +292,6 @@ export function normalizeSituation(row) {
   const wordIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     .map((i) => String(row[`selectable_${i}`] || "").trim())
     .filter(Boolean);
-  const dialogues = [1, 2, 3, 4, 5]
-    .map((i) => ({
-      ja: row[`dialogue_${i}_ja`],
-      ko: row[`dialogue_${i}_ko`],
-    }))
-    .filter((line) => line.ja || line.ko);
-
   return {
     id: row.id,
     title: row.title_ko,
@@ -261,9 +299,37 @@ export function normalizeSituation(row) {
     description: row.description || "",
     thumbnail: row.thumbnail || row.image || "",
     image: row.image || "",
+    seriesId: row.series_id || "",
+    seriesTitleKo: row.series_title_ko || "",
+    episode: Number(row.episode) || 0,
+    presentation: row.presentation || "",
+    seriesBackground: row.series_background || "",
+    autoCharacterId: row.auto_character_id || "",
+    autoCharacterKey: row.auto_character_key || "",
+    autoPromptLabel: row.auto_prompt_label || "",
+    autoPromptJa: row.auto_prompt_ja || "",
+    autoPromptKo: row.auto_prompt_ko || "",
+    sceneCharacterImage: row.scene_character_image || "",
+    sceneCharacterPose: row.scene_character_pose || "",
+    autoPromptCharacterImage: row.auto_prompt_character_image || "",
+    autoPromptPose: row.auto_prompt_pose || "",
+    autoReactionOkImage: row.auto_reaction_ok_image || "",
+    autoReactionOkPose: row.auto_reaction_ok_pose || "",
+    autoReactionHmmImage: row.auto_reaction_hmm_image || "",
+    autoReactionHmmPose: row.auto_reaction_hmm_pose || "",
+    autoReactionNewImage: row.auto_reaction_new_image || "",
+    autoReactionNewPose: row.auto_reaction_new_pose || "",
+    autoReactions: parseAutoReactionsFromRow(row),
     kanjiIds,
     wordIds,
-    dialogues,
+    dialogues: [1, 2, 3, 4, 5]
+      .map((i) => ({
+        ja: row[`dialogue_${i}_ja`],
+        ko: row[`dialogue_${i}_ko`],
+        characterImage: row[`dialogue_${i}_character_image`] || "",
+        pose: row[`dialogue_${i}_pose`] || "",
+      }))
+      .filter((line) => line.ja || line.ko),
   };
 }
 

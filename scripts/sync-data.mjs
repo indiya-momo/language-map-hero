@@ -104,15 +104,24 @@ function normalizeKanjiChar(value = "") {
   return KANJI_LEGACY_VARIANTS[normalized] || normalized;
 }
 
+function isGarbageSituationRow(row) {
+  const id = String(row.id || "").trim();
+  if (!id || id === "id") return true;
+  if (String(row.title_ko || "").trim() === "title_ja") return true;
+  return false;
+}
+
 function normalizeSituationRows(rows) {
-  return rows.map((row) => {
-    const next = { ...row };
-    for (let index = 1; index <= 8; index += 1) {
-      const key = `kanji_${index}`;
-      if (next[key]) next[key] = normalizeKanjiChar(next[key]);
-    }
-    return next;
-  });
+  return rows
+    .filter((row) => !isGarbageSituationRow(row))
+    .map((row) => {
+      const next = { ...row };
+      for (let index = 1; index <= 8; index += 1) {
+        const key = `kanji_${index}`;
+        if (next[key]) next[key] = normalizeKanjiChar(next[key]);
+      }
+      return next;
+    });
 }
 
 function normalizeKanjiRows(rows) {
@@ -239,6 +248,19 @@ function mergeWordReadingPatches(words, patches) {
   });
 }
 
+function mergeSituationLocalOverlay(situations, localRows) {
+  if (!localRows.length) return situations;
+
+  const byId = new Map(situations.map((row) => [row.id, row]));
+  localRows.forEach((row) => {
+    if (!row.id) return;
+    byId.set(row.id, { ...(byId.get(row.id) || {}), ...row });
+    console.log(`  ~ local situation: ${row.id}`);
+  });
+
+  return [...byId.values()];
+}
+
 function mergeWordLocalOverlay(words, localRows) {
   if (!localRows.length) return words;
 
@@ -318,6 +340,11 @@ async function main() {
     words = await fetchSheet("words");
     kanji = normalizeKanjiRows(await fetchSheet("kanji"));
   }
+
+  const localSituations = await loadJsonIfExists(
+    path.join(dataDir, "situations.local.json")
+  );
+  situations = mergeSituationLocalOverlay(situations, localSituations);
 
   const supplements = await loadJsonIfExists(path.join(dataDir, "words.supplement.json"));
   const readingPatches = await loadJsonIfExists(path.join(dataDir, "words.reading-patch.json"));

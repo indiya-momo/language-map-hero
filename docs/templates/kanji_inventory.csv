@@ -1,4 +1,10 @@
-char,meaning_ko,korean_name,grade,jlpt,travel_use,travel_scene,priority,status,used_in_situations,candidate_words,memo
-水,물,물 수,小1,N5,TRUE,편의점/식당/표지판,1,used,conbini_drinks,"水,水道","기본 음료와 표지판에 바로 쓰임"
-茶,차 다,차 차/다,小2,N5,TRUE,편의점/카페/식당,1,used,conbini_drinks,"お茶,緑茶,紅茶","소1은 아니지만 여행에서 자주 봄"
-駅,역,역 역,小3,N5,TRUE,역/길찾기,1,unused,,"駅,駅前","여행 필수라 예외적으로 우선 후보"
+char,meaning_ko,korean_name,grade,jlpt,travel_use,travel_scene,debut_situation_id,priority,status,used_in_situations,candidate_words,memo
+水,물,물 수,小1,N5,TRUE,편의점/식당,conbini_drinks,1,used,conbini_drinks,"水,水道",
+茶,차 다,차 차/다,小2,N5,TRUE,편의점/카페,conbini_drinks,1,used,conbini_drinks,"お茶,緑茶",
+牛,소,소 우,小2,N5,TRUE,편의점,conbini_drinks,1,used,conbini_drinks,牛乳,
+乳,젖/우유,유 유,小2,N5,TRUE,편의점,conbini_drinks,1,used,conbini_drinks,牛乳,
+海,바다,해 해,小2,N5,TRUE,편의점/음식,conbini_sandwich,1,used,conbini_sandwich,海老,
+老,늙을,로 로,小4,N4,FALSE,음식,conbini_sandwich,2,used,conbini_sandwich,海老,
+玉,구슬/달걀,옥 옥,小1,N5,TRUE,편의점,conbini_sandwich,1,used,conbini_sandwich,玉子,
+子,아이/알,자 자,小1,N5,TRUE,편의점,conbini_sandwich,1,used,conbini_sandwich,玉子,
+駅,역,역 역,小3,N5,TRUE,역/길찾기,,1,unused,,"駅,駅前",여행 필수 후보

@@ -2,7 +2,7 @@
 
 This document is the working column contract for Google Sheets content. Keep column names exactly as written so the app can import rows without extra mapping.
 
-Inventory sheets are defined separately in `docs/inventory-framework.md`. Use inventory sheets to manage candidates and usage status. Use the app sheets below for confirmed content only.
+Inventory sheets are defined separately in `docs/inventory-framework.md`. First appearance = `debut_situation_id` only (+ `word_role` on words). Stage planning: `docs/curriculum-spine.md`. Use the app sheets below for confirmed content only.
 
 ## situations
 
@@ -14,6 +14,17 @@ Required columns:
 - `title_ko`: Korean title shown in the gallery.
 - `title_ja`: Japanese title shown under the Korean title.
 - `description`: Optional internal note.
+- `series_id`: Series group id, for example `conbini` (편의점편).
+- `series_title_ko`: Series label in the series list, for example `편의점`.
+- `episode`: Episode number within the series, starting at `1`.
+- `presentation`: `intro` (first full scene), `auto` (shared background + choice mini-game), or `event` (mid-series fixed scene).
+- `series_background`: Shared image for `auto` episodes, for example `/images/situations/conbini_cat.png`.
+- `auto_character_id`: Character for auto episodes, for example `rabbit_rue`.
+- `auto_prompt_ja` / `auto_prompt_ko`: Auto-episode line. Default JA uses `{label}` = **selectable_1** `word` (お握り, パン). Default KO uses `{label_ko}` = same row’s `meaning`. Optional `auto_prompt_label` overrides both slots.
+- `scene_character_image` / `scene_character_pose`: Default standing sprite in the scene (path wins over pose). Pose ids for Momo: `default`, `think`, `happy`, `hmm`, `surprise` → `/images/characters/momo/cat_momo_<pose>.png`.
+- `auto_prompt_character_image` / `auto_prompt_pose`: Scene sprite on the **prompt** step only (before “골라보기”). Example: `auto_prompt_pose` = `think`. The **choice** step shows background only; the speech bubble uses a gray 「모모」 badge (no pose image).
+- `auto_reaction_ok_image` / `auto_reaction_ok_pose`, `auto_reaction_hmm_image` / `auto_reaction_hmm_pose`, `auto_reaction_new_image` / `auto_reaction_new_pose`: **Speech-bubble expression** after the player picks a word (pose id or image path). Defaults if blank: ok → `happy`, hmm → `hmm`, new → `surprise`.
+- `auto_reaction_ok_ja_1` … `auto_reaction_ok_ko_3`, `auto_reaction_hmm_ja_1` … `auto_reaction_hmm_ko_3`, `auto_reaction_new_ja_1` … `auto_reaction_new_ko_3`: **Reaction dialogue** (see [Auto-episode dialogue block](#auto-episode-dialogue-block) below). Blank slot = omitted; entire bucket blank = app uses built-in defaults in `src/constants/autoEpisode.js` until sync is wired.
 - `image`: Public image path, for example `/images/situations/conbini_cat.png`.
 - `thumbnail`: Optional list thumbnail image path. Use a clean background plus character image without speech bubbles when possible.
 - `kanji_1`: First kanji card shown in the situation.
@@ -27,6 +38,8 @@ Required columns:
 - `selectable_9` through `selectable_12`: Optional. Up to **12** word slots; blanks are omitted in the app.
 - `dialogue_1_ja` through `dialogue_5_ja`: Optional Japanese illustration dialogue.
 - `dialogue_1_ko` through `dialogue_5_ko`: Optional Korean dialogue translation.
+- `dialogue_1_pose` through `dialogue_5_pose`: Optional pose id per intro line (same ids as above).
+- `dialogue_1_character_image` through `dialogue_5_character_image`: Optional full image path per intro line (overrides pose).
 
 Template rule:
 
@@ -36,6 +49,41 @@ Template rule:
 - Words: **8–12** word cards (only filled cells).
 - Situation choice rule: the scene should feel like a natural moment from Japan, not a childish lesson poster or generic textbook scene.
 - Travel usefulness rule: prefer situations that a learner could actually meet while traveling, such as convenience stores, restaurants, train stations, hotels, streets, shrines, cafes, shops, or public signs.
+
+### Auto-episode dialogue block
+
+For `presentation` = `auto` only. One **situation row** = one episode.
+
+**Flow in the app**
+
+| Step | What the player sees | Sheet fields |
+|------|----------------------|--------------|
+| Prompt | JA/KO line + scene pose | `auto_prompt_ja`, `auto_prompt_ko`, `auto_prompt_pose` (optional `auto_prompt_label`) |
+| Choice | Same prompt line + word buttons | `selectable_1` = prompt word only (not a button). `selectable_2` … `selectable_12` = buttons (Japanese `word` text) |
+| After pick | Random reaction line + bubble expression | `auto_reaction_*_ja_N` / `auto_reaction_*_ko_N` + `auto_reaction_*_pose` |
+
+**Reaction buckets** (app picks one line at random inside the bucket):
+
+| Bucket | When | Default pose if `*_pose` blank |
+|--------|------|--------------------------------|
+| `ok` | Player picked a word already in `learned` | `happy` |
+| `hmm` | Same (alternate tone) | `hmm` |
+| `new` | First time picking that word | `surprise` |
+
+Use **3 slots** per bucket (`_1` … `_3`). Leave unused slots empty. Write **short, spoken** lines (모모: 편한 반말, 먹을 것/편의점 맥락, 교과서체 X).
+
+**Placeholders in `auto_prompt_*` only** (not in reaction cells):
+
+- `{label}` → `selectable_1` word (Japanese)
+- `{label_ko}` → `selectable_1` meaning (Korean)
+
+Paste-ready files:
+
+- Full auto-episode header row: `docs/templates/situations_auto_episode_columns.tsv`
+- Example rows (conbini): `docs/templates/situations_auto_episode_example.tsv`
+- Reaction dialogue columns only (append to existing sheet): `docs/templates/situations_auto_reaction_headers_only.tsv`
+
+> **Editing:** (1) `public/data/situations.local.json` + `npm run sync-data`, or (2) after [Google Sheet write setup](google-sheet-write-setup.md): edit sheet or local file → `npm run sheet:push` → `npm run sync-data`.
 
 ## words
 

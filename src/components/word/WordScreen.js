@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { C } from "../../theme/colors";
 import {
   kataToHira,
@@ -11,8 +11,22 @@ import {
   wordHasKanji,
 } from "../../utils/content";
 import { getHubSegmentType } from "../../utils/kanjiMap";
+import {
+  buildSeriesCatalog,
+  getSituationBackground,
+  getSituationSeriesMeta,
+} from "../../utils/situationSeries";
+import {
+  isEpisodeDone,
+  isEpisodeUnlocked,
+  loadEpisodeDone,
+  markEpisodeDone,
+} from "../../utils/episodeProgress";
 import { MahjongKanjiTile } from "../mahjong/MahjongTiles";
 import WordCard from "./WordCard";
+import AutoEpisodeFlow from "./AutoEpisodeFlow";
+import SituationIntroFlow from "./SituationIntroFlow";
+import SituationSceneLists from "./SituationSceneLists";
 
 export default function WordScreen({
   learned,
@@ -25,21 +39,80 @@ export default function WordScreen({
 }) {
   const [phase, setPhase] = useState("gallery");
   const [returnPhase, setReturnPhase] = useState("situation");
+  const [selectedSeries, setSelectedSeries] = useState(null);
   const [selectedSituation, setSelectedSituation] = useState(null);
   const [selectedWord, setSelectedWord] = useState(null);
   const [selectedKanji, setSelectedKanji] = useState(null);
   const [revealedKanji, setRevealedKanji] = useState(new Set());
+  const [episodeDone, setEpisodeDone] = useState(() => loadEpisodeDone());
 
-  function openSituation(sit) {
+  const seriesCatalog = useMemo(
+    () => buildSeriesCatalog(situations),
+    [situations]
+  );
+
+  function completeEpisode(sit) {
+    const meta = getSituationSeriesMeta(sit);
+    setEpisodeDone(markEpisodeDone(meta.seriesId, meta.episode));
+  }
+
+  function openSeries(series) {
+    setSelectedSeries(series);
+    setSelectedSituation(null);
+    setPhase("episodes");
+  }
+
+  function openEpisode(sit) {
+    const meta = getSituationSeriesMeta(sit);
+    if (!isEpisodeUnlocked(meta.seriesId, meta.episode, episodeDone)) return;
+
     setSelectedSituation(sit);
     setSelectedWord(null);
     setSelectedKanji(null);
+
+    if (meta.presentation === "auto") {
+      setPhase("auto");
+      return;
+    }
+
+    const done = isEpisodeDone(meta.seriesId, meta.episode, episodeDone);
+    const hasIntro = (sit.dialogues || []).length > 0;
+
+    if (!done && hasIntro) {
+      setPhase("intro");
+      return;
+    }
+
+    if (!done) completeEpisode(sit);
     setPhase("situation");
+  }
+
+  function finishIntro() {
+    if (selectedSituation) completeEpisode(selectedSituation);
+    setPhase("situation");
+  }
+
+  function skipIntro() {
+    finishIntro();
+  }
+
+  function getNextEpisodeSituation() {
+    if (!selectedSeries || !selectedSituation) return null;
+    const meta = getSituationSeriesMeta(selectedSituation);
+    const next = selectedSeries.episodes.find(
+      (e) => e.meta.episode === meta.episode + 1
+    );
+    if (!next) return null;
+    if (!isEpisodeUnlocked(next.meta.seriesId, next.meta.episode, episodeDone)) {
+      return null;
+    }
+    return next.situation;
   }
   function openWordById(id) {
     const w = words.find((x) => x.id === id);
     if (w) {
       onLearn(id);
+      setReturnPhase(phase);
       setSelectedWord(w);
       setSelectedKanji(null);
       setPhase("word");
@@ -48,13 +121,12 @@ export default function WordScreen({
   function openKanji(k) {
     const char = normalizeKanjiChar(k);
     onLearnKanji(char);
-    setReturnPhase(phase === "word" ? "word" : "situation");
+    setReturnPhase(phase === "word" ? "word" : phase);
     setSelectedKanji(char);
     setPhase("kanji");
   }
 
-  // 상황 갤러리
-  function renderGallery() {
+  function renderSeriesGallery() {
     return (
       <div
         style={{
@@ -63,10 +135,10 @@ export default function WordScreen({
           gap: 10,
         }}
       >
-        {situations.map((s) => (
+        {seriesCatalog.map((series) => (
           <div
-            key={s.id}
-            onClick={() => openSituation(s)}
+            key={series.seriesId}
+            onClick={() => openSeries(series)}
             style={{
               cursor: "pointer",
               border: "none",
@@ -80,20 +152,17 @@ export default function WordScreen({
             <div
               style={{
                 aspectRatio: "4 / 3",
-                height: "auto",
                 background: C.illoBg,
                 borderRadius: 8,
                 marginBottom: 6,
                 position: "relative",
                 overflow: "hidden",
-                color: C.textMuted,
-                fontSize: 11,
               }}
             >
-              {s.thumbnail && (
+              {series.thumbnail && (
                 <img
-                  src={s.thumbnail}
-                  alt={[s.title, s.titleJa].filter(Boolean).join(" ") || "상황"}
+                  src={series.thumbnail}
+                  alt={series.titleKo}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
@@ -102,45 +171,127 @@ export default function WordScreen({
                     height: "100%",
                     objectFit: "cover",
                     display: "block",
-                    position: "relative",
-                    zIndex: 1,
                   }}
                 />
               )}
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  zIndex: 0,
-                }}
-              >
-                {s.id === "conbini_drinks" ? "편의점 음료 일러스트" : "Illustration"}
-              </div>
             </div>
             <div
-              title={[s.title, s.titleJa].filter(Boolean).join(" ")}
               style={{
                 color: C.text,
-                fontSize: 12,
-                fontWeight: 700,
-                lineHeight: 1.25,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
+                fontSize: 13,
+                fontWeight: 800,
               }}
             >
-              <span>{s.title}</span>
-              {s.titleJa ? (
-                <span style={{ color: C.gold, fontWeight: 600, marginLeft: 6 }}>
-                  {s.titleJa}
-                </span>
-              ) : null}
+              {series.titleKo}
+            </div>
+            <div style={{ fontSize: 11, color: C.textMuted, marginTop: 2 }}>
+              {series.episodes.length}화
             </div>
           </div>
         ))}
+      </div>
+    );
+  }
+
+  function renderEpisodeList() {
+    if (!selectedSeries) return null;
+    return (
+      <div>
+        <div
+          style={{
+            marginBottom: 12,
+            color: C.gold,
+            fontSize: 18,
+            fontWeight: 800,
+          }}
+        >
+          {selectedSeries.titleKo}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {selectedSeries.episodes.map(({ situation: sit, meta }) => {
+            const unlocked = isEpisodeUnlocked(
+              meta.seriesId,
+              meta.episode,
+              episodeDone
+            );
+            const done = isEpisodeDone(
+              meta.seriesId,
+              meta.episode,
+              episodeDone
+            );
+            return (
+              <button
+                key={sit.id}
+                type="button"
+                disabled={!unlocked}
+                onClick={() => openEpisode(sit)}
+                style={{
+                  textAlign: "left",
+                  padding: "12px 14px",
+                  borderRadius: 14,
+                  border: "none",
+                  background: unlocked ? C.panel : "rgba(255,255,255,.45)",
+                  opacity: unlocked ? 1 : 0.55,
+                  cursor: unlocked ? "pointer" : "default",
+                  boxShadow: unlocked
+                    ? "0 8px 18px rgba(40,32,18,0.08)"
+                    : "none",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <span
+                    style={{
+                      color: C.gold,
+                      fontWeight: 800,
+                      fontSize: 15,
+                    }}
+                  >
+                    {sit.title || `${meta.episode}화`}
+                  </span>
+                  {done && (
+                    <span style={{ fontSize: 11, color: C.textMuted }}>완료</span>
+                  )}
+                  {!unlocked && (
+                    <span style={{ fontSize: 11, color: C.textMuted }}>🔒</span>
+                  )}
+                  {meta.presentation === "auto" && unlocked && (
+                    <span
+                      style={{
+                        fontSize: 10,
+                        color: C.textMuted,
+                        marginLeft: "auto",
+                      }}
+                    >
+                      선택
+                    </span>
+                  )}
+                </div>
+                {sit.titleJa && (
+                  <div style={{ fontSize: 12, color: C.textMuted, marginTop: 4 }}>
+                    {sit.titleJa}
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <div style={{ marginTop: 14, textAlign: "center" }}>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedSeries(null);
+              setPhase("gallery");
+            }}
+            style={{
+              background: "transparent",
+              border: "none",
+              color: C.textMuted,
+              cursor: "pointer",
+            }}
+          >
+            ← 시리즈 목록
+          </button>
+        </div>
       </div>
     );
   }
@@ -161,10 +312,7 @@ export default function WordScreen({
         missingWordIds.join(", ")
       );
     }
-    const sceneKanji = (selectedSituation.kanjiIds || []).filter(Boolean).slice(0, 8);
-    const kanjiGridCols = sceneKanji.length
-      ? Math.min(sceneKanji.length, 4)
-      : 1;
+    const displayImage = getSituationBackground(selectedSituation);
     return (
       <div
         className="situation-screen"
@@ -178,9 +326,9 @@ export default function WordScreen({
             boxShadow: "0 16px 34px rgba(40,32,18,0.16)",
           }}
         >
-          {selectedSituation.image && (
+          {displayImage && (
             <img
-              src={selectedSituation.image}
+              src={displayImage}
               alt={selectedSituation.title}
               onError={(e) => {
                 e.currentTarget.style.display = "none";
@@ -215,159 +363,23 @@ export default function WordScreen({
           </div>
         </div>
 
-        <div
-          className="situation-content"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: sceneKanji.length > 0 && sceneKanji.length <= 4 ? 16 : 26,
-          }}
-        >
-          {sceneKanji.length > 0 && (
-          <div>
-            <div
-              style={{
-                marginBottom: 10,
-                color: C.gold,
-                fontSize: 16,
-                fontWeight: 800,
-              }}
-            >
-              한자
-            </div>
-            <div
-              className="situation-kanji-grid"
-              style={{
-                display: "grid",
-                gridTemplateColumns: `repeat(${kanjiGridCols}, minmax(0, 1fr))`,
-                gap: 8,
-                width: "100%",
-              }}
-            >
-              {sceneKanji.map((k) => {
-                const char = normalizeKanjiChar(k);
-                const isLearned = learnedKanji.has(char);
-                return (
-                  <div key={char} className="situation-kanji-cell">
-                    <MahjongKanjiTile
-                      char={char}
-                      plain={!isLearned}
-                      blackInk={isLearned}
-                      fluid
-                      onClick={() => openKanji(k)}
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-          )}
-
-          {sceneWords.length > 0 && (
-          <div>
-            <div
-              style={{
-                marginBottom: 10,
-                color: C.gold,
-                fontSize: 16,
-                fontWeight: 800,
-              }}
-            >
-              단어
-            </div>
-          <div
-            className="situation-card-grid situation-word-grid"
-            style={{
-              display: "grid",
-              gap: 18,
-            }}
-          >
-            {sceneWords.map((w) => {
-              const isLearned = learned.has(w.id);
-              const isKatakanaWord = w.readingType === "katakana";
-              const wordLength = [...w.word].length;
-              const titleFontSize =
-                wordLength >= 5 ? 24 : wordLength >= 4 ? 28 : undefined;
-              return (
-                <div
-                  key={w.id}
-                  className="situation-word-card"
-                  onClick={() => openWordById(w.id)}
-                  style={{
-                    borderRadius: 16,
-                    background: isLearned ? C.brownDark : C.panel,
-                    border: "none",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "center",
-                    gap: 6,
-                    cursor: "pointer",
-                    boxShadow: "0 10px 22px rgba(40,32,18,0.10)",
-                  }}
-                >
-                  <div
-                    style={{
-                      textAlign: "left",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      minHeight: "100%",
-                    }}
-                  >
-                    {!isKatakanaWord && (
-                      <div
-                        style={{
-                          fontSize: 13,
-                          color: C.textMuted,
-                          minHeight: 18,
-                          fontFamily: "'Noto Sans JP','Noto Sans KR',sans-serif",
-                        }}
-                      >
-                        {w.reading}
-                      </div>
-                    )}
-                    <span
-                      className="situation-word-title"
-                      style={{
-                        fontSize: titleFontSize,
-                        color: C.gold,
-                        fontFamily: "'Noto Serif JP', serif",
-                        fontWeight: 800,
-                        lineHeight: 1.08,
-                        marginTop: isKatakanaWord ? 0 : 2,
-                        overflowWrap: "anywhere",
-                      }}
-                    >
-                      {w.word}
-                    </span>
-                    <div
-                      style={{
-                        fontSize: 14,
-                        color: C.text,
-                        lineHeight: 1.35,
-                        marginTop: 6,
-                        overflowWrap: "break-word",
-                      }}
-                    >
-                      {w.meaning}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          </div>
-          )}
-        </div>
+        <SituationSceneLists
+          situation={selectedSituation}
+          words={words}
+          learned={learned}
+          learnedKanji={learnedKanji}
+          onWordClick={openWordById}
+          onKanjiClick={openKanji}
+        />
         <div className="situation-back-row">
           <button
             onClick={() => {
               setSelectedSituation(null);
-              setPhase("gallery");
+              setPhase("episodes");
             }}
             className="situation-back-button"
           >
-            ← 돌아가기
+            ← 에피소드 목록
           </button>
         </div>
       </div>
@@ -1008,7 +1020,7 @@ export default function WordScreen({
           <button
             onClick={() => {
               setSelectedWord(null);
-              setPhase("situation");
+              setPhase(returnPhase);
             }}
             style={{
               background: "transparent",
@@ -1024,10 +1036,37 @@ export default function WordScreen({
     );
   }
 
-  // 화면 렌더링 분기
+  const nextEpisodeSit = getNextEpisodeSituation();
+
   return (
     <div style={{ height: "100%", padding: "10px 12px", overflow: "auto" }}>
-      {phase === "gallery" && renderGallery()}
+      {phase === "gallery" && renderSeriesGallery()}
+      {phase === "episodes" && renderEpisodeList()}
+      {phase === "intro" && selectedSituation && (
+        <SituationIntroFlow
+          situation={selectedSituation}
+          onFinish={finishIntro}
+          onSkip={skipIntro}
+        />
+      )}
+      {phase === "auto" && selectedSituation && (
+        <AutoEpisodeFlow
+          situation={selectedSituation}
+          words={words}
+          learned={learned}
+          learnedKanji={learnedKanji}
+          onLearn={onLearn}
+          onComplete={() => completeEpisode(selectedSituation)}
+          onWordClick={openWordById}
+          onKanjiClick={openKanji}
+          onBackToEpisodes={() => setPhase("episodes")}
+          onNextEpisode={() => {
+            const next = getNextEpisodeSituation();
+            if (next) openEpisode(next);
+          }}
+          hasNextEpisode={Boolean(nextEpisodeSit)}
+        />
+      )}
       {phase === "situation" && renderSituation()}
       {phase === "word" && renderWordCard()}
       {phase === "kanji" && renderKanji()}

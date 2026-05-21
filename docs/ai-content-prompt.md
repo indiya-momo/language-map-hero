@@ -10,8 +10,15 @@ Use this prompt with another AI to draft Language Map content. After generation,
 이번 상황 주제:
 [여기에 상황 주제 입력]
 
+이번 situation id: [예: conbini_sandwich]
+
 참고 inventory:
-[여기에 kanji_inventory와 word_inventory에서 status, priority, grade, jlpt, travel_use가 보이도록 붙여넣기]
+[kanji_inventory / word_inventory에서 debut_situation_id, word_role, status, priority, grade, jlpt, travel_use 열만 붙여넣기]
+
+curriculum 규칙 (docs/curriculum-spine.md):
+- 이번 situation id에 debut_situation_id가 맞는 항목만 "새로 배움" 메인으로 고른다.
+- word_role=review 인 단어는 복습용으로만 넣는다 (이전 화에서 이미 debut한 단어/한자).
+- 한자 char는 inventory에 더 이른 debut가 있으면 이번 화에서 새 한자로 넣지 않는다.
 
 예시 상황:
 - 편의점 음료
@@ -51,9 +58,11 @@ char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kuny
 
 작성 규칙:
 - inventory가 제공되면 inventory 안에서 먼저 고른다.
+- 이번 `situation id`에 맞는 `debut_situation_id`만 새로 배움으로 사용한다.
+- `word_role`이 `review`인 단어는 선택지에 넣어도 되지만 복습으로 표시한다. `stretch`는 1개 이하 권장.
 - status가 `unused`인 항목을 우선 사용한다.
 - priority가 `1` 또는 `2`인 항목을 우선 사용한다.
-- status가 `used`인 항목은 새 상황의 메인 선택지로 반복하지 않는다. 단, 연결 설명이나 비교 대상으로 짧게 언급할 수는 있다.
+- status가 `used`이고 debut가 더 이른 상황인 항목은 메인 "새 단어"로 반복하지 않는다.
 - id는 영어 소문자와 언더스코어만 사용한다.
 - words.id는 `w_`로 시작한다.
 - situations.selectable_1~8에는 words.id를 넣는다.
@@ -77,12 +86,15 @@ char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kuny
 - 일본 여행에서 바로 쓰이지 않거나 초급자에게 덜 중요한 항목
 - 상황이 유치하거나 식상해 보일 수 있는 지점
 - 앱 분위기에 맞게 더 귀엽게 고칠 수 있는 대사
-- 이번 초안에 사용한 inventory 항목
+- 이번 초안에 사용한 inventory 항목 (new / review 구분)
 - status를 `drafted` 또는 `review`로 바꿔야 할 항목
+- curriculum-spine 표와 맞는지 (새 한자·단어 debut 중복 없음)
 ```
 
 ## Review Checklist
 
+- Do new kanji match `debut_situation_id` for this stage? No earlier debut in inventory?
+- Are review words marked `word_role=review` and not taught as brand-new?
 - Does the situation have 2 to 4 kanji?
 - Does the situation have 4 to 8 words?
 - Are the kanji and words either first-grade/N5 level or immediately useful for travel in Japan?
