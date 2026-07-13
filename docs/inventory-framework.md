@@ -1,90 +1,92 @@
-# 인벤토리 프레임워크
+# Inventory Framework
 
-AI가 콘텐츠 초안을 만들 때 쓰는 **후보 풀** 시트입니다. 앱이 이 시트를 직접 읽을 필요는 없습니다. 로사님이 **무엇이 있는지**, **어디에 썼는지**, **다음에 무엇을 쓸지** 보기 위한 표입니다.
+Use inventory sheets as the source pool for AI content generation. The app does not need to read these sheets directly. They exist so Rosa can see what exists, what has been used, and what should be used next.
 
-## 시트 나누기
+## Sheet Split
 
-- `kanji_inventory`: 후보 한자 전체
-- `word_inventory`: 후보 단어 전체
-- `situations`: 앱에 넣을 **확정** 상황 카드
-- `kanji`: 앱에 넣을 **확정** 한자 카드
-- `words`: 앱에 넣을 **확정** 단어 카드
+- `kanji_inventory`: all candidate kanji.
+- `word_inventory`: all candidate words.
+- `situations`: app-ready situation cards.
+- `kanji`: app-ready kanji cards.
+- `words`: app-ready word cards.
 
-인벤토리 = 재료 창고. 앱 시트 = 최종 선별 카드.
+Inventory sheets are the material warehouse. App sheets are the final selected cards.
 
-**커리큘럼 기획:** 첫 등장은 인벤토리 **한 칸** `debut_situation_id` (= `situations.id`). 단어는 `word_role`(`new` / `review` / `stretch`)도 씁니다. [curriculum-spine.md](curriculum-spine.md) 참고. 에피소드 잠금 등 앱 진행은 별도입니다.
+**Curriculum planning:** first appearance is **one column** in inventory: `debut_situation_id` (= `situations.id`). Words also use `word_role` (`new` / `review` / `stretch`). See `docs/curriculum-spine.md`. App episode unlock is separate.
 
-## status 값
+## Status Values
 
-아래만 사용합니다.
+Use only these status values:
 
-- `unused`: 아직 안 씀. 사용 가능
-- `drafted`: AI 초안에 넣었지만 미확정
-- `review`: 로사님 검수 필요
-- `used`: 확정·앱 콘텐츠에 반영됨
-- `skip`: 일부러 안 씀
+- `unused`: available but not used yet.
+- `drafted`: selected by AI in a draft, not confirmed yet.
+- `review`: needs Rosa review.
+- `used`: confirmed and reflected in app content.
+- `skip`: intentionally not using.
 
-## priority 값
+## Priority Values
 
-숫자만 씁니다.
+Use simple numeric priority:
 
-- `1`: 곧 쓸 것. 매우 쉽거나, 여행 핵심
-- `2`: 1 다음 후보
-- `3`: 나중에
+- `1`: use soon. Very easy, very useful, or core to travel.
+- `2`: good candidate after priority 1.
+- `3`: keep for later.
 
-## 선정 규칙
+## Selection Rule
 
-AI·기획 시 아래 **하나 이상** 맞는 항목을 고릅니다.
+AI should choose items that match at least one of these:
 
-- 일본 초등 1학년 수준
-- JLPT N5
-- 일본 여행에서 **바로** 쓰는 말
+- Japanese elementary grade 1.
+- JLPT N5.
+- Immediately useful while traveling in Japan.
 
-2학년 이상·N4도 **편의점·식당·역·숙소·길·카페·상점·안내·결제**처럼 실전 장면에서 쓰이면 허용합니다.
+Grade 2+ or N4 items are allowed only when they are highly practical in real travel scenes, such as convenience stores, restaurants, train stations, hotels, streets, cafes, shops, signs, tickets, or payment.
 
-## debut (최소)
+## Debut (minimal)
 
-- **`debut_situation_id`**: 이 한자/단어를 **처음** 가르치는 `situations.id` (예: `conbini_drinks`). 비우면 아직 일정 없음
-- **`word_role`** (단어만): `new`, `review`, `stretch`
+- **`debut_situation_id`**: first `situations.id` where this kanji or word is taught (e.g. `conbini_drinks`). Leave blank = not scheduled yet.
+- **`word_role`** (words only): `new`, `review`, or `stretch`.
 
-인벤토리에 `series_id` / `episode`를 **또 넣지 않습니다** — `situations` 행에 이미 있습니다. 그 화 초안 쓸 때 `debut_situation_id`로 필터하세요.
+Do **not** duplicate `series_id` / `episode` on inventory — they already live on the `situations` row. Filter words/kanji by `debut_situation_id` when drafting that situation.
 
-## kanji_inventory 컬럼
+## kanji_inventory Columns
 
-- `char`: 한자
-- `meaning_ko`: 한국어 뜻
-- `korean_name`: 한국식 한자 이름
-- `grade`: 일본 학년 (예: `小1`)
-- `jlpt`: JLPT (예: `N5`)
-- `travel_use`: `TRUE` / `FALSE`
-- `travel_scene`: 쓰이는 장면 (예: `편의점`, `역`, `식당`)
-- `debut_situation_id`: 첫 등장 상황 id (예: `conbini_drinks`)
-- `priority`: `1`, `2`, `3`
-- `status`: `unused`, `drafted`, `review`, `used`, `skip`
-- `used_in_situations`: 실제로 쓴 상황 id (쉼표)
-- `candidate_words`: 이 한자가 들어 있는 유용한 단어 id (쉼표)
-- `memo`: 로사님 메모
+- `char`: kanji.
+- `meaning_ko`: Korean meaning.
+- `korean_name`: Korean hanja name.
+- `grade`: Japanese school grade, for example `小1`.
+- `jlpt`: JLPT level, for example `N5`.
+- `travel_use`: `TRUE` or `FALSE`.
+- `travel_scene`: where it is useful, for example `편의점`, `역`, `식당`.
+- `debut_situation_id`: first appearance situation id, for example `conbini_drinks`.
+- `priority`: `1`, `2`, or `3`.
+- `status`: `unused`, `drafted`, `review`, `used`, or `skip`.
+- `used_in_situations`: comma-separated situation ids (actual use history).
+- `candidate_words`: comma-separated useful words that contain this kanji.
+- `memo`: Rosa notes.
 
-## word_inventory 컬럼
+## word_inventory Columns
 
-- `id`: 후보 단어 id. 앱용이면 `w_` 접두사
-- `word`: 일본어 단어
-- `reading`: 히라가나 읽기
-- `meaning`: 한국어 뜻
-- `kanji`: 한자 목록 (쉼표)
-- `grade_hint`: 포함 한자 중 가장 쉬운 학년, 또는 혼합 메모
-- `jlpt`: JLPT
-- `travel_use`: `TRUE` / `FALSE`
-- `travel_scene`: 쓰이는 장면
-- `debut_situation_id`: 첫 등장 상황 id
-- `word_role`: `new`, `review`, `stretch`
-- `priority`: `1`, `2`, `3`
-- `status`: 위와 동일
-- `used_in_situations`: 쓴 상황 id (쉼표)
-- `source`: 출처 (예: `소1`, `JLPT N5`, `travel`)
-- `memo`: 로사님 메모
+- `id`: candidate word id. Use `w_` prefix when it is ready for the app.
+- `word`: Japanese word.
+- `reading`: hiragana reading.
+- `meaning`: Korean meaning.
+- `kanji`: comma-separated kanji list.
+- `grade_hint`: easiest known grade among the kanji, or mixed grade note.
+- `jlpt`: JLPT level.
+- `travel_use`: `TRUE` or `FALSE`.
+- `travel_scene`: where it is useful.
+- `debut_situation_id`: first appearance situation id, for example `conbini_drinks`.
+- `word_role`: `new`, `review`, or `stretch`.
+- `priority`: `1`, `2`, or `3`.
+- `status`: `unused`, `drafted`, `review`, `used`, or `skip`.
+- `used_in_situations`: comma-separated situation ids (actual use history).
+- `source`: where the candidate came from, for example `소1`, `JLPT N5`, `travel`.
+- `memo`: Rosa notes.
 
-## AI에 붙일 추가 지시 (인벤토리에서 뽑을 때)
+## AI Usage Prompt Add-On
+
+When asking AI to generate a situation from inventory, add this:
 
 ```text
 아래 inventory에서 콘텐츠를 골라줘.
@@ -107,12 +109,12 @@ AI·기획 시 아래 **하나 이상** 맞는 항목을 고릅니다.
 - 사용하지 않은 좋은 후보
 ```
 
-## 운영 흐름
+## Operating Flow
 
-1. [curriculum-spine.md](curriculum-spine.md)에서 단계 기획 (신규 vs 복습)
-2. 인벤토리에 `debut_situation_id`, 단어는 `word_role` 반영
-3. AI가 그 `debut_situation_id`용 상황 1개 초안
-4. 로사님 검수
-5. 초안 반영 행 → `review`
-6. 확정 → `used`
-7. 최종 내용을 `situations`, `kanji`, `words` 앱 시트에 복사
+1. Rosa plans the stage in `docs/curriculum-spine.md` (new vs review).
+2. Rosa adds or updates inventory (`debut_situation_id`, `word_role` on words).
+3. AI drafts one situation using mostly items planned for that `debut_situation_id`.
+4. Rosa reviews the draft.
+5. Drafted inventory rows become `review`.
+6. Confirmed rows become `used`.
+7. Final content is copied into `situations`, `kanji`, and `words`.

@@ -18,13 +18,8 @@ export default function SituationSceneImage({
   className = "",
 }) {
   const character = CHARACTERS[characterKey];
-  const bgSrc = publicCharacterSrc(background);
   const [bgFailed, setBgFailed] = useState(false);
   const [charFailed, setCharFailed] = useState(false);
-
-  useEffect(() => {
-    setBgFailed(false);
-  }, [bgSrc]);
   const defaultSceneSrc = publicCharacterSrc(
     CHARACTER_POSES[characterKey]?.default || character?.image || ""
   );
@@ -60,9 +55,9 @@ export default function SituationSceneImage({
         marginBottom: 12,
       }}
     >
-      {bgSrc && !bgFailed && (
+      {background && !bgFailed && (
         <img
-          src={bgSrc}
+          src={background}
           alt=""
           onError={() => setBgFailed(true)}
           style={{

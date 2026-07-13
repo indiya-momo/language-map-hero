@@ -1,47 +1,47 @@
-# 첫 상황 샘플: 편의점 음료
+# First Situation Sample: Convenience Store Drinks
 
-앞으로 만드는 상황의 **참고 샘플**입니다. 크기·데이터 규칙을 같이 맞춥니다.
+This is the reference sample for future situations. New situations should follow the same size and data rules.
 
-## 상황 (situations)
+## Situation
 
 - `id`: `conbini_drinks`
 - `title_ko`: `편의점 음료`
 - `title_ja`: `コンビニの飲み物`
 - `image`: `/images/situations/conbini_cat.png`
-- `thumbnail`: 말풍선 없는 배경+캐릭터가 있으면 `/images/situations/conbini_cat_thumb.png`. 없으면 앱이 `image`로 대체
+- `thumbnail`: `/images/situations/conbini_cat_thumb.png` if a clean no-speech-bubble thumbnail exists. Otherwise the app falls back to `image`.
 - `kanji_1`: `水`
 - `kanji_2`: `茶`
-- `kanji_3`: 비움
-- `kanji_4`: 비움
+- `kanji_3`: blank
+- `kanji_4`: blank
 - `selectable_1`: `w_mizu`
 - `selectable_2`: `w_gyunyu`
 - `selectable_3`: `w_ryokucha`
 - `selectable_4`: `w_kocha`
-- `selectable_5` ~ `selectable_8`: 비움
+- `selectable_5` through `selectable_8`: blank
 
-## 한자 카드 (kanji)
+## Kanji Cards
 
-- `水`: 물, 초급 일상, `w_mizu`와 연결
-- `茶`: 차, 차 관련 단어 허브, `w_ryokucha`, `w_kocha`, `w_ocha`와 연결
+- `水`: water, beginner daily word, connected to `w_mizu`.
+- `茶`: tea, hub kanji for tea words, connected to `w_ryokucha`, `w_kocha`, `w_ocha`.
 
-## 단어 카드 (words)
+## Word Cards
 
-- `水`: `みず`, 물
-- `牛乳`: `ぎゅうにゅう`, 우유
-- `緑茶`: `りょくちゃ`, 녹차
-- `紅茶`: `こうちゃ`, 홍차
+- `水`: `みず`, 물.
+- `牛乳`: `ぎゅうにゅう`, 우유.
+- `緑茶`: `りょくちゃ`, 녹차.
+- `紅茶`: `こうちゃ`, 홍차.
 
-## 템플릿 적합
+## Template Fit
 
-- 일러스트: 1장
-- 한자: 2개 (규칙 2~4개 안)
-- 단어: 4개 (규칙 4~8개 안)
-- 상황 화면: 일러 + 한자 선택 + 단어 선택만 단순하게
-- 설명·캐릭터 반응은 **카드 상세**에
+- Image count: 1.
+- Kanji count: 2, within the 2 to 4 rule.
+- Word count: 4, within the 4 to 8 rule.
+- Situation screen stays simple: image, kanji choices, word choices.
+- Detail cards carry the explanations and character reactions.
 
-## 선정 적합
+## Selection Fit
 
-- `水`는 초1·여행에서 바로 씀
-- `茶`는 편의점·카페·식당에서 자주 보임
-- `牛乳`, `緑茶`, `紅茶`는 전부 초1은 아니지만 일본 편의점에서 자연스러운 음료
-- 유치한 단어판이 아니라 **실제 편의점에서 고르는 느낌**이어야 함
+- `水` is elementary grade 1 and immediately useful in travel.
+- `茶` is practical because tea words appear often in convenience stores, cafes, and restaurants.
+- `牛乳`, `緑茶`, and `紅茶` are not all grade 1, but they are natural drink choices a traveler can meet in Japan.
+- The situation should feel like a real convenience store choice, not a childish vocabulary board.

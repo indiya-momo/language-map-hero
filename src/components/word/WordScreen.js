@@ -37,12 +37,13 @@ export default function WordScreen({
   situations,
   kanjiInfo,
 }) {
-  const [phase, setPhase] = useState("series");
+  const [phase, setPhase] = useState("gallery");
   const [returnPhase, setReturnPhase] = useState("situation");
   const [selectedSeries, setSelectedSeries] = useState(null);
   const [selectedSituation, setSelectedSituation] = useState(null);
   const [selectedWord, setSelectedWord] = useState(null);
   const [selectedKanji, setSelectedKanji] = useState(null);
+  const [revealedKanji, setRevealedKanji] = useState(new Set());
   const [episodeDone, setEpisodeDone] = useState(() => loadEpisodeDone());
 
   const seriesCatalog = useMemo(
@@ -279,7 +280,7 @@ export default function WordScreen({
             type="button"
             onClick={() => {
               setSelectedSeries(null);
-              setPhase("series");
+              setPhase("gallery");
             }}
             style={{
               background: "transparent",
@@ -409,7 +410,18 @@ export default function WordScreen({
     );
     const kunReadingText = info.kunyomi || "-";
     const onReadingText = kataToHira(info.onyomi || "") || "-";
+    const hasCharacterLines =
+      (info.characterLinesJa?.length || 0) > 0 ||
+      (info.characterLinesKo?.length || 0) > 0;
+    const isKanjiLearned = revealedKanji.has(selectedKanji);
+    const handleKanjiQuestionClick = () => {
+      setRevealedKanji((prev) => new Set([...prev, selectedKanji]));
+    };
     const kanjiMetaRows = [
+      {
+        key: "stars",
+        items: info.stars ? ["★".repeat(info.stars)] : [],
+      },
       {
         key: "level",
         items: [info.jlpt ? `JLPT ${info.jlpt}` : null].filter(Boolean),
@@ -837,6 +849,134 @@ export default function WordScreen({
             )
           )}
 
+          {hasSheetEntry && hasCharacterLines && (
+            <button
+              onClick={handleKanjiQuestionClick}
+              style={{
+                width: "100%",
+                marginTop: 16,
+                minHeight: isKanjiLearned ? 260 : 216,
+                borderRadius: 18,
+                background: isKanjiLearned ? "#ffffff" : C.brownDark,
+                border: "none",
+                padding: isKanjiLearned ? "24px 12px" : "64px 12px",
+                color: C.gold,
+                fontSize: isKanjiLearned ? 13 : 22,
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {isKanjiLearned ? (
+              <span
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                gap: 18,
+                width: "100%",
+                minHeight: 210,
+              }}
+            >
+              <span
+                style={{
+                  width: 180,
+                  height: 180,
+                  borderRadius: 18,
+                  background: C.panel,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  overflow: "hidden",
+                  flexShrink: 0,
+                }}
+              >
+                {info.characterImage ? (
+                  <img
+                    src={info.characterImage}
+                    alt={info.characterId || "character"}
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                ) : (
+                  "🐱"
+                )}
+              </span>
+              <span
+                style={{
+                  position: "relative",
+                  flex: 1,
+                  background: C.panel,
+                  border: `1.5px solid ${C.textMuted}88`,
+                  borderRadius: 28,
+                  padding: "18px 20px",
+                  color: C.text,
+                  lineHeight: 1.5,
+                  textAlign: "left",
+                  boxShadow: "0 6px 16px rgba(40,32,18,0.08)",
+                }}
+              >
+                <span
+                  style={{
+                    position: "absolute",
+                    left: -16,
+                    top: 34,
+                    width: 30,
+                    height: 30,
+                    background: C.panel,
+                    borderLeft: `1.5px solid ${C.textMuted}88`,
+                    borderBottom: `1.5px solid ${C.textMuted}88`,
+                    transform: "rotate(45deg)",
+                    borderRadius: "0 0 0 4px",
+                  }}
+                />
+                <span
+                  style={{
+                    position: "absolute",
+                    left: -2,
+                    top: 30,
+                    width: 14,
+                    height: 40,
+                    background: C.panel,
+                    zIndex: 1,
+                  }}
+                />
+                <span style={{ position: "relative", zIndex: 2, display: "block" }}>
+                  {(info.characterLinesJa?.length || info.characterLinesKo?.length) ? (
+                    <>
+                      {info.characterLinesJa?.map((line) => (
+                        <div
+                          key={`kanji-ja-${line}`}
+                          style={{
+                            fontFamily: "'Noto Serif JP', serif",
+                            fontSize: 16,
+                            fontWeight: 800,
+                          }}
+                        >
+                          {line}
+                        </div>
+                      ))}
+                      {info.characterLinesKo?.length > 0 && (
+                        <div style={{ marginTop: 6, color: C.textMuted, fontSize: 12 }}>
+                          {info.characterLinesKo.map((line) => (
+                            <div key={`kanji-ko-${line}`}>{line}</div>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <>좋아. {selectedKanji}가 MAP에 추가됐어.</>
+                  )}
+                </span>
+              </span>
+            </span>
+              ) : (
+                "?"
+              )}
+            </button>
+          )}
+
           <div style={{ marginTop: 12, textAlign: "center" }}>
             <button
               onClick={() => {
@@ -900,7 +1040,7 @@ export default function WordScreen({
 
   return (
     <div style={{ height: "100%", padding: "10px 12px", overflow: "auto" }}>
-      {phase === "series" && renderSeriesGallery()}
+      {phase === "gallery" && renderSeriesGallery()}
       {phase === "episodes" && renderEpisodeList()}
       {phase === "intro" && selectedSituation && (
         <SituationIntroFlow

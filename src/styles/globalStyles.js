@@ -145,35 +145,6 @@ export function getGlobalStyles() {
           max-height: none;
           border-radius: 0 0 22px 22px;
         }
-        .auto-episode-screen {
-          display: flex;
-          flex-direction: column;
-          min-height: 0;
-        }
-        .auto-episode-scroll {
-          flex: 0 1 auto;
-          min-height: 0;
-        }
-        .auto-episode-screen .situation-image-card {
-          max-height: min(36vh, 260px);
-        }
-        .auto-episode-screen .situation-scene-character {
-          transform: scale(1.35);
-        }
-        .auto-episode-footer {
-          position: sticky;
-          bottom: 0;
-          z-index: 4;
-          flex-shrink: 0;
-          padding-top: 10px;
-          padding-bottom: 6px;
-          background: linear-gradient(
-            180deg,
-            rgba(245, 243, 238, 0) 0%,
-            rgba(245, 243, 238, 0.92) 28%,
-            rgba(245, 243, 238, 1) 100%
-          );
-        }
         .situation-image-placeholder {
           min-height: 0;
           height: 100%;
