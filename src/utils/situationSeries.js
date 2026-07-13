@@ -20,6 +20,13 @@ const SERIES_PREFIX = [
     seriesBackground: "/images/situations/michi_step.png",
     defaultCharacterKey: "dubu",
   },
+  {
+    prefix: "map_city_",
+    seriesId: "map",
+    seriesTitleKo: "지도",
+    seriesBackground: "",
+    defaultCharacterKey: "podo",
+  },
 ];
 
 const CHARACTER_ID_TO_KEY = {
@@ -151,8 +158,4 @@ export function buildSeriesCatalog(situations) {
       const thumb =
         series.episodes.find((e) => e.situation.thumbnail)?.situation.thumbnail ||
         series.episodes.find((e) => e.situation.image)?.situation.image ||
-        series.seriesBackground;
-      return { ...series, thumbnail: thumb };
-    })
-    .sort((a, b) => a.titleKo.localeCompare(b.titleKo, "ko"));
-}
+        

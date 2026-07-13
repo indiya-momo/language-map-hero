@@ -331,7 +331,7 @@ export default function MapScreen({
         <div
           style={{
             borderRadius: 28,
-            minHeight: 400,
+            minHeight: 200,
             position: "relative",
             overflow: "hidden",
             background:
@@ -339,66 +339,14 @@ export default function MapScreen({
             border: `1px solid ${C.border}`,
             boxShadow: "0 18px 42px rgba(70,54,30,0.12)",
             marginBottom: 14,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
-          <div style={{ padding: "12px 14px 8px", position: "relative", zIndex: 1 }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 10,
-              }}
-            >
-              <CharacterAvatar characterKey="podo" size={40} />
-              <div>
-                <div style={{ color: C.gold, fontWeight: 900, fontSize: 17 }}>
-                  일본어 탐험 지도
-                </div>
-                <div style={{ color: C.textMuted, fontSize: 11, marginTop: 2 }}>
-                  포도와 함께 구역을 골라 카드를 모아보세요
-                </div>
-              </div>
-            </div>
+          <div style={{ color: C.textMuted, fontSize: 14, fontWeight: 700 }}>
+            현재 개발중입니다
           </div>
-
-          {categorySummaries.map((summary, index) => {
-            const learnedCount = summary.words.filter((word) =>
-              learned.has(word.id)
-            ).length;
-            const progress =
-              summary.words.length > 0
-                ? Math.round((learnedCount / summary.words.length) * 100)
-                : 0;
-            const pos = zonePositions[index % zonePositions.length];
-
-            return (
-              <button
-                key={summary.category}
-                type="button"
-                onClick={() => setSelectedCategory(summary.category)}
-                style={{
-                  position: "absolute",
-                  ...pos,
-                  width: 132,
-                  border: `2px solid ${summary.color}66`,
-                  borderRadius: 20,
-                  background: "rgba(255,255,255,.88)",
-                  boxShadow: "0 12px 28px rgba(70,54,30,0.12)",
-                  padding: "10px 8px 12px",
-                  cursor: "pointer",
-                  textAlign: "center",
-                }}
-              >
-                <div style={{ fontSize: 24 }}>{summary.label.slice(0, 1)}</div>
-                <div style={{ color: summary.color, fontWeight: 900, fontSize: 13 }}>
-                  {summary.label}
-                </div>
-                <div style={{ color: C.textMuted, fontSize: 10, marginTop: 3 }}>
-                  {progress}% · {summary.kanji.size}자
-                </div>
-              </button>
-            );
-          })}
         </div>
 
         <button
