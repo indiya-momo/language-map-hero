@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { C } from "../../theme/colors";
 import { CHARACTERS } from "../../constants/characters";
 import {
   CHARACTER_POSES,
@@ -8,9 +9,11 @@ import CharacterAvatar from "../characters/CharacterAvatar";
 
 /**
  * Situation background with IP standing in the aisle (conbini: Momo).
+ * No image → title only (e.g. 지도2).
  */
 export default function SituationSceneImage({
   background,
+  title = "",
   characterKey = "momo",
   characterImage = "",
   showCharacter = true,
@@ -20,12 +23,14 @@ export default function SituationSceneImage({
   const character = CHARACTERS[characterKey];
   const [bgFailed, setBgFailed] = useState(false);
   const [charFailed, setCharFailed] = useState(false);
+  const hasBackground = Boolean(background) && !bgFailed;
   const defaultSceneSrc = publicCharacterSrc(
     CHARACTER_POSES[characterKey]?.default || character?.image || ""
   );
-  const requestedSceneSrc = showCharacter
-    ? publicCharacterSrc(characterImage || character?.image || "")
-    : "";
+  const requestedSceneSrc =
+    showCharacter && hasBackground
+      ? publicCharacterSrc(characterImage || character?.image || "")
+      : "";
   const [activeSceneSrc, setActiveSceneSrc] = useState(requestedSceneSrc);
 
   useEffect(() => {
@@ -53,9 +58,14 @@ export default function SituationSceneImage({
         position: "relative",
         boxShadow: "0 16px 34px rgba(40,32,18,0.16)",
         marginBottom: 12,
+        minHeight: hasBackground ? undefined : 160,
+        background: C.illoBg,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
       }}
     >
-      {background && !bgFailed && (
+      {hasBackground ? (
         <img
           src={background}
           alt=""
@@ -69,8 +79,19 @@ export default function SituationSceneImage({
             zIndex: 0,
           }}
         />
+      ) : (
+        <div
+          style={{
+            fontSize: 28,
+            fontWeight: 800,
+            color: C.gold,
+            zIndex: 1,
+          }}
+        >
+          {title || "상황"}
+        </div>
       )}
-      {showCharacter && character && (
+      {hasBackground && showCharacter && character && (
         <div
           className="situation-scene-character"
           aria-hidden

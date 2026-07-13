@@ -175,6 +175,7 @@ export default function AutoEpisodeFlow({
       <SituationSceneImage
         key={`scene-${step}-${reaction?.bucket ?? "idle"}`}
         background={background}
+        title={situation.title || ""}
         characterKey={sceneCharacterKey}
         characterImage={activeSceneImage}
         showCharacter

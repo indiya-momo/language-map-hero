@@ -237,39 +237,69 @@ export default function WordScreen({
                     : "none",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span
-                    style={{
-                      color: C.gold,
-                      fontWeight: 800,
-                      fontSize: 15,
-                    }}
-                  >
-                    {sit.title || `${meta.episode}화`}
-                  </span>
-                  {done && (
-                    <span style={{ fontSize: 11, color: C.textMuted }}>완료</span>
-                  )}
-                  {!unlocked && (
-                    <span style={{ fontSize: 11, color: C.textMuted }}>🔒</span>
-                  )}
-                  {meta.presentation === "auto" && unlocked && (
-                    <span
-                      style={{
-                        fontSize: 10,
-                        color: C.textMuted,
-                        marginLeft: "auto",
-                      }}
-                    >
-                      선택
-                    </span>
-                  )}
-                </div>
-                {sit.titleJa && (
-                  <div style={{ fontSize: 12, color: C.textMuted, marginTop: 4 }}>
-                    {sit.titleJa}
-                  </div>
-                )}
+                {(() => {
+                  const placeLabels = (sit.wordIds || [])
+                    .map((id) => words.find((w) => w.id === id))
+                    .filter(Boolean)
+                    .map((w) => `${w.word}${w.meaning || ""}`)
+                    .join(", ");
+                  const isMapSeries = meta.seriesId === "map";
+                  return (
+                    <>
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span
+                          style={{
+                            color: C.gold,
+                            fontWeight: 800,
+                            fontSize: 15,
+                            flex: 1,
+                          }}
+                        >
+                          {sit.title || `${meta.episode}화`}
+                        </span>
+                        {done && (
+                          <span style={{ fontSize: 11, color: C.textMuted, flexShrink: 0 }}>
+                            완료
+                          </span>
+                        )}
+                        {!unlocked && (
+                          <span style={{ fontSize: 11, color: C.textMuted, flexShrink: 0 }}>
+                            🔒
+                          </span>
+                        )}
+                        {meta.presentation === "auto" && unlocked && (
+                          <span
+                            style={{
+                              fontSize: 10,
+                              color: C.textMuted,
+                              flexShrink: 0,
+                            }}
+                          >
+                            선택
+                          </span>
+                        )}
+                      </div>
+                      {isMapSeries && placeLabels ? (
+                        <div
+                          style={{
+                            fontSize: 11,
+                            color: C.textMuted,
+                            marginTop: 4,
+                            lineHeight: 1.4,
+                          }}
+                        >
+                          {placeLabels}
+                        </div>
+                      ) : (
+                        sit.titleJa && (
+                          <div style={{ fontSize: 12, color: C.textMuted, marginTop: 4 }}>
+                            {sit.titleJa}
+                          </div>
+                        )
+                      )}
+                    </>
+                  );
+                })()}
               </button>
             );
           })}
@@ -343,23 +373,31 @@ export default function WordScreen({
               }}
             />
           )}
-          <div className="situation-image-placeholder">
+          {!displayImage && (
             <div
+              className="situation-image-placeholder"
               style={{
-                fontSize: 54,
-                fontFamily: "'Noto Serif JP', serif",
-                color: C.gold,
-                marginBottom: 10,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: 160,
+                background: C.illoBg,
               }}
             >
-              水・茶・乳
+              <div
+                style={{
+                  fontSize: 28,
+                  fontWeight: 800,
+                  color: C.gold,
+                }}
+              >
+                {selectedSituation.title || "상황"}
+              </div>
             </div>
-            <div style={{ fontSize: 14, color: C.textDim, lineHeight: 1.6 }}>
-              편의점 음료 코너 일러스트 영역
-              <br />
-              나중에 시트의 image 경로로 교체
-            </div>
-          </div>
+          )}
+          {displayImage && (
+            <div className="situation-image-placeholder" aria-hidden />
+          )}
         </div>
 
         <SituationSceneLists

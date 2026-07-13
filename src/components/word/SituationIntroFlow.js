@@ -47,6 +47,7 @@ export default function SituationIntroFlow({ situation, onFinish, onSkip }) {
     <div className="situation-intro-flow">
       <SituationSceneImage
         background={background}
+        title={situation.title || ""}
         characterKey={sceneCharacterKey}
         characterImage={lineCharacterImage}
       />

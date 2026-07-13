@@ -9,10 +9,13 @@ import {
   normalizeWord,
   validateSituations,
 } from "../utils/content";
+import { applyGlobalDebutKanjiIds } from "../utils/situationSeries";
 
 export function getBootstrapState() {
   const words = INITIAL_WORDS.map(normalizeWord);
-  const situations = INITIAL_SITUATIONS.map(normalizeSituationInput);
+  const situations = applyGlobalDebutKanjiIds(
+    INITIAL_SITUATIONS.map(normalizeSituationInput)
+  );
   validateSituations(situations, words);
   return {
     words,
@@ -42,7 +45,9 @@ export async function loadSheetData() {
   ]);
 
   const words = wordsJson.map(normalizeWord);
-  const situations = situationsJson.map(normalizeSituationInput);
+  const situations = applyGlobalDebutKanjiIds(
+    situationsJson.map(normalizeSituationInput)
+  );
   validateSituations(situations, words);
 
   return {

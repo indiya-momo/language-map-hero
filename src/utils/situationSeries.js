@@ -1,3 +1,5 @@
+import { normalizeKanjiChar } from "./content";
+
 const SERIES_PREFIX = [
   {
     prefix: "conbini_",
@@ -100,8 +102,13 @@ export function getSituationSeriesMeta(situation) {
     .trim()
     .toLowerCase();
   if (!presentation) {
-    presentation =
-      override.presentation || (episode <= 1 ? "intro" : "auto");
+    // 지도 시리즈는 지명 학습용 상황 화면 (골라보기 auto 아님)
+    if (inferred.seriesId === "map") {
+      presentation = "intro";
+    } else {
+      presentation =
+        override.presentation || (episode <= 1 ? "intro" : "auto");
+    }
   }
 
   const autoCharacterKey = situation.autoCharacterKey
@@ -131,6 +138,50 @@ export function getSituationBackground(situation) {
   return situation.image || meta.seriesBackground || "";
 }
 
+function seriesCurriculumIndex(seriesId) {
+  const index = SERIES_PREFIX.findIndex((rule) => rule.seriesId === seriesId);
+  return index === -1 ? SERIES_PREFIX.length : index;
+}
+
+/** Stable curriculum walk: SERIES_PREFIX order → episode → situation id. */
+export function sortSituationsByCurriculum(situations = []) {
+  return [...situations].sort((a, b) => {
+    const metaA = getSituationSeriesMeta(a);
+    const metaB = getSituationSeriesMeta(b);
+    return (
+      seriesCurriculumIndex(metaA.seriesId) -
+        seriesCurriculumIndex(metaB.seriesId) ||
+      metaA.episode - metaB.episode ||
+      String(a.id || "").localeCompare(String(b.id || ""))
+    );
+  });
+}
+
+/**
+ * Keep only kanji whose first curriculum appearance is this situation.
+ * Source matches the 한자 row: situation.kanjiIds (kanji_1~8).
+ */
+export function applyGlobalDebutKanjiIds(situations = []) {
+  const seen = new Set();
+  const debutById = new Map();
+
+  for (const situation of sortSituationsByCurriculum(situations)) {
+    const debut = [];
+    for (const value of situation.kanjiIds || []) {
+      const char = normalizeKanjiChar(value);
+      if (!char || seen.has(char)) continue;
+      seen.add(char);
+      debut.push(char);
+    }
+    debutById.set(situation.id, debut);
+  }
+
+  return situations.map((situation) => ({
+    ...situation,
+    kanjiIds: debutById.get(situation.id) || [],
+  }));
+}
+
 export function buildSeriesCatalog(situations) {
   const bySeries = new Map();
 
@@ -158,4 +209,8 @@ export function buildSeriesCatalog(situations) {
       const thumb =
         series.episodes.find((e) => e.situation.thumbnail)?.situation.thumbnail ||
         series.episodes.find((e) => e.situation.image)?.situation.image ||
-        
+        series.seriesBackground;
+      return { ...series, thumbnail: thumb };
+    })
+    .sort((a, b) => a.titleKo.localeCompare(b.titleKo, "ko"));
+}

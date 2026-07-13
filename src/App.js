@@ -9,9 +9,6 @@ import {
   recordActiveDay,
   saveStoredSet,
 } from "./utils/progressStorage";
-import { clearKanjiMapPan } from "./utils/kanjiMapPanStorage";
-import { clearTileLayout } from "./utils/kanjiMapTileStorage";
-import { clearMapPlayState } from "./utils/mapPlayStorage";
 import {
   computeWordProgress,
   getBootstrapState,
@@ -20,14 +17,10 @@ import {
 import { getGlobalStyles } from "./styles/globalStyles";
 import MapScreen from "./components/map/MapScreen";
 import WordScreen from "./components/word/WordScreen";
-import TestScreen from "./components/test/TestScreen";
-import GalleryScreen from "./components/gallery/GalleryScreen";
-
-const bootstrap = getBootstrapState();
 
 export default function App() {
+  const bootstrap = getBootstrapState();
   const [tab, setTab] = useState("word");
-  const [kanjiMapPlayActive, setKanjiMapPlayActive] = useState(false);
   const [learned, setLearned] = useState(() => loadStoredSet(STORAGE_LEARNED));
   const [learnedKanji, setLearnedKanji] = useState(() =>
     loadStoredSet(STORAGE_LEARNED_KANJI)
@@ -96,9 +89,6 @@ export default function App() {
       window.localStorage.removeItem(STORAGE_LEARNED);
       window.localStorage.removeItem(STORAGE_LEARNED_KANJI);
       window.localStorage.removeItem(STORAGE_ACTIVE_DAYS);
-      clearKanjiMapPan();
-      clearTileLayout();
-      clearMapPlayState();
     }
   }, []);
 
@@ -119,7 +109,6 @@ export default function App() {
     >
       <style>{`${getGlobalStyles()}`}</style>
 
-      {/* 탑바 */}
       <div
         className="app-topbar"
         style={{
@@ -141,27 +130,25 @@ export default function App() {
             minWidth: 0,
           }}
         >
-          {!(tab === "map" && kanjiMapPlayActive) && (
-            <button
-              type="button"
-              className="app-topbar-reset"
-              onClick={handleResetProgress}
-              style={{
-                border: `1px solid ${C.border}`,
-                borderRadius: 999,
-                background: "rgba(255,255,255,.72)",
-                color: C.textMuted,
-                padding: "5px 9px",
-                fontSize: 10,
-                fontWeight: 700,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-                flexShrink: 0,
-              }}
-            >
-              처음부터
-            </button>
-          )}
+          <button
+            type="button"
+            className="app-topbar-reset"
+            onClick={handleResetProgress}
+            style={{
+              border: `1px solid ${C.border}`,
+              borderRadius: 999,
+              background: "rgba(255,255,255,.72)",
+              color: C.textMuted,
+              padding: "5px 9px",
+              fontSize: 10,
+              fontWeight: 700,
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+              flexShrink: 0,
+            }}
+          >
+            처음부터
+          </button>
 
           <div
             className="app-tabs"
@@ -178,8 +165,6 @@ export default function App() {
             {[
               ["word", "단어"],
               ["map", "맵"],
-              ["test", "확인"],
-              ["gallery", "갤러리"],
             ].map(([key, label]) => (
               <button
                 key={key}
@@ -257,19 +242,9 @@ export default function App() {
             learnedKanji={learnedKanji}
             words={words}
             kanjiInfo={kanjiInfo}
-            onKanjiMapActiveChange={setKanjiMapPlayActive}
-          />
-        )}
-        {tab === "test" && <TestScreen learned={learned} words={words} />}
-        {tab === "gallery" && (
-          <GalleryScreen
-            learned={learned}
-            learnedKanji={learnedKanji}
-            words={words}
           />
         )}
       </div>
     </div>
   );
 }
-

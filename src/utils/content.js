@@ -55,6 +55,19 @@ export function normalizeKanjiChar(value = "") {
   return KANJI_LEGACY_VARIANTS[normalized] || normalized;
 }
 
+/** Keep first-seen order; drop later duplicates of the same character. */
+export function uniqueKanjiChars(values = []) {
+  const seen = new Set();
+  const out = [];
+  for (const value of values) {
+    const char = normalizeKanjiChar(value);
+    if (!char || seen.has(char)) continue;
+    seen.add(char);
+    out.push(char);
+  }
+  return out;
+}
+
 export function getWordKanji(word) {
   if (!word) return [];
   if (Array.isArray(word.kanji)) {
@@ -237,7 +250,7 @@ export function normalizeSituationInput(row) {
     autoReactionHmmPose: row.autoReactionHmmPose || "",
     autoReactionNewImage: row.autoReactionNewImage || "",
     autoReactionNewPose: row.autoReactionNewPose || "",
-    kanjiIds: (row.kanjiIds || []).map(normalizeKanjiChar).filter(Boolean),
+    kanjiIds: uniqueKanjiChars(row.kanjiIds || []),
     wordIds: (row.wordIds || [])
       .map((id) => String(id || "").trim())
       .filter(Boolean),
@@ -285,10 +298,9 @@ export function parseAutoReactionsFromRow(row = {}) {
 }
 
 export function normalizeSituation(row) {
-  const kanjiIds = [1, 2, 3, 4, 5, 6, 7, 8]
-    .map((i) => row[`kanji_${i}`])
-    .map(normalizeKanjiChar)
-    .filter(Boolean);
+  const kanjiIds = uniqueKanjiChars(
+    [1, 2, 3, 4, 5, 6, 7, 8].map((i) => row[`kanji_${i}`])
+  );
   const wordIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     .map((i) => String(row[`selectable_${i}`] || "").trim())
     .filter(Boolean);
