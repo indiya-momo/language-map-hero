@@ -1,153 +1,144 @@
-# Language Map Sheet Schema
+# 시트 스키마 (언어맵)
 
-This document is the working column contract for Google Sheets content. Keep column names exactly as written so the app can import rows without extra mapping.
+구글 시트 **컬럼 계약** 문서입니다. **컬럼 이름은 아래 그대로** 써야 앱이 추가 매핑 없이 가져옵니다.
 
-Inventory sheets are defined separately in `docs/inventory-framework.md`. First appearance = `debut_situation_id` only (+ `word_role` on words). Stage planning: `docs/curriculum-spine.md`. Use the app sheets below for confirmed content only.
+인벤토리 시트는 [inventory-framework.md](inventory-framework.md)를 봅니다. 첫 등장 = `debut_situation_id` (+ 단어는 `word_role`). 단계 기획 = [curriculum-spine.md](curriculum-spine.md). **앱에 넣는 확정 콘텐츠**만 아래 시트를 씁니다.
 
 ## situations
 
-One row is one situation card. A situation is the entry point for exploration.
+**한 행 = 상황 카드 1개.** 탐험의 입구입니다.
 
-Required columns:
+### 필수·주요 컬럼
 
-- `id`: Stable situation id, for example `conbini_drinks`.
-- `title_ko`: Korean title shown in the gallery.
-- `title_ja`: Japanese title shown under the Korean title.
-- `description`: Optional internal note.
-- `series_id`: Series group id, for example `conbini` (편의점편).
-- `series_title_ko`: Series label in the series list, for example `편의점`.
-- `episode`: Episode number within the series, starting at `1`.
-- `presentation`: `intro` (first full scene), `auto` (shared background + choice mini-game), or `event` (mid-series fixed scene).
-- `series_background`: Shared image for `auto` episodes, for example `/images/situations/conbini_cat.png`.
-- `auto_character_id`: Character for auto episodes, for example `rabbit_rue`.
-- `auto_prompt_ja` / `auto_prompt_ko`: **시트·기획용** (에피소드 맥락 메모). Placeholders `{label}` / `{label_ko}` = **selectable_1** `word` / `meaning`. **앱 prompt 화면에는 표시하지 않음** (단어 탭 기준선 `61e696a`: 나레이션은 캐릭터 **이름만**). Optional `auto_prompt_label` = same intent as `{label}` for writers.
-- `scene_character_image` / `scene_character_pose`: Character **in the illustration** (aisle / scene), left side. Shown on prompt + choice steps. Pose ids for Momo: `default`, `think`, `happy`, `hmm`, `surprise` → `/images/characters/momo/cat_momo_<pose>.png` (missing file → `default`).
-- `auto_prompt_character_image` / `auto_prompt_pose`: **Reserved** — not used on the prompt step in the current app; scene sprite uses `scene_character_*` only.
-- `auto_reaction_ok_image` / `auto_reaction_ok_pose`, `auto_reaction_hmm_image` / `auto_reaction_hmm_pose`, `auto_reaction_new_image` / `auto_reaction_new_pose`: **Speech-bubble expression** after the player picks a word (pose id or image path). Defaults if blank: ok → `happy`, hmm → `hmm`, new → `surprise`.
-- `auto_reaction_ok_ja_1` … `auto_reaction_ok_ko_3`, `auto_reaction_hmm_ja_1` … `auto_reaction_hmm_ko_3`, `auto_reaction_new_ja_1` … `auto_reaction_new_ko_3`: **Reaction dialogue** (see [Auto-episode dialogue block](#auto-episode-dialogue-block) below). Blank slot = omitted; entire bucket blank = app uses built-in defaults in `src/constants/autoEpisode.js` until sync is wired.
-- `image`: Public image path, for example `/images/situations/conbini_cat.png`.
-- `thumbnail`: Optional list thumbnail image path. Use a clean background plus character image without speech bubbles when possible.
-- `kanji_1`: First kanji card shown in the situation.
-- `kanji_2`: Second kanji card.
-- `kanji_3`: Third. Leave blank if unused.
-- `kanji_4`: Fourth. Leave blank if unused.
-- `kanji_5` through `kanji_8`: Optional. Up to **8** kanji slots; blanks are omitted in the app.
-- `selectable_1`: First word id.
-- `selectable_2`: Second word id.
-- `selectable_3` through `selectable_8`: More word ids. Leave blank if unused.
-- `selectable_9` through `selectable_12`: Optional. Up to **12** word slots; blanks are omitted in the app.
-- `dialogue_1_ja` through `dialogue_5_ja`: Optional Japanese illustration dialogue.
-- `dialogue_1_ko` through `dialogue_5_ko`: Optional Korean dialogue translation.
-- `dialogue_1_pose` through `dialogue_5_pose`: Optional pose id per intro line (same ids as above).
-- `dialogue_1_character_image` through `dialogue_5_character_image`: Optional full image path per intro line (overrides pose).
+- `id`: 고정 id (예: `conbini_drinks`)
+- `title_ko`: 갤러리·목록에 보이는 한국어 제목
+- `title_ja`: 그 아래 일본어 제목
+- `description`: 내부 메모 (선택)
+- `series_id`: 시리즈 id (예: `conbini` = 편의점편)
+- `series_title_ko`: 시리즈 목록 라벨 (예: `편의점`)
+- `episode`: 시리즈 안 화 번호 (`1`부터)
+- `presentation`: `intro`(말풍선 인트로 후 상황), `auto`(골라보기 3단), `event`(고정 상황 화면)
+- `series_background`: `auto`용 공통 배경 (예: `/images/situations/conbini_cat.png`)
+- `auto_character_id`: `auto` 캐릭터 id (예: `cat_momo`)
+- `auto_character_key`: 캐릭터 키 (예: `momo`) → 앱에서 **이름** 표시
+- `auto_prompt_ja` / `auto_prompt_ko`: **시트·기획용** 메모. `{label}` / `{label_ko}` = `selectable_1` 단어의 `word` / `meaning`. **앱 대기 화면 말풍선에는 안 나옴** (이름만 표시)
+- `auto_prompt_label`: (선택) `{label}`과 같은 의도
+- `scene_character_image` / `scene_character_pose`: 일러 안 캐릭터 (통로·장면 왼쪽). 대기·선택 단계에 표시. 모모 포즈: `default`, `think`, `happy`, `hmm`, `surprise` → `/images/characters/momo/cat_momo_<pose>.png` (없으면 `default`)
+- `auto_prompt_character_image` / `auto_prompt_pose`: **예약** — 현재 앱 대기 단계 미사용. 장면 스프라이트는 `scene_character_*`만
+- `auto_reaction_ok_image` / `auto_reaction_ok_pose`, `auto_reaction_hmm_*`, `auto_reaction_new_*`: 골라보기 **선택 후** 말풍선 표정 (포즈 id 또는 이미지 경로). 비우면 ok→`happy`, hmm→`hmm`, new→`surprise`
+- `auto_reaction_ok_ja_1` … `auto_reaction_ok_ko_3`, hmm/new 동일 패턴: **반응 대사** (아래 [골라보기 대사 블록](#골라보기-대사-블록)). 빈 칸 = 생략. 버킷 전체 비면 앱 기본값 (`src/constants/autoEpisode.js`)
+- `image`: 상황 일러 경로
+- `thumbnail`: 목록 썸네일 (선택). 말풍선 없는 배경+캐릭터 권장
+- `kanji_1` ~ `kanji_8`: 상황에 노출할 한자 (빈 칸 생략, 최대 8)
+- `selectable_1` ~ `selectable_12`: 단어 id (`words.id`). 빈 칸 생략, 최대 12
+- `dialogue_1_ja` ~ `dialogue_5_ja`: 인트로 말풍선 일본어 (선택)
+- `dialogue_1_ko` ~ `dialogue_5_ko`: 한국어 번역
+- `dialogue_1_pose` ~ `dialogue_5_pose`: 줄마다 포즈 id
+- `dialogue_1_character_image` ~ `dialogue_5_character_image`: 줄마다 이미지 경로 (포즈 덮어씀)
 
-Template rule:
+### 템플릿 규칙
 
-- Image: one 4:3 illustration.
-- Thumbnail: one 4:3 list image. Prefer background plus character only, without speech bubbles.
-- Kanji: **4–8** square cards (only filled cells).
-- Words: **8–12** word cards (only filled cells).
-- Situation choice rule: the scene should feel like a natural moment from Japan, not a childish lesson poster or generic textbook scene.
-- Travel usefulness rule: prefer situations that a learner could actually meet while traveling, such as convenience stores, restaurants, train stations, hotels, streets, shrines, cafes, shops, or public signs.
+- 일러: 4:3 한 장
+- 썸네일: 4:3 한 장, 말풍선 없이
+- 한자 카드: **4~8**칸 (채운 것만)
+- 단어 카드: **8~12**칸 (채운 것만)
+- 장면은 일본 여행에서 **자연스럽게** 만나는 순간 (유치한 학습 포스터 X)
+- 편의점·식당·역·호텔·길·신사·카페·상점·안내 표 등 **실전** 우선
 
-### Auto-episode dialogue block
+### 골라보기 대사 블록
 
-For `presentation` = `auto` only. One **situation row** = one episode.
+`presentation` = `auto` 일 때만. **상황 행 1개 = 에피소드 1화.**
 
-**Flow in the app** (Word tab · `AutoEpisodeFlow` · baseline `61e696a`)
+**앱 흐름** (단어 탭 · `AutoEpisodeFlow`)
 
-| Step | What the player sees | Sheet fields |
-|------|----------------------|--------------|
-| Prompt | Shared background + **character in scene** (`scene_character_*`) + narration **name only** (gray 「모모」 badge) + **골라보기** button | `series_background` or `image`, `scene_character_image` / `scene_character_pose`, `auto_character_id` |
-| Choice | Same scene + **뭐가 좋을까?** + word buttons only | `selectable_2` … `selectable_12` = buttons (`word` text). **`selectable_1` is not a button** (episode theme / `{label}` source only) |
-| After pick | Random reaction JA/KO + expression in bubble | `auto_reaction_*_ja_N` / `auto_reaction_*_ko_N` + `auto_reaction_*_pose` |
+| 단계 | 플레이어가 보는 것 | 시트 필드 |
+|------|-------------------|-----------|
+| 대기 | 배경 + 장면 속 캐릭터 (`scene_character_*`) + **이름만**(「모모」) + **골라보기** 버튼 | `series_background` 또는 `image`, `scene_character_*`, `auto_character_id` |
+| 선택 | 같은 장면 + **뭐가 좋을까?** + 단어 버튼만 | `selectable_2`~`12` = 버튼 (`word` 텍스트). **`selectable_1`은 버튼 아님** (테마·`{label}` 출처) |
+| 선택 후 | 반응 JA/KO 말풍선 + 표정 | `auto_reaction_*_ja_N` / `auto_reaction_*_ko_N` + `auto_reaction_*_pose` |
 
-> **Not shown on screen (keep in sheet for writers):** `auto_prompt_ja`, `auto_prompt_ko` — do not expect 「{label}」が食べたいな… in the prompt UI.
+> **화면에 안 나오지만 시트에 둘 것:** `auto_prompt_ja`, `auto_prompt_ko` — 대기 UI에 「{label}」が食べたいな… 같은 문장 기대하지 말 것.
 
-**Reaction buckets** (app picks one line at random inside the bucket):
+**반응 버킷** (버킷 안에서 한 줄 랜덤)
 
-| Bucket | When | Default pose if `*_pose` blank |
-|--------|------|--------------------------------|
-| `ok` | Player picked a word already in `learned` | `happy` |
-| `hmm` | Same (alternate tone) | `hmm` |
-| `new` | First time picking that word | `surprise` |
+| 버킷 | 언제 | `*_pose` 비었을 때 기본 |
+|------|------|------------------------|
+| `ok` | 이미 `learned`인 단어를 골랐을 때 | `happy` |
+| `hmm` | 같은 경우 (다른 톤) | `hmm` |
+| `new` | 그 단어를 처음 골랐을 때 | `surprise` |
 
-Use **3 slots** per bucket (`_1` … `_3`). Leave unused slots empty. Write **short, spoken** lines (모모: 편한 반말, 먹을 것/편의점 맥락, 교과서체 X).
+버킷당 **3칸** (`_1` … `_3`). 안 쓰는 칸은 비움. **짧고 말하는 톤** (모모: 편한 반말, 먹을 것/편의점, 교과서체 X).
 
-**Placeholders in `auto_prompt_*`** (writer reference only; not rendered in prompt UI):
+**`auto_prompt_*` 치환자** (기획용, UI 미표시)
 
-- `{label}` → `selectable_1` word (Japanese), e.g. パン
-- `{label_ko}` → `selectable_1` meaning (Korean), e.g. 빵
+- `{label}` → `selectable_1` 일본어 (예: パン)
+- `{label_ko}` → `selectable_1` 뜻 (예: 빵)
 
-Paste-ready files:
+붙여넣기용 파일:
 
-- Full auto-episode header row: `docs/templates/situations_auto_episode_columns.tsv`
-- Example rows (conbini): `docs/templates/situations_auto_episode_example.tsv`
-- Reaction dialogue columns only (append to existing sheet): `docs/templates/situations_auto_reaction_headers_only.tsv`
+- 골라보기 전체 헤더: `docs/templates/situations_auto_episode_columns.tsv`
+- 예시 행: `docs/templates/situations_auto_episode_example.tsv`
+- 반응 대사만: `docs/templates/situations_auto_reaction_headers_only.tsv`
 
-> **Editing:** (1) `public/data/situations.local.json` + `npm run sync-data`, or (2) after [Google Sheet write setup](google-sheet-write-setup.md): edit sheet or local file → `npm run sheet:push` → `npm run sync-data`.
+> **수정 경로:** (1) `public/data/situations.local.json` + `npm run sync-data`, 또는 (2) [구글 시트 쓰기 설정](google-sheet-write-setup.md) 후 시트/로컬 수정 → `npm run sheet:push` → `npm run sync-data`
 
 ## words
 
-One row is one word card.
+**한 행 = 단어 카드 1개.**
 
-Required columns:
+### 필수·주요 컬럼
 
-- `id`: Stable word id, for example `w_ryokucha`.
-- `word`: Japanese word, for example `緑茶`.
-- `reading`: Hiragana reading, for example `りょくちゃ`.
-- `meaning`: Korean meaning.
-- `kanji`: Comma-separated kanji list for MAP and kanji breakdown, for example `緑,茶`. Use only hanja characters. For katakana-only words, use `-`. For mixed words such as `生ビール`, list only the hanja part, for example `生`.
-- `readingType`: Word-level reading category. Allowed values: `on`, `kun`, `mixed`, `special`, `katakana`.
-- `reading_part_1` through `reading_part_4`: Optional reading chunks for colored reading display. Required when `readingType` is `mixed`.
-- `reading_part_1_type` through `reading_part_4_type`: Chunk type for each reading part. Allowed values: `on`, `kun`, `kata`, `special`.
-- `learningPoint`: Short learning explanation.
-- `stars`: Difficulty or importance, 1 to 5.
-- `jlpt`: JLPT level, for example `N5`.
-- `grade`: Japanese school grade, for example `小2`.
-- `tags`: Comma-separated tags, for example `편의점,음식`. The first tag is the MAP category background.
-- `character_id`: Character id, for example `cat_food`.
-- `character_image`: Public character image path.
-- `character_line_ja`: Character speech in Japanese. Line breaks in the cell, or `|` between lines. Example: `生ビール|ください`.
-- `character_line_ko`: Korean translation. Same format.
-- `character_line_ja_1`~`_3` / `character_line_ko_1`~`_3`: Legacy. Still works, but prefer single fields above.
+- `id`: 고정 id (예: `w_ryokucha`)
+- `word`: 일본어 (예: `緑茶`)
+- `reading`: 히라가나 읽기 (TTS도 이 값)
+- `meaning`: 한국어 뜻
+- `kanji`: MAP·한자 분해용 한자만 쉼표 (예: `緑,茶`). 가타카나만 → `-`. `生ビール` → `生`만
+- `readingType`: `on`, `kun`, `mixed`, `special`, `katakana`
+- `reading_part_1` ~ `reading_part_4`: 색 나눠 보여줄 읽기 조각. `mixed`일 때 필수
+- `reading_part_1_type` ~ `reading_part_4_type`: 조각 타입 `on`, `kun`, `kata`, `special`
+- `learningPoint`: 짧은 학습 포인트
+- `stars`: 1~5
+- `jlpt`: 예 `N5`
+- `grade`: 예 `小2`
+- `tags`: 쉼표 태그 (예: `편의점,음식`). **첫 태그 = MAP 구역 배경**
+- `character_id`, `character_image`: 캐릭터
+- `character_line_ja`: 캐릭터 대사 (일본어). 줄바꿈 또는 `|` (예: `生ビール|ください`)
+- `character_line_ko`: 한국어 번역, 같은 형식
+- `character_line_ja_1`~`_3` / `character_line_ko_1`~`_3`: 구식. 위 한 칸 필드 권장
 
-Template rule:
+### 템플릿 규칙
 
-- Word card is for learning, so it should show reading, meaning, kanji breakdown, learning point, and a character reaction.
-- `reading` is the full pronunciation used for TTS, for example `ぎゅうにゅう`, `いりぐち`, `なまびーる`.
-- Use `reading_part_*` when the pronunciation should be shown in colored chunks.
-- The first `tags` value controls the MAP category. Put the broad world first, for example `편의점,음식` or `교통,여행`.
-- Character lines should be short. Three lines is the maximum.
-- Word selection should prioritize Japanese elementary grade 1 kanji, JLPT N5 words, or words immediately useful during travel in Japan.
-- If a word is grade 2+ or N4, it should still be highly practical in a real travel situation.
+- 카드에 읽기·뜻·한자 분해·학습 포인트·캐릭터 반응
+- `reading` = 전체 발음 (예: `ぎゅうにゅう`, `いりぐち`)
+- 색 조각이 필요하면 `reading_part_*` 사용
+- 첫 `tags` = MAP 구역 (넓은 세계 먼저: `편의점,음식`)
+- 캐릭터 대사 최대 3줄, 짧게
+- 우선: 초1 한자, N5, 여행 즉시 유용. 2학년+/N4도 실전 장면이면 OK
 
 ### readingType
 
-| Value | When to use | Example |
-|-------|-------------|---------|
-| `on` | The whole word is mainly on-yomi | `牛乳`, `緑茶` |
-| `kun` | The whole word is mainly kun-yomi | `玉子`, `お水` |
-| `mixed` | The word mixes on, kun, and/or katakana chunks. Fill `reading_part_*` | `学生`, `生ビール` |
-| `special` | The reading does not split cleanly into on/kun rules | `海老` |
-| `katakana` | Katakana-only word with no hanja in `kanji` | `コーヒー`, `ハム` |
+| 값 | 쓸 때 | 예 |
+|----|-------|-----|
+| `on` | 전체가 음독 위주 | `牛乳`, `緑茶` |
+| `kun` | 전체가 훈독 위주 | `玉子`, `お水` |
+| `mixed` | on/kun/가타 혼합 → `reading_part_*` 채움 | `学生`, `生ビール` |
+| `special` | on/kun으로 안 나뉘는 읽기 | `海老` |
+| `katakana` | `kanji`에 `-`, 가타카나만 | `コーヒー`, `ハム` |
 
-### reading_part_* and reading_part_*_type
+### reading_part_* 와 type
 
-Use these when the reading should be split into colored chunks.
+읽기를 색 조각으로 나눌 때 사용.
 
-**한자 맵 규칙 (`on` / `kun` / `mixed`):** `reading_part_1`은 `kanji`의 첫 글자, `reading_part_2`는 두 번째 글자… 순서가 **1:1**이어야 한다. 허브 옆 좌·우(훈=왼쪽, 음=오른쪽)는 **그 허브 글자의 part type**으로 정해진다. `map_hub` 컬럼은 쓰지 않는다.
+**한자 맵 (`on` / `kun` / `mixed`):** `reading_part_1` = `kanji` 첫 글자, `reading_part_2` = 두 번째 … **1:1** 순서. 허브 옆 좌(훈)·우(음)는 **그 허브 글자의 part type**으로 정함. `map_hub` 컬럼 없음.
 
-**예외 (`special`):** 熟字訓처럼 한 덩어리로만 적는 경우 `readingType`을 `special`로 두고 `reading_part_1`에 전체 히라가나(또는 음절)를 한 칸에 넣을 수 있다. **한자 2글자**이면 앱이 `getWordMiniSegments`에서 발음을 반으로 나눠 맵·미니패에 쓴다. 한자 3글자 이상이면 맵 색·슬롯이 부정확할 수 있으니, 가능하면 글자 수만큼 `reading_part_*`를 나누는 것을 권장한다.
+**예외 (`special`):** 熟字訓 등은 `reading_part_1` 한 칸에 전체 히라가나. **한자 2글자**면 앱이 발음을 반으로 나눠 맵·미니패에 씀. 3글자 이상이면 part를 글자 수만큼 나누는 것을 권장.
 
-| Type | Meaning | App color | 한자 맵 위치 (해당 글자 기준) |
-|------|---------|-----------|-------------------------------|
-| `on` | On-yomi chunk | Red | 허브 **오른쪽** |
-| `kun` | Kun-yomi chunk | Blue | 허브 **왼쪽** |
-| `kata` | Katakana or loanword chunk | Separate highlight | (한자 타일 없음, 단어 카드용) |
-| `special` | Irregular / 熟字訓 chunk | Gold | 허브 **아래** |
-
-Examples:
+| type | 의미 | 앱 색 | 한자 맵 (해당 글자) |
+|------|------|-------|---------------------|
+| `on` | 음독 조각 | 빨강 | 허브 **오른쪽** |
+| `kun` | 훈독 조각 | 파랑 | 허브 **왼쪽** |
+| `kata` | 가타카나·外来語 | 보라 (카드용) | 한자 타일 없음 |
+| `special` | 熟字訓 등 | 금 | 허브 **아래** |
 
 | word | reading | readingType | kanji | part1 | type1 | part2 | type2 | 맵 (`生` 허브) |
 |------|---------|-------------|-------|-------|-------|-------|-------|----------------|
@@ -157,32 +148,22 @@ Examples:
 | 生ビール | なまびーる | `mixed` | 生 | `なま` | `kun` | | | `生` **왼쪽** |
 | 学生 | がくせい | `on` | 学,生 | `がく` | `on` | `せい` | `on` | `生` **오른쪽** |
 | 一生 | いっしょう | `on` | 一,生 | `いっ` | `on` | `しょう` | `on` | `生` **오른쪽** |
-| 玉子 | たまご | `kun` | 玉,子 | leave blank | | | | |
+| 玉子 | たまご | `kun` | 玉,子 | (비움 가능) | | | | |
 | 海老 | えび | `special` | 海,老 | `えび` | `special` | | | |
-| コーヒー | | `katakana` | `-` | leave blank | | | | 맵 제외 |
+| コーヒー | | `katakana` | `-` | (비움) | | | | 맵 제외 |
 
-`生` 허브 예시 (배운 단어가 `kanji`에 `生`을 포함하면 양쪽 허브에 각각 붙을 수 있음):
+작성 순서:
 
-| word | kanji | part for 生 | type | `生` 옆 위치 |
-|------|-------|-------------|------|-------------|
-| 生ビール | 生 | なま | kun | 왼쪽 |
-| 生魚 | 生,魚 | なま | kun | 왼쪽 |
-| 学生 | 学,生 | せい | on | 오른쪽 |
-| 生活 | 生,活 | せい | on | 오른쪽 |
-| 一生 | 一,生 | しょう | on | 오른쪽 |
+1. `word`, `reading`, `meaning`
+2. `kanji` (한자만, 쉼표 순서 = part 순서)
+3. 전부 같은 스타일이면 `readingType`만으로도 됨
+4. 글자마다 다르면 **한자 1개당 part 1개**
+5. `special`: part 1칸 가능 (2한자 → 앱 반분). 3한자 이상은 part 분할 권장
+6. 가타카나만: `kanji` = `-`, `readingType` = `katakana`
+7. `生ビール`형: `kanji`에 `生`만, `reading_part_1` = `なま`, type `kun`
+8. 外来語는 `learningPoint`에 설명
 
-Writing order:
-
-1. Fill `word`, `reading`, and `meaning`.
-2. Fill `kanji` with hanja only (comma order = reading_part order).
-3. If every kanji chunk uses the same style, `readingType` alone may be enough for simple words.
-4. If readings differ per kanji, or the word is `mixed` / used on the kanji map, fill **one `reading_part_*` per kanji** (1:1 with `kanji` list).
-5. For `readingType` `special` (熟字訓 등), you may use **one** `reading_part_1` for the whole reading; **two kanji** works well (the app splits the string for map tiles). With **three or more** kanji, prefer one part per kanji when you need accurate per-glyph readings.
-6. For katakana-only words, set `kanji` to `-` and `readingType` to `katakana`.
-7. For `生ビール`-style words, put only `生` in `kanji` and put `なま` + `kun` in `reading_part_1`.
-8. Explain loanword or irregular parts in `learningPoint`, for example `ビールは外来語`.
-
-### Google Sheets review setup (조건부 서식·필터)
+### 구글 시트 검수 설정 (조건부 서식·필터)
 
 AI가 words 시트에 초안을 붙여넣은 뒤, **앱과 같은 색 규칙**으로 시트에서 바로 검수할 수 있게 조건부 서식과 필터를 켜 두면 좋다. 한자 시트의 `onyomi`/`kunyomi`는 한자 카드용이고, **단어 카드·한자맵·요미 색의 진실은 words의 `reading_part_*` + `reading_part_*_type`** 이다.
 
@@ -318,35 +299,39 @@ O열 조건부 서식: `=$O2="CHECK"` → 배경 `#FCA5A5`. 필터 보기 `검�
 | kanji 시트만 보고 words part 생략 | 맵·색 틀어짐 |
 | 2한자 + part 비움 + reading 길이 홀수 | 앱이 읽기를 **길이 반**으로 추정 → 歩道 등 오류 |
 
+`生` 허브 예시 (배운 단어가 `kanji`에 `生`을 포함하면 양쪽 허브에 각각 붙을 수 있음):
+
+| word | kanji | part for 生 | type | `生` 옆 위치 |
+|------|-------|-------------|------|-------------|
+| 生ビール | 生 | なま | kun | 왼쪽 |
+| 生魚 | 生,魚 | なま | kun | 왼쪽 |
+| 学生 | 学,生 | せい | on | 오른쪽 |
+| 生活 | 生,活 | せい | on | 오른쪽 |
+| 一生 | 一,生 | しょう | on | 오른쪽 |
+
 ## kanji
 
-One row is one kanji card.
+**한 행 = 한자 카드 1개.**
 
-Required columns:
+### 필수·주요 컬럼
 
-- `char`: Kanji, for example `茶`.
-- `meaning_ko`: Korean meaning used in the app, for example `차 다`.
-- `korean_name`: Korean hanja name, for example `차 차/다`.
-- `radical`: Radical, for example `艹`.
-- `radical_meaning`: Korean radical meaning, for example `초두머리 초`.
-- `structure`: Short visual decomposition, for example `艹(초두머리 초) + 𠆢(사람 인) + 木(나무 목)`.
-- `onyomi`: Katakana onyomi, for example `チャ`.
-- `kunyomi`: Hiragana kunyomi. Leave blank if there is no useful beginner kunyomi.
-- `note`: Short explanation of why this kanji matters in the situation.
-- `stars`: Difficulty or importance, 1 to 5.
-- `jlpt`: JLPT level, for example `N5`.
-- `grade`: Japanese school grade, for example `小2`.
-- `tags`: Comma-separated tags.
-- `connected_word_ids`: Comma-separated word ids connected to this kanji.
-- `character_id`: Character id.
-- `character_image`: Public character image path.
-- `character_line_ja`: Character speech in Japanese. Line breaks or `|` between lines.
-- `character_line_ko`: Korean translation. Same format.
-- `character_line_ja_1`~`_3` / `character_line_ko_1`~`_3`: Legacy. Still works.
+- `char`: 한자 (예: `茶`)
+- `meaning_ko`: 앱에 보이는 한국어 뜻
+- `korean_name`: 한국식 이름 (예: `차 차/다`)
+- `radical`: 부수
+- `radical_meaning`: 부수 뜻 (한국어)
+- `structure`: 짧은 해체 (예: `艹(초두머리 초) + …`)
+- `onyomi`: 음독 (가타카나)
+- `kunyomi`: 훈독 (히라가나). 없으면 비움
+- `note`: 이 상황에서 왜 중요한지
+- `stars`, `jlpt`, `grade`, `tags`
+- `connected_word_ids`: 연결 단어 id (쉼표)
+- `character_id`, `character_image`
+- `character_line_ja` / `character_line_ko`: 대사 (줄바꿈 또는 `|`)
+- `character_line_ja_1`~`_3`: 구식, 위 필드 권장
 
-Template rule:
+### 템플릿 규칙
 
-- Situation screen shows only the kanji character.
-- Kanji detail screen explains structure, reading groups, connected words, and character reaction.
-- Kanji selection should prioritize elementary grade 1 kanji first.
-- Grade 2+ kanji can be used when the word is highly useful for travel, food, transit, shopping, lodging, or signs.
+- 상황 화면: 한자 글자만
+- 한자 상세: 구조·읽기·연결 단어·캐릭터 반응
+- 우선 초1 한자. 2학년+도 여행·음식·교통·쇼핑·숙소·표지판 등 실전이면 OK

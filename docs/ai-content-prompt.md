@@ -1,6 +1,6 @@
-# AI Content Generation Prompt
+# AI 콘텐츠 생성 프롬프트
 
-Use this prompt with another AI to draft Language Map content. After generation, review and edit the result before putting it into Google Sheets.
+다른 AI에게 붙여 넣어 **언어맵** 초안을 만들 때 씁니다. 나온 결과는 검수·수정한 뒤 구글 시트에 넣습니다.
 
 ```text
 일본어 학습 앱 "언어맵"의 콘텐츠 초안을 만들어줘.
@@ -91,16 +91,16 @@ char, meaning_ko, korean_name, radical, radical_meaning, structure, onyomi, kuny
 - curriculum-spine 표와 맞는지 (새 한자·단어 debut 중복 없음)
 ```
 
-## Review Checklist
+## 검수 체크리스트
 
-- Do new kanji match `debut_situation_id` for this stage? No earlier debut in inventory?
-- Are review words marked `word_role=review` and not taught as brand-new?
-- Does the situation have 2 to 4 kanji?
-- Does the situation have 4 to 8 words?
-- Are the kanji and words either first-grade/N5 level or immediately useful for travel in Japan?
-- Does the situation feel natural rather than childish, textbook-like, or generic?
-- Are the word ids used consistently across `situations`, `words`, and `kanji`?
-- Are the explanations short enough for a mobile card?
-- Are character lines short and easy to understand?
-- Are all image paths public paths beginning with `/images/`?
-- For words: are `reading_part_*` and types filled 1:1 with `kanji` when needed? Use Google Sheets conditional formatting and `part_ok` as in `docs/sheet-schema.md` (Google Sheets review setup).
+- 새 한자가 이번 단계 `debut_situation_id`와 맞는가? 인벤토리에 더 이른 debut가 없는가?
+- 복습 단어는 `word_role=review`로 표시했고, 완전 신규처럼 소개하지 않았는가?
+- 상황 한자 2~4개인가?
+- 상황 단어 4~8개인가?
+- 한자·단어가 초1/N5 수준이거나 일본 여행에서 바로 쓰이는가?
+- 상황이 유치·교과서·뻔한 느낌이 아닌가?
+- `situations` / `words` / `kanji`에서 단어 id가 일관되는가?
+- 설명이 모바일 카드에 맞게 짧은가?
+- 캐릭터 대사가 짧고 이해하기 쉬운가?
+- 이미지 경로가 모두 `/images/`로 시작하는 공개 경로인가?
+- 단어: 필요 시 `reading_part_*`와 type이 `kanji`와 1:1인가? [sheet-schema.md](sheet-schema.md) 「구글 시트 검수 설정」·`part_ok` 참고

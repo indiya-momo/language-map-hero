@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { C } from "../../theme/colors";
 import {
   kataToHira,
@@ -17,7 +17,6 @@ export default function WordCard({
   kanjiInfo,
   onKanjiSelect,
 }) {
-  const [showCharacterLine, setShowCharacterLine] = useState(false);
   const sectionBoxStyle = {
     paddingTop: 10,
     marginTop: 10,
@@ -63,10 +62,6 @@ export default function WordCard({
   );
   const metaChips = [
     {
-      key: "stars",
-      items: word.stars ? ["★".repeat(word.stars)] : [],
-    },
-    {
       key: "level",
       items: [word.jlpt ? `JLPT ${word.jlpt}` : null].filter(Boolean),
     },
@@ -79,9 +74,6 @@ export default function WordCard({
       items: (word.tags || []).map((tag) => `#${tag}`),
     },
   ].filter((row) => row.items.length > 0);
-  const handleQuestionClick = () => {
-    setShowCharacterLine(true);
-  };
   const wordSpeakerButton = (
     <button
       type="button"
@@ -377,144 +369,6 @@ export default function WordCard({
           </div>
         </div>
 
-        <button
-          onClick={handleQuestionClick}
-          style={{
-            width: "100%",
-            background: showCharacterLine ? "#ffffff" : C.brownDark,
-            border: "none",
-            borderRadius: 18,
-            padding: showCharacterLine ? "18px 12px" : "48px 12px",
-            minHeight: showCharacterLine ? 220 : 160,
-            color: C.gold,
-            fontSize: showCharacterLine ? 13 : 22,
-            fontWeight: 700,
-            marginBottom: 0,
-            cursor: "pointer",
-          }}
-        >
-          {showCharacterLine ? (
-            <span
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "flex-start",
-                gap: 18,
-                width: "100%",
-                minHeight: 210,
-              }}
-            >
-              <span
-                style={{
-                  width: 180,
-                  height: 180,
-                  borderRadius: 18,
-                  background: C.panel,
-                  border: "none",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 20,
-                  flexShrink: 0,
-                  overflow: "hidden",
-                }}
-              >
-                {word.character_image ? (
-                  <img
-                    src={word.character_image}
-                    alt={word.character_id || "character"}
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                ) : (
-                  "🐱"
-                )}
-              </span>
-              <span
-                style={{
-                  background: C.panel,
-                  border: `1.5px solid ${C.textMuted}88`,
-                  borderRadius: "28px",
-                  padding: "18px 20px",
-                  color: C.text,
-                  lineHeight: 1.5,
-                  textAlign: "left",
-                  flex: 1,
-                  position: "relative",
-                  boxShadow: "0 6px 16px rgba(40,32,18,0.08)",
-                }}
-              >
-                <span
-                  style={{
-                    position: "absolute",
-                    left: -16,
-                    top: 38,
-                    width: 30,
-                    height: 30,
-                    background: C.panel,
-                    borderLeft: `1.5px solid ${C.textMuted}88`,
-                    borderBottom: `1.5px solid ${C.textMuted}88`,
-                    transform: "rotate(45deg)",
-                    borderRadius: "0 0 0 4px",
-                  }}
-                />
-                <span
-                  style={{
-                    position: "absolute",
-                    left: -2,
-                    top: 34,
-                    width: 14,
-                    height: 40,
-                    background: C.panel,
-                    zIndex: 1,
-                  }}
-                />
-                {(word.characterLinesJa?.length || word.characterLinesKo?.length) ? (
-                  <span style={{ position: "relative", zIndex: 2, display: "block" }}>
-                    {word.characterLinesJa?.map((line) => (
-                      <div
-                        key={`ja-${line}`}
-                        style={{
-                          fontFamily: "'Noto Serif JP', serif",
-                          fontSize: 16,
-                          fontWeight: 800,
-                        }}
-                      >
-                        {line}
-                      </div>
-                    ))}
-                    {word.characterLinesKo?.length > 0 && (
-                      <div
-                        style={{
-                          marginTop: 6,
-                          color: C.textMuted,
-                          fontSize: 12,
-                          lineHeight: 1.5,
-                        }}
-                      >
-                        {word.characterLinesKo.map((line) => (
-                          <div key={`ko-${line}`}>{line}</div>
-                        ))}
-                      </div>
-                    )}
-                  </span>
-                ) : (
-                  <span style={{ position: "relative", zIndex: 2 }}>
-                    좋아. {word.word}가 MAP에 추가됐어.
-                  </span>
-                )}
-              </span>
-            </span>
-          ) : (
-            "?"
-          )}
-        </button>
       </div>
     </div>
   );

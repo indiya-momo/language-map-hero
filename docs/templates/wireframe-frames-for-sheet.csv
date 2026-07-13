@@ -1,0 +1,36 @@
+구분,로사님_화면이름,화_id,시리즈,화번호,화면모드_presentation,앱_내부_phase,이전화면,다음화면,시즌_지금,시트_참고_한글,메모
+앱_탭,단어 탭,,,,,word,,,지금,,하단 탭 · 상세는 아래 단어 탭 행들
+앱_탭,맵 탭,,,,,map,,,나중,,구역맵·한자맵
+앱_탭,확인 탭,,,,,test,,,나중,,퀴즈
+앱_탭,갤러리 탭,,,,,gallery,,,나중,,수집
+단어_공통,시리즈 목록,,,,,series,,에피소드 목록,지금,situations 시리즈·썸네일,phase=series 탭 갤러리와 무관
+단어_공통,에피소드 목록,,,,,episodes,시리즈 목록,(화별 진입),지금,episode·title_ko·id,완료·잠금·auto는 선택 뱃지
+단어_공통,말풍선 인트로,,,,,intro,에피소드 목록,상황 화면,나중,dialogue_1~5_ja/ko,대사 있을 때만
+단어_공통,상황 화면_일러+리스트,,,,,situation,에피소드 목록,단어·한자 카드,지금,image·kanji_*·selectable_*,← 에피소드 목록
+단어_공통,골라보기 — 대기,,,,,auto·prompt,에피소드 목록,골라보기 — 선택,지금,selectable_1·auto_prompt_*,하단 골라보기 버튼
+단어_공통,골라보기 — 선택,,,,,auto·choice,골라보기 — 대기,골라보기 — 반응 후,지금,selectable_2~,뭐가 좋을까? + 단어 버튼
+단어_공통,골라보기 — 반응 후,,,,,auto·summary,골라보기 — 선택,단어·한자 카드·다음화,지금,auto_reaction_*,말풍선 + 리스트
+단어_공통,단어 카드,,,,,word,(여러 화),이전 화면으로,지금,words 시트,오버레이
+단어_공통,한자 카드,,,,,kanji,(여러 화),단어 또는 이전,지금,kanji 시트,오버레이
+단어_목록,에피소드 목록 · 편의점,,conbini,,,episodes,시리즈 목록,(각 화),지금,,5화
+단어_목록,에피소드 목록 · 역,,station,,,episodes,시리즈 목록,역1,나중,,1화
+단어_목록,에피소드 목록 · 길,,street,,,episodes,시리즈 목록,길1,나중,,1화
+편의점_화,편의점1 · 음료,conbini_drinks,conbini,1,intro,situation,에피소드 목록 · 편의점,단어·한자 카드,지금,image·selectable_*·kanji_*,지금 앱: 인트로 없이 상황 직행(대사 비어 있음)
+편의점_화,편의점2 · 오니기리 · 골라보기 — 대기,conbini_onigiri,conbini,2,auto,auto·prompt,에피소드 목록 · 편의점,골라보기 — 선택,지금,selectable_1=w_onigiri 등,
+편의점_화,편의점2 · 오니기리 · 골라보기 — 선택,conbini_onigiri,conbini,2,auto,auto·choice,골라보기 — 대기,골라보기 — 반응 후,지금,selectable_2~,
+편의점_화,편의점2 · 오니기리 · 골라보기 — 반응 후,conbini_onigiri,conbini,2,auto,auto·summary,골라보기 — 선택,다음화·카드,지금,auto_reaction_*,
+편의점_화,편의점3 · 빵 · 골라보기 — 대기,conbini_bread,conbini,3,auto,auto·prompt,에피소드 목록 · 편의점,골라보기 — 선택,지금,selectable_1=w_bread 등,
+편의점_화,편의점3 · 빵 · 골라보기 — 선택,conbini_bread,conbini,3,auto,auto·choice,골라보기 — 대기,골라보기 — 반응 후,지금,selectable_2~,
+편의점_화,편의점3 · 빵 · 골라보기 — 반응 후,conbini_bread,conbini,3,auto,auto·summary,골라보기 — 선택,다음화·카드,지금,auto_reaction_*,
+편의점_화,편의점4 · 샌드 · 골라보기 — 대기,conbini_sandwich,conbini,4,auto,auto·prompt,에피소드 목록 · 편의점,골라보기 — 선택,나중,,,
+편의점_화,편의점4 · 샌드 · 골라보기 — 선택,conbini_sandwich,conbini,4,auto,auto·choice,골라보기 — 대기,골라보기 — 반응 후,나중,,,
+편의점_화,편의점4 · 샌드 · 골라보기 — 반응 후,conbini_sandwich,conbini,4,auto,auto·summary,골라보기 — 선택,다음화·카드,나중,,,
+편의점_화,편의점5 · 계산,conbini_cashier,conbini,5,event,situation,에피소드 목록 · 편의점,단어·한자 카드,나중,image·selectable_*·kanji_*,이벤트형 상황 화면
+역_화,역1 · 안내,station_wayfinding,station,1,intro,situation,에피소드 목록 · 역,단어·한자 카드,나중,image·kanji_*·selectable_*,
+길_화,길1 · 횡단보도,michi_step,street,1,intro,situation,에피소드 목록 · 길,단어·한자 카드,나중,image·kanji_*·selectable_*,
+맵,맵 · 구역 맵,,,,,zone,,구역 상세,나중,,음식·교통 등 카드
+맵,맵 · 구역 상세,,,,,zone,,한자 맵,나중,,그 구역 단어
+맵,맵 · 한자 맵,,,,,kanji,,,나중,,마작패 플레이
+맵,맵 · 빈 상태,,,,,,,,나중,,배운 한자 없을 때
+확인,확인 탭 · 퀴즈,,,,,test,,,나중,,TestScreen
+갤러리,갤러리 탭 · 수집,,,,,gallery,,,나중,,GalleryScreen

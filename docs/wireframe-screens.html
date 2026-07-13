@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>전체 앱 와이어프레임 (AI · spine·시트 id 병기)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: #e8e6e0;
+      color: #1c1a16;
+      padding: 24px 16px 48px;
+    }
+    header {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    .lead { font-size: 0.9rem; color: #5a5648; line-height: 1.55; max-width: 720px; }
+    .hierarchy {
+      max-width: 720px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #ddd8cc;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .lead strong { color: #8a6d22; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .screen-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .screen-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+    .screen-meta {
+      font-size: 0.72rem;
+      color: #8a8472;
+      margin-bottom: 6px;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .sheet-ids {
+      font-size: 0.65rem;
+      color: #5a5648;
+      background: #f0ece4;
+      border: 1px solid #ddd8cc;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      text-align: left;
+      width: 100%;
+      max-width: 280px;
+    }
+    .sheet-ids strong {
+      display: block;
+      font-size: 0.62rem;
+      color: #8a8472;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+    .sheet-ids code {
+      color: #7a5c2e;
+      font-weight: 600;
+      font-size: 0.64rem;
+    }
+    .ep-id {
+      display: block;
+      font-size: 0.6rem;
+      color: #8a8472;
+      font-family: ui-monospace, Consolas, monospace;
+      margin-top: 2px;
+    }
+    .field-row {
+      display: flex;
+      align-items: stretch;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .field-row .btn.word {
+      flex: 1;
+      margin: 0;
+      font-size: 0.78rem;
+      padding: 10px 10px;
+    }
+    .field-tag {
+      flex-shrink: 0;
+      width: 78px;
+      font-size: 0.52rem;
+      font-family: ui-monospace, Consolas, monospace;
+      background: #fff9e6;
+      border: 1.5px solid #8a6d22;
+      border-radius: 6px;
+      padding: 5px 5px;
+      line-height: 1.3;
+      color: #7a5c2e;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .field-tag .wid {
+      color: #8a8472;
+      font-weight: 500;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .chip-wrap .field-tag {
+      width: auto;
+      min-width: 52px;
+      padding: 2px 5px;
+      font-size: 0.5rem;
+    }
+    .illo-tag {
+      position: relative;
+    }
+    .illo-tag .field-tag {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: auto;
+      z-index: 1;
+    }
+    .phone-phase {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #8a6d22;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .phone-row-id {
+      font-size: 0.52rem;
+      font-family: ui-monospace, Consolas, monospace;
+      color: #5a5648;
+      background: #fff;
+      border: 1px solid #ddd8cc;
+      border-radius: 6px;
+      padding: 5px 7px;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .phone-row-id code { color: #7a5c2e; font-weight: 700; }
+    .illo .phone-row-id {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      right: 6px;
+      margin: 0;
+      background: rgba(255,249,230,0.95);
+    }
+    .list-hint {
+      font-size: 0.58rem;
+      color: #8a8472;
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+    .chip-row.dense .chip-wrap .chip {
+      font-size: 0.68rem;
+      padding: 5px 8px;
+    }
+    .phone {
+      width: 260px;
+      min-height: 480px;
+      background: #f5f3ee;
+      border: 2px solid #8a8472;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 28px rgba(40, 32, 18, 0.12);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #ebe4d4;
+      font-size: 0.65rem;
+      color: #8a8472;
+    }
+    .topbar .tabs { display: flex; gap: 3px; flex: 1; }
+    .topbar .tab {
+      flex: 1;
+      text-align: center;
+      padding: 5px 4px;
+      border-radius: 6px;
+      background: transparent;
+    }
+    .topbar .tab.on {
+      background: #7a5c2e;
+      color: #a8842a;
+      font-weight: 700;
+    }
+    .progress {
+      width: 40px;
+      height: 3px;
+      background: #ddd8cc;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 35%;
+      background: linear-gradient(90deg, #7a5c2e, #8a6d22);
+    }
+    .body {
+      flex: 1;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+    .block {
+      background: #fff;
+      border: 1.5px dashed #8a8472;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .block.solid { border-style: solid; border-color: #ddd8cc; }
+    .block.label {
+      background: #f0ece4;
+      border-style: solid;
+      border-color: #8a6d22;
+      font-size: 0.68rem;
+      color: #8a6d22;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px;
+    }
+    .illo {
+      aspect-ratio: 4/3;
+      background: #e8e6e0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a8472;
+      font-size: 0.7rem;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .illo.tall { aspect-ratio: 3/4; min-height: 140px; }
+    .char-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ddd8cc;
+      flex-shrink: 0;
+    }
+    .bubble {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #ddd8cc;
+      border-radius: 14px;
+      padding: 10px;
+      min-height: 48px;
+      font-size: 0.7rem;
+      line-height: 1.4;
+    }
+    .bubble.sheet-only {
+      border-style: dashed;
+      background: #faf8f2;
+      opacity: 0.92;
+    }
+    .char-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .char-name-row .field-tag {
+      width: auto;
+      font-size: 0.48rem;
+      padding: 3px 5px;
+    }
+    .bubble .line-ja {
+      font-family: "Noto Serif JP", serif;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bubble .line-ko {
+      color: #8a8472;
+      font-size: 0.62rem;
+      margin-bottom: 6px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-align: center;
+      margin-top: 4px;
+    }
+    .btn.primary { background: #7a5c2e; color: #fff; }
+    .btn.ghost { background: #fff; border: 1px solid #ddd8cc; color: #8a8472; }
+    .btn.word {
+      background: #fff;
+      border: 1px solid #ddd8cc;
+      text-align: left;
+      font-family: "Noto Serif JP", serif;
+      font-size: 0.85rem;
+    }
+    .list-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 6px 10px;
+      background: #f0ece4;
+      border-radius: 8px;
+      font-size: 0.72rem;
+    }
+    .footer-sticky {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed #ddd8cc;
+    }
+    .ep-item {
+      padding: 10px 12px;
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ep-item.muted { opacity: 0.5; }
+    .series-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .series-card .illo { aspect-ratio: 4/3; margin-bottom: 6px; }
+    .series-card strong { font-size: 0.78rem; }
+    .section-head {
+      max-width: 1200px;
+      margin: 48px auto 12px;
+      padding: 0 8px 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #7a5c2e;
+      border-bottom: 2px solid #ddd8cc;
+    }
+    .section-head span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #8a8472;
+      margin-left: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.58rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge-season { background: #8a6d22; color: #fff; }
+    .badge-later { background: #8a8472; color: #fff; }
+    .template-note {
+      font-size: 0.68rem;
+      color: #5a5648;
+      background: #fff;
+      border: 1px dashed #8a6d22;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+      max-width: 280px;
+      line-height: 1.45;
+    }
+    .flow-note {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      padding: 16px;
+      background: #fff;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    @media print {
+      body { background: #fff; }
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .phone { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>전체 앱 와이어프레임</h1>
+    <p class="lead">
+      <strong>앱 + spine + 시트</strong> 기준. 로사님은 <strong>한글 화면 이름</strong>만 말해도 됨 (스샷 선택).
+      예: 「편의점1 · 음료 — 단어 리스트가 안 보여」. 노란 태그 = 시트 열·<code>words.id</code>.
+    </p>
+    <div class="hierarchy">
+      <strong>구조</strong><br />
+      <strong>시리즈</strong> 편의점·역·길 (<code>series_id</code>) → <strong>에피소드</strong> 편의점1 · 음료 … (<code>situations.id</code>)<br />
+      → <strong>화면</strong> 상황 / 골라보기 3단 / 단어·한자 카드 · (별도) <strong>맵</strong> <strong>확인</strong> <strong>갤러리 탭</strong>
+    </div>
+  </header>
+
+  <h2 class="section-head">단어 탭 <span>tab=word · phase=series / episodes / …</span></h2>
+  <div class="grid">
+    <!-- 1 시리즈 목록 -->
+    <div class="screen-wrap">
+      <div class="screen-title">시리즈 목록</div>
+      <div class="screen-meta">단어 탭 · 시리즈 목록 (첫 화면)<br />※ 하단 탭 「갤러리」와 무관</div>
+      <div class="sheet-ids">
+        <strong>시트 situations (행 여러 개)</strong>
+        <code>series_id</code> + <code>series_title_ko</code><br />
+        편의점 <code>conbini</code> · 역 <code>station</code> · 길 <code>street</code>
+      </div>
+      <div class="phone">
+        <div class="topbar">
+          <div class="tabs">
+            <span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span>
+          </div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="body">
+          <div class="series-grid">
+            <div class="block solid series-card">
+              <div class="illo">편의점 썸네일</div>
+              <strong>편의점</strong><br /><span style="color:#8a8472">5화</span>
+              <span class="ep-id">series_id=conbini</span>
+            </div>
+            <div class="block solid series-card">
+              <div class="illo">역 썸네일</div>
+              <strong>역·지하철</strong><br /><span style="color:#8a8472">1화</span>
+              <span class="ep-id">series_id=station</span>
+            </div>
+            <div class="block solid series-card">
+              <div class="illo">길 썸네일</div>
+              <strong>길거리</strong><br /><span style="color:#8a8472">1화</span>
+              <span class="ep-id">series_id=street</span>
+            </div>
+            <div class="block" style="opacity:0.35;border-style:dashed">(빈칸)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 에피소드 목록 -->
+    <div class="screen-wrap">
+      <div class="screen-title">에피소드 목록 · 편의점</div>
+      <div class="screen-meta">편의점 <strong>시리즈</strong> 안 · 1~5<strong>화</strong> 고르는 화면</div>
+      <div class="sheet-ids">
+        <strong>시트 situations · 같은 series_id</strong>
+        <code>series_id=conbini</code> · <code>episode</code> · <code>id</code> · <code>title_ko</code> · <code>presentation</code>
+      </div>
+      <div class="phone">
+        <div class="topbar">
+          <div class="tabs">
+            <span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span>
+          </div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="body">
+          <div class="block label">편의점</div>
+          <div class="ep-item"><span><strong>편의점1 · 음료</strong><span class="ep-id">id=conbini_drinks · ep=1 · intro</span></span></div>
+          <div class="ep-item"><span><strong>편의점2 · 오니기리</strong><span class="ep-id">id=conbini_onigiri · ep=2 · auto</span></span><span style="color:#8a8472;font-size:0.65rem">선택</span></div>
+          <div class="ep-item"><span><strong>편의점3 · 빵</strong><span class="ep-id">id=conbini_bread · ep=3 · auto</span></span><span style="color:#8a8472;font-size:0.65rem">선택</span></div>
+          <div class="ep-item muted"><span><strong>편의점4 · 샌드위치</strong><span class="ep-id">id=conbini_sandwich · ep=4 · auto</span></span></div>
+          <div class="ep-item muted"><span><strong>편의점5 · 계산</strong><span class="ep-id">id=conbini_cashier · ep=5 · event</span></span></div>
+          <button class="btn ghost">← 시리즈 목록</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 편의점1 상황 -->
+    <div class="screen-wrap">
+      <div class="screen-title">편의점1 · 음료</div>
+      <div class="screen-meta">상황 화면 · 일러 + 단어·한자 리스트</div>
+      <div class="sheet-ids">
+        <strong>시트 situations · 한 행</strong>
+        <code>id=conbini_drinks</code> · <code>episode=1</code> · <code>presentation=intro</code><br />
+        <code>image</code> <code>kanji_1</code>~<code>kanji_8</code> <code>selectable_1</code>~<code>selectable_12</code><br />
+        (말풍선 있으면 <code>dialogue_1_ja/ko</code> …)
+      </div>
+      <div class="phone">
+        <div class="topbar">
+          <div class="tabs">
+            <span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span>
+          </div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="body">
+          <div class="phone-phase">상황 화면</div>
+          <div class="phone-row-id">
+            <code>id</code>=conbini_drinks · <code>ep</code>=1 · <code>presentation</code>=intro
+          </div>
+          <div class="illo tall illo-tag" style="position:relative">
+            일러스트 · 음료 코너
+            <span class="field-tag" style="top:4px;right:4px">image</span>
+            <div class="phone-row-id" style="position:absolute;left:6px;bottom:6px;right:6px;margin:0">
+              대사 있으면 <code>dialogue_1_ja/ko</code> …<br />지금 앱: 대사 없음 → 이 화면 직행
+            </div>
+          </div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">단어 (리스트) — 탭하면 단어 카드</div>
+            <p class="list-hint"><code>selectable_1</code>~<code>8</code> 채운 칸만 표시 · 빈 칸 생략</p>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">お水</span><span class="field-tag">selectable_1<span class="wid">w_omizu</span></span></div>
+              <div class="chip-wrap"><span class="chip">お茶</span><span class="field-tag">selectable_2<span class="wid">w_ocha</span></span></div>
+              <div class="chip-wrap"><span class="chip">緑茶</span><span class="field-tag">selectable_3<span class="wid">w_ryokucha</span></span></div>
+              <div class="chip-wrap"><span class="chip">牛乳</span><span class="field-tag">selectable_4<span class="wid">w_gyunyu</span></span></div>
+              <div class="chip-wrap"><span class="chip">コーヒー</span><span class="field-tag">selectable_5<span class="wid">w_coffee</span></span></div>
+              <div class="chip-wrap"><span class="chip">ジュース</span><span class="field-tag">selectable_6<span class="wid">w_juice</span></span></div>
+              <div class="chip-wrap"><span class="chip">ビール</span><span class="field-tag">selectable_7<span class="wid">w_beer</span></span></div>
+              <div class="chip-wrap"><span class="chip">ソーダ</span><span class="field-tag">selectable_8<span class="wid">w_soda</span></span></div>
+            </div>
+          </div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">한자 (리스트) — 탭하면 한자 카드</div>
+            <p class="list-hint"><code>kanji_1</code>~<code>8</code></p>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">水</span><span class="field-tag">kanji_1</span></div>
+              <div class="chip-wrap"><span class="chip">茶</span><span class="field-tag">kanji_2</span></div>
+              <div class="chip-wrap"><span class="chip">牛</span><span class="field-tag">kanji_3</span></div>
+              <div class="chip-wrap"><span class="chip">乳</span><span class="field-tag">kanji_4</span></div>
+            </div>
+          </div>
+          <button class="btn ghost">← 에피소드 목록</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 편의점2 prompt -->
+    <div class="screen-wrap">
+      <div class="screen-title">편의점2 · 오니기리 · 골라보기 — 대기</div>
+      <div class="screen-meta">골라보기 ① 대기</div>
+      <div class="sheet-ids">
+        <strong>시트 situations · id=conbini_onigiri</strong>
+        <code>presentation=auto</code> · <code>episode=2</code><br />
+        캐릭터: <code>auto_character_id</code> · <code>auto_character_key</code> · <code>scene_character_pose</code><br />
+        대사(시트·기획): <code>auto_prompt_ja</code> · <code>auto_prompt_ko</code> — <strong>앱 대기 화면 말풍선 없음</strong><br />
+        테마: <code>selectable_1</code> → <code>w_onigiri</code> (버튼 아님)
+      </div>
+      <div class="phone">
+        <div class="topbar">
+          <div class="tabs">
+            <span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span>
+          </div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="body">
+          <div class="phone-phase">골라보기 — ① 대기</div>
+          <div class="phone-row-id">
+            <code>id</code>=conbini_onigiri · <code>ep</code>=2 · <code>presentation</code>=auto
+          </div>
+          <div class="illo tall illo-tag">배경 + 캐릭터(모모)
+            <span class="field-tag">series_background<br /><span class="wid">scene_character_*</span></span>
+          </div>
+          <div class="char-row">
+            <div class="avatar" style="position:relative">
+              <span class="field-tag" style="position:absolute;left:-2px;bottom:-18px;width:72px;font-size:0.45rem">scene_character_pose<br /><span class="wid">default</span></span>
+            </div>
+            <div style="flex:1">
+              <div class="char-name-row">
+                <strong>모모</strong>
+                <span class="field-tag">auto_character_key<span class="wid">momo</span></span>
+                <span class="field-tag">auto_character_id<span class="wid">cat_momo</span></span>
+              </div>
+              <p class="list-hint" style="margin:4px 0 0">앱: <strong>이름만</strong> (말풍선 없음)</p>
+              <div class="bubble sheet-only" style="margin-top:6px">
+                <div class="line-ja">「お握り」が食べたいな…</div>
+                <span class="field-tag" style="display:inline-block;margin-bottom:4px">auto_prompt_ja</span>
+                <div class="line-ko">「오니기리」 먹고 싶은데…</div>
+                <span class="field-tag" style="display:inline-block">auto_prompt_ko</span>
+                <p class="list-hint" style="margin:6px 0 0">시트·기획 메모 · 화면에 안 나옴</p>
+              </div>
+            </div>
+          </div>
+          <div class="phone-row-id">
+            테마 단어 <code>selectable_1</code> <code>w_onigiri</code> — <code>{label}</code> 치환용 · 골라보기 버튼 아님
+          </div>
+          <div class="footer-sticky">
+            <button class="btn primary">골라보기</button>
+            <button class="btn ghost" style="margin-top:6px;font-size:0.7rem">← 나가기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 편의점2 choice -->
+    <div class="screen-wrap">
+      <div class="screen-title">편의점2 · 오니기리 · 골라보기 — 선택</div>
+      <div class="screen-meta">골라보기 ② 선택</div>
+      <div class="sheet-ids">
+        <strong>시트 · 같은 행 conbini_onigiri</strong>
+        <code>selectable_2</code>~<code>selectable_12</code> → words 시트 <code>id</code>
+      </div>
+      <div class="phone">
+        <div class="topbar">
+          <div class="tabs">
+            <span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span>
+          </div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="body">
+          <div class="phone-phase">골라보기 — ② 선택</div>
+          <div class="phone-row-id"><code>id</code>=conbini_onigiri · 같은 행</div>
+          <div class="illo illo-tag" style="min-height:72px">배경
+            <span class="field-tag">image</span>
+          </div>
+          <div style="color:#8a6d22;font-weight:800;margin-bottom:4px">뭐가 좋을까?</div>
+          <p class="list-hint">버튼 = <code>selectable_2</code>~ 만</p>
+          <div class="field-row"><button class="btn word" type="button">ツナマヨネーズ</button><span class="field-tag">selectable_2<span class="wid">w_tunama</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">明太マヨネーズ</button><span class="field-tag">selectable_4<span class="wid">w_mentai</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">梅干し</button><span class="field-tag">selectable_5<span class="wid">w_umeboshi</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">天むす</button><span class="field-tag">selectable_6<span class="wid">w_tenpura</span></span></div>
+          <div class="field-row"><button class="btn word" type="button" style="opacity:0.65">…</button><span class="field-tag">selectable_7<span class="wid">w_gyusukini</span></span></div>
+          <p style="font-size:0.6rem;color:#8a8472;margin:4px 0 0">selectable_3 w_maruro(빈 word) → 앱에서 제외될 수 있음</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 편의점2 summary -->
+    <div class="screen-wrap">
+      <div class="screen-title">편의점2 · 오니기리 · 골라보기 — 반응 후</div>
+      <div class="screen-meta">골라보기 ③ 반응 후</div>
+      <div class="sheet-ids">
+        <strong>시트 · 같은 행 conbini_onigiri</strong>
+        <code>auto_reaction_ok_ja_1</code> … <code>auto_reaction_new_ko_3</code><br />
+        <code>kanji_1</code>~ · <code>selectable_*</code> (리스트)
+      </div>
+      <div class="phone">
+        <div class="topbar">
+          <div class="tabs">
+            <span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span>
+          </div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="body">
+          <div class="phone-phase">골라보기 — ③ 반응 후</div>
+          <div class="phone-row-id"><code>id</code>=conbini_onigiri</div>
+          <div class="illo illo-tag" style="min-height:64px">표정
+            <span class="field-tag">auto_reaction_*_pose</span>
+          </div>
+          <div class="char-row">
+            <div class="avatar" style="position:relative">
+              <span class="field-tag" style="position:absolute;left:-2px;bottom:-18px;width:88px;font-size:0.45rem">auto_reaction_ok_pose<br /><span class="wid">happy</span></span>
+            </div>
+            <div class="bubble">
+              <div class="line-ja">うん、それでいい。</div>
+              <span class="field-tag" style="display:inline-block;margin-bottom:4px">auto_reaction_ok_ja_1</span>
+              <div class="line-ko">응, 그걸로.</div>
+              <span class="field-tag" style="display:inline-block;margin-bottom:4px">auto_reaction_ok_ko_1</span>
+              <p class="list-hint" style="margin:4px 0 0">hmm / new → <code>auto_reaction_hmm_*</code> · <code>auto_reaction_new_*</code></p>
+            </div>
+          </div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">단어·한자 리스트 (상황 화면과 동일 데이터)</div>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">握</span><span class="field-tag">kanji_1</span></div>
+              <div class="chip-wrap"><span class="chip">鮭</span><span class="field-tag">kanji_2</span></div>
+              <div class="chip-wrap"><span class="chip">明</span><span class="field-tag">kanji_3</span></div>
+              <div class="chip-wrap"><span class="chip">太</span><span class="field-tag">kanji_4</span></div>
+            </div>
+          </div>
+          <button class="btn primary">다음 화 →</button>
+          <button class="btn ghost">← 에피소드 목록</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 편의점3 choice (same layout) -->
+    <div class="screen-wrap">
+      <div class="screen-title">편의점3 · 빵 · 골라보기 — 선택</div>
+      <div class="screen-meta">골라보기 ② 선택</div>
+      <div class="sheet-ids">
+        <strong>시트 situations · id=conbini_bread</strong>
+        <code>presentation=auto</code> · <code>episode=3</code><br />
+        <code>selectable_1</code>=<code>w_bread</code> · <code>selectable_2</code>~
+      </div>
+      <div class="phone">
+        <div class="topbar">
+          <div class="tabs">
+            <span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span>
+          </div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="body">
+          <div class="phone-phase">골라보기 — ② 선택</div>
+          <div class="phone-row-id"><code>id</code>=conbini_bread · <code>ep</code>=3 · <code>presentation</code>=auto</div>
+          <div class="illo illo-tag" style="min-height:72px">빵 코너<span class="field-tag">image</span></div>
+          <div style="color:#8a6d22;font-weight:800;margin-bottom:4px">뭐가 좋을까?</div>
+          <div class="field-row"><button class="btn word" type="button">クリームパン</button><span class="field-tag">selectable_2<span class="wid">w_cream_bread</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">餡パン</button><span class="field-tag">selectable_3<span class="wid">w_anpan</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">カレーパン</button><span class="field-tag">selectable_4<span class="wid">w_curry_bread</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">メロンパン</button><span class="field-tag">selectable_5<span class="wid">w_melon_bread</span></span></div>
+          <div class="field-row"><button class="btn word" type="button" style="opacity:0.7">…</button><span class="field-tag">selectable_6~8</span></div>
+          <p class="list-hint">테마 <code>selectable_1</code> <code>w_bread</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 단어 카드 -->
+    <div class="screen-wrap">
+      <div class="screen-title">단어 카드 (오버레이)</div>
+      <div class="screen-meta">단어·한자 눌렀을 때 뜨는 <strong>카드</strong></div>
+      <div class="sheet-ids">
+        <strong>시트 words / kanji</strong>
+        단어 <code>id</code> (예: <code>w_onigiri</code>) · 한자 <code>char</code> (예: <code>握</code>)<br />
+        situations의 <code>selectable_*</code>가 words <code>id</code>를 가리킴
+      </div>
+      <div class="phone">
+        <div class="topbar">
+          <div class="tabs">
+            <span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span>
+          </div>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="body">
+          <div class="phone-phase">단어 카드 (오버레이)</div>
+          <div class="phone-row-id">어떤 화에서든 · 리스트 칩 탭</div>
+          <div class="block solid" style="text-align:center;padding:20px">
+            <div style="font-size:1.4rem;font-family:serif">お握り</div>
+            <span class="field-tag" style="display:inline-block;margin-top:6px">words.id<span class="wid">w_onigiri</span></span>
+            <div style="margin-top:8px;color:#8a8472">뜻 · 읽기 · reading</div>
+            <div class="illo" style="margin-top:12px;aspect-ratio:2/1">예문 / 메모</div>
+          </div>
+          <button class="btn ghost">← 닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 한자 카드 -->
+    <div class="screen-wrap">
+      <div class="screen-title">한자 카드 (오버레이)</div>
+      <div class="sheet-ids"><strong>시트 kanji</strong> <code>char</code> · 뜻 · 읽기</div>
+      <div class="phone">
+        <div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="phone-phase">한자 카드 (오버레이)</div>
+          <div class="phone-row-id">situations <code>kanji_*</code> 또는 맵에서 탭</div>
+          <div class="block solid" style="text-align:center;padding:24px">
+            <div style="font-size:2.2rem;font-family:serif">握</div>
+            <span class="field-tag" style="display:inline-block;margin-top:8px">kanji.char<span class="wid">握</span></span>
+            <div style="margin-top:10px;color:#8a8472;font-size:0.75rem">onyomi · kunyomi · meaning</div>
+          </div>
+          <button class="btn ghost">← 닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 편의점3 대기·반응 -->
+    <div class="screen-wrap">
+      <div class="screen-title">편의점3 · 빵 · 골라보기 — 대기 <span class="badge badge-season">시즌</span></div>
+      <div class="sheet-ids"><code>id=conbini_bread</code> · <code>ep=3</code> · <code>presentation=auto</code> · <code>selectable_1=w_bread</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="phone-phase">골라보기 — ① 대기</div>
+          <div class="phone-row-id"><code>id</code>=conbini_bread · <code>ep</code>=3</div>
+          <div class="illo tall illo-tag">배경+모모<span class="field-tag">series_background</span></div>
+          <div class="phone-row-id">테마 <code>selectable_1</code> <code>w_bread</code></div>
+          <div class="footer-sticky"><button class="btn primary">골라보기</button></div>
+        </div></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="screen-title">편의점3 · 빵 · 골라보기 — 반응 후</div>
+      <div class="sheet-ids"><code>auto_reaction_*</code> · <code>kanji_1</code>~<code>8</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="phone-phase">골라보기 — ③ 반응 후</div>
+          <div class="phone-row-id"><code>id</code>=conbini_bread</div>
+          <div class="char-row"><div class="avatar"></div><div class="bubble">말풍선<span class="field-tag" style="margin-top:4px">auto_reaction_ok_ja_1</span></div></div>
+          <div class="chip-row dense">
+            <div class="chip-wrap"><span class="chip">餡</span><span class="field-tag">kanji_1</span></div>
+            <div class="chip-wrap"><span class="chip">焼</span><span class="field-tag">kanji_2</span></div>
+            <div class="chip-wrap"><span class="chip">食</span><span class="field-tag">kanji_3</span></div>
+            <div class="chip-wrap"><span class="chip">塩</span><span class="field-tag">kanji_4</span></div>
+          </div>
+          <button class="btn primary">다음 화 →</button>
+        </div></div>
+    </div>
+
+    <!-- 편의점4 -->
+    <div class="screen-wrap">
+      <div class="screen-title">편의점4 · 샌드위치 · 골라보기 — 선택 <span class="badge badge-later">나중</span></div>
+      <div class="sheet-ids"><code>id=conbini_sandwich</code> · <code>ep=4</code> · <code>presentation=auto</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="phone-phase">골라보기 — ② 선택</div>
+          <div class="phone-row-id"><code>id</code>=conbini_sandwich · <code>ep</code>=4</div>
+          <div class="illo illo-tag" style="min-height:64px">샌드 코너<span class="field-tag">image</span></div>
+          <div style="color:#8a6d22;font-weight:800">뭐가 좋을까?</div>
+          <p class="list-hint">현재 JSON: <code>selectable_1</code>부터 버튼 (테마 칸 없음)</p>
+          <div class="field-row"><button class="btn word" type="button">海老</button><span class="field-tag">selectable_1<span class="wid">w_ebi</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">玉子</button><span class="field-tag">selectable_2<span class="wid">w_tamago</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">ハム</button><span class="field-tag">selectable_3<span class="wid">w_ham</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">チーズ</button><span class="field-tag">selectable_4<span class="wid">w_cheese</span></span></div>
+          <div class="field-row"><button class="btn word" type="button">サンド</button><span class="field-tag">selectable_5<span class="wid">w_sandwich</span></span></div>
+          <div class="field-row"><button class="btn word" type="button" style="opacity:0.7">…</button><span class="field-tag">selectable_6~8</span></div>
+        </div></div>
+    </div>
+
+    <!-- 편의점5 -->
+    <div class="screen-wrap">
+      <div class="screen-title">편의점5 · 계산 <span class="badge badge-later">나중</span></div>
+      <div class="sheet-ids"><code>id=conbini_cashier</code> · <code>ep=5</code> · <code>presentation=event</code> · 상황 화면</div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="phone-phase">상황 화면 (event)</div>
+          <div class="phone-row-id"><code>id</code>=conbini_cashier · <code>ep</code>=5</div>
+          <div class="illo tall illo-tag">계산대 일러<span class="field-tag">image</span> <span style="font-size:0.6rem;color:#8a8472">(지금 JSON 비어 있음)</span></div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">단어</div>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">ICカード</span><span class="field-tag">selectable_1<span class="wid">w_iccard</span></span></div>
+              <div class="chip-wrap"><span class="chip">計算</span><span class="field-tag">selectable_3<span class="wid">w_keisan</span></span></div>
+              <div class="chip-wrap"><span class="chip">合計</span><span class="field-tag">selectable_4<span class="wid">w_goukei</span></span></div>
+            </div>
+          </div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">한자</div>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">一</span><span class="field-tag">kanji_1</span></div>
+              <div class="chip-wrap"><span class="chip">十</span><span class="field-tag">kanji_4</span></div>
+              <div class="chip-wrap"><span class="chip">計</span><span class="field-tag">kanji_7</span></div>
+            </div>
+          </div>
+        </div></div>
+    </div>
+
+    <!-- 역·길 -->
+    <div class="screen-wrap">
+      <div class="screen-title">에피소드 목록 · 역·지하철</div>
+      <div class="sheet-ids"><code>series_id=station</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="block label">역·지하철</div>
+          <div class="ep-item"><span><strong>역1 · 안내</strong><span class="ep-id">id=station_wayfinding</span></span></div>
+          <button class="btn ghost">← 시리즈 목록</button>
+        </div></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="screen-title">역1 · 안내</div>
+      <div class="sheet-ids"><code>id=station_wayfinding</code> · intro 상황 · <code>kanji_1</code>~<code>4</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="phone-phase">상황 화면</div>
+          <div class="phone-row-id"><code>id</code>=station_wayfinding · <code>series_id</code>=station</div>
+          <div class="illo tall illo-tag">역 일러 · 포도<span class="field-tag">image</span></div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">단어</div>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">入口</span><span class="field-tag">selectable_2<span class="wid">w_iriguchi</span></span></div>
+              <div class="chip-wrap"><span class="chip">出口</span><span class="field-tag">selectable_3<span class="wid">w_deguchi</span></span></div>
+            </div>
+            <p class="list-hint"><code>selectable_1</code> 비어 있음 → 2번부터</p>
+          </div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">한자</div>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">駅</span><span class="field-tag">kanji_1</span></div>
+              <div class="chip-wrap"><span class="chip">口</span><span class="field-tag">kanji_2</span></div>
+              <div class="chip-wrap"><span class="chip">出</span><span class="field-tag">kanji_3</span></div>
+              <div class="chip-wrap"><span class="chip">入</span><span class="field-tag">kanji_4</span></div>
+            </div>
+          </div>
+        </div></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="screen-title">에피소드 목록 · 길거리</div>
+      <div class="sheet-ids"><code>series_id=street</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="block label">길거리</div>
+          <div class="ep-item"><span><strong>길1 · 횡단보도</strong><span class="ep-id">id=michi_step</span></span></div>
+        </div></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="screen-title">길1 · 횡단보도</div>
+      <div class="sheet-ids"><code>id=michi_step</code> · intro · <code>selectable_1</code>~<code>7</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab on">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="phone-phase">상황 화면</div>
+          <div class="phone-row-id"><code>id</code>=michi_step · <code>series_id</code>=street</div>
+          <div class="illo tall illo-tag">횡단보도 · 두부<span class="field-tag">image</span></div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">단어</div>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">天気</span><span class="field-tag">selectable_1<span class="wid">w_tenki</span></span></div>
+              <div class="chip-wrap"><span class="chip">青信号</span><span class="field-tag">selectable_2<span class="wid">w_aoiro</span></span></div>
+              <div class="chip-wrap"><span class="chip">赤信号</span><span class="field-tag">selectable_3<span class="wid">w_akairo</span></span></div>
+              <div class="chip-wrap"><span class="chip">歩道</span><span class="field-tag">selectable_5<span class="wid">w_hodou</span></span></div>
+              <div class="chip-wrap"><span class="chip">いい</span><span class="field-tag">selectable_7<span class="wid">w_ii</span></span></div>
+            </div>
+          </div>
+          <div class="block solid">
+            <div style="font-weight:700;margin-bottom:4px">한자</div>
+            <div class="chip-row dense">
+              <div class="chip-wrap"><span class="chip">道</span><span class="field-tag">kanji_1</span></div>
+              <div class="chip-wrap"><span class="chip">天</span><span class="field-tag">kanji_2</span></div>
+              <div class="chip-wrap"><span class="chip">青</span><span class="field-tag">kanji_4</span></div>
+              <div class="chip-wrap"><span class="chip">歩</span><span class="field-tag">kanji_7</span></div>
+            </div>
+          </div>
+        </div></div>
+    </div>
+  </div>
+
+  <h2 class="section-head">맵 탭 <span>tab=map · mapMode=zone / kanji</span></h2>
+  <div class="grid">
+    <div class="screen-wrap">
+      <div class="screen-title">맵 · 구역 맵</div>
+      <div class="sheet-ids">콘텐츠: <code>words</code>+한자 · <code>learned</code> · <code>getMapCategory</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab">단어</span><span class="tab on">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="block solid" style="min-height:200px;position:relative">
+            <div style="font-weight:800;color:#8a6d22">일본어 탐험 지도</div>
+            <div style="font-size:0.7rem;margin-top:8px">구역 카드 (음식·교통…)</div>
+            <span class="field-tag" style="position:absolute;right:4px;top:4px">words.tags</span>
+          </div>
+          <button class="btn ghost">한자 맵 들어가기 →</button>
+        </div></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="screen-title">맵 · 구역 상세</div>
+      <div class="sheet-ids">선택한 구역의 <code>words</code> 목록 · 진도 링</div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab">단어</span><span class="tab on">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <button class="btn ghost">← 구역 맵</button>
+          <div class="block label">음식 구역</div>
+          <div class="ep-item"><span>단어 카드 미리보기 …</span></div>
+        </div></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="screen-title">맵 · 한자 맵 (플레이)</div>
+      <div class="sheet-ids"><code>learnedKanji</code> · <code>reading_part_*</code> · 타일 배치 localStorage</div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab">단어</span><span class="tab on">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div></div>
+        <div class="body">
+          <div class="illo" style="min-height:220px">마작패 · 허브 한자 · 점수</div>
+          <button class="btn ghost">← 구역 맵</button>
+        </div></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="screen-title">맵 · 빈 상태</div>
+      <div class="sheet-ids">배운 한자 없을 때</div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab">단어</span><span class="tab on">맵</span><span class="tab">확인</span><span class="tab">갤러리</span></div></div>
+        <div class="body" style="justify-content:center;text-align:center;padding:40px 12px">
+          <div>한자가 연결된 단어를 학습하면<br />지도가 펼쳐져요</div>
+        </div></div>
+    </div>
+  </div>
+
+  <h2 class="section-head">확인 · 갤러리 탭 <span>tab=test / gallery · 파일럿 얕음</span></h2>
+  <div class="grid">
+    <div class="screen-wrap">
+      <div class="screen-title">확인 탭 · LV1 퀴즈</div>
+      <div class="sheet-ids"><code>learned</code> 단어만 · <code>words</code></div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab">단어</span><span class="tab">맵</span><span class="tab on">확인</span><span class="tab">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div class="block label">LV1 · LV2 · LV3</div>
+          <div class="block solid">문제 단어 · 4지선다</div>
+        </div></div>
+    </div>
+    <div class="screen-wrap">
+      <div class="screen-title">갤러리 탭 · 수집</div>
+      <div class="sheet-ids">≠ 시리즈 목록 · PRD GALLERY와 별개 · <code>learned</code> 통계</div>
+      <div class="phone"><div class="topbar"><div class="tabs"><span class="tab">단어</span><span class="tab">맵</span><span class="tab">확인</span><span class="tab on">갤러리</span></div><div class="progress"><i></i></div></div>
+        <div class="body">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px">
+            <div class="chip">단어 수</div><div class="chip">한자</div><div class="chip">일수</div>
+          </div>
+          <div class="block solid">한자 갤러리 슬롯 ? ? ?</div>
+        </div></div>
+    </div>
+  </div>
+
+  <div class="flow-note">
+    <strong>로사님 → 저에게 (스샷 없이 가능)</strong><br />
+    「<strong>편의점1 · 음료</strong> — <strong>단어 리스트</strong>가 안 보여」처럼 <strong>화 이름 + 증상</strong>만 말하면 됩니다.<br />
+    더 정확히: 「<code>conbini_drinks</code> 행에 <code>selectable_2</code> 넣었는데 앱에 없음」.<br /><br />
+    <strong>단어 탭 흐름:</strong> 시리즈 목록 → 에피소드 목록 → (intro=상황 / auto=골라보기 3단) → 단어·한자 카드.<br />
+    <strong>spine id 전체:</strong>
+    <code>conbini_drinks</code> · <code>conbini_onigiri</code> · <code>conbini_bread</code> · <code>conbini_sandwich</code> · <code>conbini_cashier</code> · <code>station_wayfinding</code> · <code>michi_step</code><br />
+    <a href="curriculum-spine.md">curriculum-spine.md</a> · 인쇄(Ctrl+P) → PDF
+  </div>
+</body>
+</html>

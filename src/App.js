@@ -9,25 +9,19 @@ import {
   recordActiveDay,
   saveStoredSet,
 } from "./utils/progressStorage";
-import { clearKanjiMapPan } from "./utils/kanjiMapPanStorage";
-import { clearTileLayout } from "./utils/kanjiMapTileStorage";
-import { clearMapPlayState } from "./utils/mapPlayStorage";
 import {
   computeWordProgress,
   getBootstrapState,
   loadSheetData,
 } from "./data/bootstrap";
 import { getGlobalStyles } from "./styles/globalStyles";
-import MapScreen from "./components/map/MapScreen";
+import MapMockupScreen from "./components/map/MapMockupScreen";
 import WordScreen from "./components/word/WordScreen";
-import TestScreen from "./components/test/TestScreen";
-import GalleryScreen from "./components/gallery/GalleryScreen";
 
 const bootstrap = getBootstrapState();
 
 export default function App() {
   const [tab, setTab] = useState("word");
-  const [kanjiMapPlayActive, setKanjiMapPlayActive] = useState(false);
   const [learned, setLearned] = useState(() => loadStoredSet(STORAGE_LEARNED));
   const [learnedKanji, setLearnedKanji] = useState(() =>
     loadStoredSet(STORAGE_LEARNED_KANJI)
@@ -96,9 +90,6 @@ export default function App() {
       window.localStorage.removeItem(STORAGE_LEARNED);
       window.localStorage.removeItem(STORAGE_LEARNED_KANJI);
       window.localStorage.removeItem(STORAGE_ACTIVE_DAYS);
-      clearKanjiMapPan();
-      clearTileLayout();
-      clearMapPlayState();
     }
   }, []);
 
@@ -141,8 +132,7 @@ export default function App() {
             minWidth: 0,
           }}
         >
-          {!(tab === "map" && kanjiMapPlayActive) && (
-            <button
+          <button
               type="button"
               className="app-topbar-reset"
               onClick={handleResetProgress}
@@ -161,7 +151,6 @@ export default function App() {
             >
               처음부터
             </button>
-          )}
 
           <div
             className="app-tabs"
@@ -178,8 +167,6 @@ export default function App() {
             {[
               ["word", "단어"],
               ["map", "맵"],
-              ["test", "확인"],
-              ["gallery", "갤러리"],
             ].map(([key, label]) => (
               <button
                 key={key}
@@ -251,23 +238,7 @@ export default function App() {
             kanjiInfo={kanjiInfo}
           />
         )}
-        {tab === "map" && (
-          <MapScreen
-            learned={learned}
-            learnedKanji={learnedKanji}
-            words={words}
-            kanjiInfo={kanjiInfo}
-            onKanjiMapActiveChange={setKanjiMapPlayActive}
-          />
-        )}
-        {tab === "test" && <TestScreen learned={learned} words={words} />}
-        {tab === "gallery" && (
-          <GalleryScreen
-            learned={learned}
-            learnedKanji={learnedKanji}
-            words={words}
-          />
-        )}
+        {tab === "map" && <MapMockupScreen />}
       </div>
     </div>
   );
