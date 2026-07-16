@@ -1,5 +1,6 @@
 [
   {
+    "duo_unit": "",
     "id": "w_omizu",
     "word": "お水",
     "word_role": "new",
@@ -26,6 +27,7 @@
     "character_line_ko": "まず一口"
   },
   {
+    "duo_unit": "",
     "id": "w_gyunyu",
     "word": "牛乳",
     "word_role": "review",
@@ -52,6 +54,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ryokucha",
     "word": "緑茶",
     "word_role": "stretch",
@@ -78,6 +81,7 @@
     "character_line_ko": "緑茶"
   },
   {
+    "duo_unit": "",
     "id": "w_kocha",
     "word": "紅茶",
     "word_role": "new",
@@ -104,6 +108,7 @@
     "character_line_ko": "紅茶"
   },
   {
+    "duo_unit": "",
     "id": "w_ocha",
     "word": "お茶",
     "word_role": "new",
@@ -130,6 +135,7 @@
     "character_line_ko": "お茶"
   },
   {
+    "duo_unit": "",
     "id": "w_coffee",
     "word": "コーヒー",
     "word_role": "new",
@@ -156,6 +162,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_juice",
     "word": "ジュース",
     "word_role": "new",
@@ -182,6 +189,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_beer",
     "word": "ビール",
     "word_role": "new",
@@ -208,6 +216,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_soda",
     "word": "ソーダ",
     "word_role": "new",
@@ -234,6 +243,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ebi",
     "word": "海老",
     "word_role": "new",
@@ -260,6 +270,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_tamago",
     "word": "玉子",
     "word_role": "new",
@@ -286,6 +297,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ham",
     "word": "ハム",
     "word_role": "new",
@@ -312,6 +324,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_cheese",
     "word": "チーズ",
     "word_role": "new",
@@ -338,6 +351,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_rettuce",
     "word": "レタス",
     "word_role": "new",
@@ -364,6 +378,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_potato",
     "word": "ポテト",
     "word_role": "new",
@@ -390,6 +405,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_fruit",
     "word": "フルーツ",
     "word_role": "new",
@@ -416,6 +432,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_cream",
     "word": "クリーム",
     "word_role": "new",
@@ -442,6 +459,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_iriguchi",
     "word": "入り口",
     "word_role": "new",
@@ -468,6 +486,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_deguchi",
     "word": "出口",
     "word_role": "new",
@@ -494,6 +513,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "",
     "word": "急行",
     "word_role": "",
@@ -520,6 +540,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_tenki",
     "word": "天気",
     "word_role": "new",
@@ -546,6 +567,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_aoiro",
     "word": "青色",
     "word_role": "new",
@@ -572,6 +594,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_akairo",
     "word": "赤色",
     "word_role": "new",
@@ -598,6 +621,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kiiro",
     "word": "黄色",
     "word_role": "new",
@@ -624,6 +648,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hodou",
     "word": "歩道",
     "word_role": "new",
@@ -650,6 +675,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shadou",
     "word": "車道",
     "word_role": "new",
@@ -676,6 +702,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ii",
     "word": "いい · よい",
     "word_role": "new",
@@ -702,6 +729,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_iccard",
     "word": "ICカード",
     "word_role": "new",
@@ -728,6 +756,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_keisan",
     "word": "計算",
     "word_role": "new",
@@ -754,6 +783,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_goukei",
     "word": "合計",
     "word_role": "new",
@@ -780,6 +810,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_namabeer",
     "word": "生ビール",
     "word_role": "",
@@ -807,6 +838,7 @@
     "stars": "4"
   },
   {
+    "duo_unit": "",
     "id": "w_namasakana",
     "word": "生魚",
     "word_role": "",
@@ -833,6 +865,7 @@
     "character_line_ko": "新鮮"
   },
   {
+    "duo_unit": "",
     "id": "w_gakusei",
     "word": "学生",
     "word_role": "",
@@ -860,6 +893,7 @@
     "stars": "5"
   },
   {
+    "duo_unit": "",
     "id": "w_seikatsu",
     "word": "生活",
     "word_role": "",
@@ -886,6 +920,7 @@
     "character_line_ko": "大切"
   },
   {
+    "duo_unit": "",
     "id": "w_isshou",
     "word": "一生",
     "word_role": "",
@@ -912,6 +947,7 @@
     "character_line_ko": "懸命に"
   },
   {
+    "duo_unit": "",
     "id": "w_sapporo",
     "word": "札幌",
     "word_role": "",
@@ -938,6 +974,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shinchitose",
     "word": "新千歳",
     "word_role": "",
@@ -964,6 +1001,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_asahikawa",
     "word": "旭川",
     "word_role": "",
@@ -990,6 +1028,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hakodate",
     "word": "函館",
     "word_role": "",
@@ -1016,6 +1055,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_obihiro",
     "word": "帯広",
     "word_role": "",
@@ -1042,6 +1082,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_aomori",
     "word": "青森",
     "word_role": "",
@@ -1068,6 +1109,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_sendai",
     "word": "仙台",
     "word_role": "",
@@ -1094,6 +1136,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_narita",
     "word": "成田",
     "word_role": "",
@@ -1120,6 +1163,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_haneda",
     "word": "羽田",
     "word_role": "",
@@ -1146,6 +1190,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_tokyo",
     "word": "東京",
     "word_role": "new",
@@ -1172,6 +1217,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_niigata",
     "word": "新潟",
     "word_role": "",
@@ -1198,6 +1244,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_komatsu",
     "word": "小松",
     "word_role": "",
@@ -1224,6 +1271,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shizuoka",
     "word": "静岡",
     "word_role": "",
@@ -1250,6 +1298,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_nagoya",
     "word": "名古屋",
     "word_role": "",
@@ -1276,6 +1325,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_chubu",
     "word": "中部",
     "word_role": "",
@@ -1302,6 +1352,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_osaka",
     "word": "大阪",
     "word_role": "",
@@ -1328,6 +1379,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kansai",
     "word": "関西",
     "word_role": "",
@@ -1354,6 +1406,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kobe",
     "word": "神戸",
     "word_role": "",
@@ -1380,6 +1433,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_okayama",
     "word": "岡山",
     "word_role": "",
@@ -1406,6 +1460,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yonago",
     "word": "米子",
     "word_role": "",
@@ -1432,6 +1487,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hiroshima",
     "word": "広島",
     "word_role": "",
@@ -1458,6 +1514,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_takamatsu",
     "word": "高松",
     "word_role": "",
@@ -1484,6 +1541,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_tokushima",
     "word": "徳島",
     "word_role": "",
@@ -1510,6 +1568,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_matsuyama",
     "word": "松山",
     "word_role": "",
@@ -1536,6 +1595,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kitakyushu",
     "word": "北九州",
     "word_role": "",
@@ -1562,6 +1622,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_fukuoka",
     "word": "福岡",
     "word_role": "",
@@ -1588,6 +1649,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_saga",
     "word": "佐賀",
     "word_role": "",
@@ -1614,6 +1676,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_nagasaki",
     "word": "長崎",
     "word_role": "",
@@ -1640,6 +1703,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kumamoto",
     "word": "熊本",
     "word_role": "",
@@ -1666,6 +1730,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_oita",
     "word": "大分",
     "word_role": "",
@@ -1692,6 +1757,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_miyazaki",
     "word": "宮崎",
     "word_role": "",
@@ -1718,6 +1784,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kagoshima",
     "word": "鹿児島",
     "word_role": "",
@@ -1744,6 +1811,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_naha",
     "word": "那覇",
     "word_role": "",
@@ -1770,6 +1838,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_miyakojima",
     "word": "宮古島",
     "word_role": "",
@@ -1796,6 +1865,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ishigaki",
     "word": "石垣",
     "word_role": "",
@@ -1822,6 +1892,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_nishiguchi",
     "word": "西口",
     "word_role": "new",
@@ -1848,6 +1919,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_panya",
     "word": "パン屋",
     "word_role": "new",
@@ -1874,6 +1946,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_naka",
     "word": "中",
     "word_role": "new",
@@ -1900,6 +1973,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_eki",
     "word": "駅",
     "word_role": "new",
@@ -1926,6 +2000,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shinsatsushitsu",
     "word": "診察室",
     "word_role": "new",
@@ -1952,6 +2027,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_mae",
     "word": "前",
     "word_role": "new",
@@ -1978,6 +2054,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_otearai",
     "word": "お手洗い",
     "word_role": "new",
@@ -2004,6 +2081,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_byoin",
     "word": "病院",
     "word_role": "new",
@@ -2030,6 +2108,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_chairo",
     "word": "茶色",
     "word_role": "new",
@@ -2056,6 +2135,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_neko",
     "word": "猫",
     "word_role": "new",
@@ -2082,6 +2162,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_me",
     "word": "目",
     "word_role": "new",
@@ -2108,6 +2189,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_dobutsu",
     "word": "動物",
     "word_role": "new",
@@ -2134,6 +2216,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_saru",
     "word": "猿",
     "word_role": "new",
@@ -2160,6 +2243,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hana2",
     "word": "鼻",
     "word_role": "new",
@@ -2186,6 +2270,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_wataame",
     "word": "綿あめ",
     "word_role": "new",
@@ -2212,6 +2297,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shumatsu",
     "word": "週末",
     "word_role": "new",
@@ -2238,6 +2324,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_dobutsuen",
     "word": "動物園",
     "word_role": "new",
@@ -2264,6 +2351,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kyonen",
     "word": "去年",
     "word_role": "new",
@@ -2290,6 +2378,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_nihon",
     "word": "日本",
     "word_role": "new",
@@ -2316,6 +2405,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_sengetsu",
     "word": "先月",
     "word_role": "new",
@@ -2342,6 +2432,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_e",
     "word": "絵",
     "word_role": "new",
@@ -2368,6 +2459,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_bunka",
     "word": "文化",
     "word_role": "new",
@@ -2394,6 +2486,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kino",
     "word": "昨日",
     "word_role": "new",
@@ -2420,6 +2513,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_asakusa",
     "word": "浅草",
     "word_role": "new",
@@ -2446,6 +2540,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ichimanen",
     "word": "一万円",
     "word_role": "new",
@@ -2472,6 +2567,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_soto",
     "word": "外",
     "word_role": "new",
@@ -2498,6 +2594,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_tabemono",
     "word": "食べ物",
     "word_role": "new",
@@ -2524,6 +2621,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_haru2",
     "word": "春",
     "word_role": "new",
@@ -2550,6 +2648,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_sakura",
     "word": "桜",
     "word_role": "new",
@@ -2576,6 +2675,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shigatsu",
     "word": "四月",
     "word_role": "new",
@@ -2602,6 +2702,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_koen",
     "word": "公園",
     "word_role": "new",
@@ -2628,6 +2729,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_uenokoen",
     "word": "上野公園",
     "word_role": "new",
@@ -2654,6 +2756,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_heya",
     "word": "部屋",
     "word_role": "new",
@@ -2680,6 +2783,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yachin",
     "word": "家賃",
     "word_role": "new",
@@ -2706,6 +2810,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ie",
     "word": "家",
     "word_role": "new",
@@ -2732,6 +2837,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_tonari",
     "word": "隣",
     "word_role": "new",
@@ -2758,6 +2864,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hito",
     "word": "人",
     "word_role": "new",
@@ -2784,6 +2891,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_doryo",
     "word": "同僚",
     "word_role": "new",
@@ -2810,6 +2918,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kaisha",
     "word": "会社",
     "word_role": "new",
@@ -2836,6 +2945,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shokudo",
     "word": "食堂",
     "word_role": "new",
@@ -2862,6 +2972,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_uketsuke",
     "word": "受付",
     "word_role": "new",
@@ -2888,6 +2999,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yoyaku",
     "word": "予約",
     "word_role": "new",
@@ -2914,6 +3026,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hon",
     "word": "本",
     "word_role": "",
@@ -2940,6 +3053,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shichiji",
     "word": "七時",
     "word_role": "",
@@ -2966,6 +3080,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_rokuji",
     "word": "六時",
     "word_role": "",
@@ -2992,6 +3107,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_nanji",
     "word": "何時",
     "word_role": "",
@@ -3018,6 +3134,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_juichiji",
     "word": "十一時",
     "word_role": "",
@@ -3044,6 +3161,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_juji",
     "word": "十時",
     "word_role": "",
@@ -3070,6 +3188,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_doyoubi",
     "word": "土曜日",
     "word_role": "",
@@ -3096,6 +3215,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hi",
     "word": "日",
     "word_role": "",
@@ -3122,6 +3242,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yasumi",
     "word": "休み",
     "word_role": "",
@@ -3148,6 +3269,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hitotsu",
     "word": "一つ",
     "word_role": "",
@@ -3174,6 +3296,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_futatsu",
     "word": "二つ",
     "word_role": "",
@@ -3200,6 +3323,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_miru",
     "word": "見る",
     "word_role": "",
@@ -3226,6 +3350,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yomu",
     "word": "読む",
     "word_role": "",
@@ -3252,6 +3377,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_atarashii",
     "word": "新しい",
     "word_role": "",
@@ -3278,6 +3404,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_iu",
     "word": "言う",
     "word_role": "",
@@ -3304,6 +3431,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_watashi",
     "word": "私",
     "word_role": "",
@@ -3330,6 +3458,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_iku",
     "word": "行く",
     "word_role": "",
@@ -3356,6 +3485,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kuru",
     "word": "来る",
     "word_role": "",
@@ -3382,6 +3512,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kau",
     "word": "買う",
     "word_role": "",
@@ -3408,6 +3539,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_busterminal",
     "word": "バスターミナル",
     "word_role": "",
@@ -3434,6 +3566,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hamster",
     "word": "ハムスター",
     "word_role": "",
@@ -3460,6 +3593,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_bench",
     "word": "ベンチ",
     "word_role": "",
@@ -3486,6 +3620,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_restaurant2",
     "word": "レストラン",
     "word_role": "",
@@ -3512,6 +3647,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_monitor",
     "word": "モニター",
     "word_role": "",
@@ -3538,6 +3674,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_pasocon",
     "word": "パソコン",
     "word_role": "",
@@ -3564,6 +3701,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_keyboard",
     "word": "キーボード",
     "word_role": "",
@@ -3590,6 +3728,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_speaker",
     "word": "スピーカー",
     "word_role": "",
@@ -3616,6 +3755,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_cola",
     "word": "コーラ",
     "word_role": "",
@@ -3642,6 +3782,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_concert",
     "word": "コンサート",
     "word_role": "",
@@ -3668,6 +3809,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_apartment2",
     "word": "アパート",
     "word_role": "",
@@ -3694,6 +3836,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_bar",
     "word": "バー",
     "word_role": "",
@@ -3720,6 +3863,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_skill",
     "word": "スキル",
     "word_role": "",
@@ -3746,6 +3890,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_tooi",
     "word": "遠い",
     "word_role": "",
@@ -3772,6 +3917,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shiroi",
     "word": "白い",
     "word_role": "",
@@ -3798,6 +3944,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kawaii",
     "word": "可愛い",
     "word_role": "",
@@ -3824,6 +3971,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ookii",
     "word": "大きい",
     "word_role": "",
@@ -3850,6 +3998,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_nagai",
     "word": "長い",
     "word_role": "",
@@ -3876,6 +4025,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_oishii",
     "word": "美味しい",
     "word_role": "",
@@ -3902,6 +4052,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hoshii",
     "word": "欲しい",
     "word_role": "",
@@ -3928,6 +4079,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_atatakai",
     "word": "暖かい",
     "word_role": "",
@@ -3954,6 +4106,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_takai2",
     "word": "高い",
     "word_role": "",
@@ -3980,6 +4133,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hiroi",
     "word": "広い",
     "word_role": "",
@@ -4006,6 +4160,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_urusai",
     "word": "うるさい",
     "word_role": "",
@@ -4032,6 +4187,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_suki2",
     "word": "好き",
     "word_role": "",
@@ -4058,6 +4214,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yuumei",
     "word": "有名",
     "word_role": "",
@@ -4084,6 +4241,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_oshare",
     "word": "お洒落",
     "word_role": "",
@@ -4110,6 +4268,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kirei2",
     "word": "綺麗",
     "word_role": "",
@@ -4136,6 +4295,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_shinsetsu",
     "word": "親切",
     "word_role": "",
@@ -4162,6 +4322,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_iru",
     "word": "いる",
     "word_role": "",
@@ -4188,6 +4349,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_okureru",
     "word": "遅れる",
     "word_role": "",
@@ -4214,6 +4376,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_isogu",
     "word": "急ぐ",
     "word_role": "",
@@ -4240,6 +4403,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_au",
     "word": "会う",
     "word_role": "",
@@ -4266,6 +4430,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_aru",
     "word": "ある",
     "word_role": "",
@@ -4292,6 +4457,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_denwasuru",
     "word": "電話する",
     "word_role": "",
@@ -4318,6 +4484,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_suwaru",
     "word": "座る",
     "word_role": "",
@@ -4344,6 +4511,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ryokousuru",
     "word": "旅行する",
     "word_role": "",
@@ -4370,6 +4538,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_mitsukeru",
     "word": "見つける",
     "word_role": "",
@@ -4396,6 +4565,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hikaru",
     "word": "光る",
     "word_role": "",
@@ -4422,6 +4592,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_sagasu",
     "word": "探す",
     "word_role": "",
@@ -4448,6 +4619,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yasumu2",
     "word": "休む",
     "word_role": "",
@@ -4474,6 +4646,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_saku",
     "word": "咲く",
     "word_role": "",
@@ -4500,6 +4673,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_okoru",
     "word": "怒る",
     "word_role": "",
@@ -4526,6 +4700,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_suru",
     "word": "する",
     "word_role": "",
@@ -4552,6 +4727,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_sukoshi2",
     "word": "少し",
     "word_role": "",
@@ -4578,6 +4754,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_totemo",
     "word": "とても",
     "word_role": "",
@@ -4604,6 +4781,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_motto",
     "word": "もっと",
     "word_role": "",
@@ -4630,6 +4808,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_mata",
     "word": "また",
     "word_role": "",
@@ -4656,6 +4835,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_mousugu",
     "word": "もうすぐ",
     "word_role": "",
@@ -4682,6 +4862,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_itsumo",
     "word": "いつも",
     "word_role": "",
@@ -4708,6 +4889,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yoku",
     "word": "よく",
     "word_role": "",
@@ -4734,6 +4916,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_amari",
     "word": "あまり",
     "word_role": "",
@@ -4760,6 +4943,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_watashitachi",
     "word": "私たち",
     "word_role": "",
@@ -4786,6 +4970,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_doko",
     "word": "どこ",
     "word_role": "",
@@ -4812,6 +4997,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_ano",
     "word": "あの",
     "word_role": "",
@@ -4838,6 +5024,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_koko",
     "word": "ここ",
     "word_role": "",
@@ -4864,6 +5051,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kono",
     "word": "この",
     "word_role": "",
@@ -4890,6 +5078,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_donna",
     "word": "どんな",
     "word_role": "",
@@ -4916,6 +5105,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_dono",
     "word": "どの",
     "word_role": "",
@@ -4942,6 +5132,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_sono",
     "word": "その",
     "word_role": "",
@@ -4968,6 +5159,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hai",
     "word": "はい",
     "word_role": "",
@@ -4994,6 +5186,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_sumimasen",
     "word": "すみません",
     "word_role": "",
@@ -5020,6 +5213,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_kyou",
     "word": "今日",
     "word_role": "",
@@ -5046,6 +5240,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_sanji",
     "word": "三時",
     "word_role": "",
@@ -5072,6 +5267,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hiruyasumi",
     "word": "昼休み",
     "word_role": "",
@@ -5098,6 +5294,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_juuniji",
     "word": "十二時",
     "word_role": "",
@@ -5124,6 +5321,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_meeting",
     "word": "ミーティング",
     "word_role": "",
@@ -5150,6 +5348,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_orientation",
     "word": "オリエンテーション",
     "word_role": "",
@@ -5176,6 +5375,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_hajimemashite",
     "word": "はじめまして",
     "word_role": "",
@@ -5202,6 +5402,7 @@
     "character_line_ko": ""
   },
   {
+    "duo_unit": "",
     "id": "w_yoroshiku",
     "word": "よろしくおねがいします",
     "word_role": "",
@@ -5210,6 +5411,384 @@
     "kanji": "-",
     "debut_situation_id": "",
     "readingType": "",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "id": "w_uchi",
+    "word": "うち",
+    "word_role": "",
+    "reading": "うち",
+    "meaning": "집(자기 집)",
+    "kanji": "-",
+    "debut_situation_id": "",
+    "readingType": "",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "id": "w_yukkuri",
+    "word": "ゆっくり",
+    "word_role": "",
+    "reading": "ゆっくり",
+    "meaning": "천천히/느긋하게",
+    "kanji": "-",
+    "debut_situation_id": "",
+    "readingType": "",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "id": "w_futon",
+    "word": "布団",
+    "word_role": "",
+    "reading": "ふとん",
+    "meaning": "이불",
+    "kanji": "布,団",
+    "debut_situation_id": "",
+    "readingType": "special",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "id": "w_takusan",
+    "word": "たくさん",
+    "word_role": "",
+    "reading": "たくさん",
+    "meaning": "많이",
+    "kanji": "-",
+    "debut_situation_id": "",
+    "readingType": "",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "id": "w_neru",
+    "word": "寝る",
+    "word_role": "",
+    "reading": "ねる",
+    "meaning": "자다",
+    "kanji": "寝",
+    "debut_situation_id": "",
+    "readingType": "kun",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "id": "w_deru",
+    "word": "出る",
+    "word_role": "",
+    "reading": "でる",
+    "meaning": "나가다/나오다",
+    "kanji": "出",
+    "debut_situation_id": "",
+    "readingType": "kun",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "id": "w_tsukuru",
+    "word": "作る",
+    "word_role": "",
+    "reading": "つくる",
+    "meaning": "만들다",
+    "kanji": "作",
+    "debut_situation_id": "",
+    "readingType": "kun",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "id": "w_ike",
+    "word": "池",
+    "word_role": "",
+    "reading": "いけ",
+    "meaning": "연못",
+    "kanji": "池",
+    "debut_situation_id": "",
+    "readingType": "kun",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "id": "w_yakisoba",
+    "word": "焼きそば",
+    "word_role": "",
+    "reading": "やきそば",
+    "meaning": "야키소바",
+    "kanji": "焼",
+    "debut_situation_id": "",
+    "readingType": "mixed",
+    "reading_part_1": "やき",
+    "reading_part_1_type": "kun",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "id": "w_taxi",
+    "word": "タクシー",
+    "word_role": "",
+    "reading": "タクシー",
+    "meaning": "택시",
+    "kanji": "-",
+    "debut_situation_id": "",
+    "readingType": "katakana",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "id": "w_yatai",
+    "word": "屋台",
+    "word_role": "",
+    "reading": "やたい",
+    "meaning": "포장마차/노점",
+    "kanji": "屋,台",
+    "debut_situation_id": "",
+    "readingType": "mixed",
+    "reading_part_1": "や",
+    "reading_part_1_type": "kun",
+    "reading_part_2": "たい",
+    "reading_part_2_type": "on",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "id": "w_donut",
+    "word": "ドーナツ",
+    "word_role": "",
+    "reading": "ドーナツ",
+    "meaning": "도넛",
+    "kanji": "-",
+    "debut_situation_id": "",
+    "readingType": "katakana",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "id": "w_mou",
+    "word": "もう",
+    "word_role": "",
+    "reading": "もう",
+    "meaning": "더/또 (하나 더)",
+    "kanji": "-",
+    "debut_situation_id": "",
+    "readingType": "",
+    "reading_part_1": "",
+    "reading_part_1_type": "",
+    "reading_part_2": "",
+    "reading_part_2_type": "",
+    "reading_part_3": "",
+    "reading_part_3_type": "",
+    "reading_part_4": "",
+    "reading_part_4_type": "",
+    "learningPoint": "",
+    "jlpt": "",
+    "grade": "",
+    "tags": "",
+    "character_id": "",
+    "character_image": "",
+    "character_line_ja": "",
+    "character_line_ko": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "id": "w_icecream",
+    "word": "アイスクリーム",
+    "word_role": "",
+    "reading": "アイスクリーム",
+    "meaning": "아이스크림",
+    "kanji": "-",
+    "debut_situation_id": "",
+    "readingType": "katakana",
     "reading_part_1": "",
     "reading_part_1_type": "",
     "reading_part_2": "",

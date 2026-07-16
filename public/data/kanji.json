@@ -1,5 +1,6 @@
 [
   {
+    "duo_unit": "",
     "char": "水",
     "meaning_ko": "물",
     "korean_name": "물 수",
@@ -27,6 +28,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "茶",
     "meaning_ko": "차",
     "korean_name": "차 차/다",
@@ -54,6 +56,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "食",
     "meaning_ko": "먹다, 음식",
     "korean_name": "먹을/밥 식",
@@ -81,6 +84,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "飲",
     "meaning_ko": "마시다",
     "korean_name": "마실 음",
@@ -108,6 +112,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "物",
     "meaning_ko": "물건, 사물",
     "korean_name": "물건 물",
@@ -135,6 +140,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "店",
     "meaning_ko": "가게",
     "korean_name": "가게 점",
@@ -162,6 +168,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "牛",
     "meaning_ko": "소",
     "korean_name": "소 우",
@@ -189,6 +196,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "乳",
     "meaning_ko": "젖",
     "korean_name": "젖 유",
@@ -216,6 +224,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "緑",
     "meaning_ko": "초록",
     "korean_name": "초록 록",
@@ -243,6 +252,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "紅",
     "meaning_ko": "빨강",
     "korean_name": "붉을 홍",
@@ -270,6 +280,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "駅",
     "meaning_ko": "역",
     "korean_name": "역 역",
@@ -297,6 +308,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "口",
     "meaning_ko": "입, 사람, 통로",
     "korean_name": "입 구",
@@ -324,6 +336,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "出",
     "meaning_ko": "나가다",
     "korean_name": "날 출",
@@ -351,6 +364,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "入",
     "meaning_ko": "들어가다",
     "korean_name": "들 입",
@@ -378,6 +392,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "海",
     "meaning_ko": "바다",
     "korean_name": "바다 해",
@@ -405,6 +420,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "老",
     "meaning_ko": "늙다",
     "korean_name": "늙을 로",
@@ -432,6 +448,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "玉",
     "meaning_ko": "구슬, 알",
     "korean_name": "구슬 옥",
@@ -459,6 +476,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "子",
     "meaning_ko": "아이, 아들",
     "korean_name": "아들 자",
@@ -486,6 +504,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "道",
     "meaning_ko": "길",
     "korean_name": "길 도",
@@ -513,6 +532,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "天",
     "meaning_ko": "하늘",
     "korean_name": "하늘 천",
@@ -540,6 +560,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "気",
     "meaning_ko": "기운",
     "korean_name": "기운 기",
@@ -567,6 +588,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "青",
     "meaning_ko": "파랑",
     "korean_name": "푸를 청",
@@ -594,6 +616,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "色",
     "meaning_ko": "색",
     "korean_name": "색깔",
@@ -621,6 +644,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "赤",
     "meaning_ko": "빨강",
     "korean_name": "붉을 적",
@@ -648,6 +672,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "黄",
     "meaning_ko": "노랑",
     "korean_name": "누를 황",
@@ -675,6 +700,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "歩",
     "meaning_ko": "걷다",
     "korean_name": "걸을 보",
@@ -702,6 +728,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "車",
     "meaning_ko": "차",
     "korean_name": "수레 차",
@@ -729,6 +756,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "良",
     "meaning_ko": "좋다",
     "korean_name": "좋을 량",
@@ -756,6 +784,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "善",
     "meaning_ko": "선",
     "korean_name": "착할 선",
@@ -783,6 +812,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "一",
     "meaning_ko": "하나",
     "korean_name": "한 일",
@@ -810,6 +840,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "二",
     "meaning_ko": "둘",
     "korean_name": "두 이",
@@ -837,6 +868,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "三",
     "meaning_ko": "셋",
     "korean_name": "석 삼",
@@ -864,6 +896,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "四",
     "meaning_ko": "넷",
     "korean_name": "넉 사",
@@ -891,6 +924,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "五",
     "meaning_ko": "다섯",
     "korean_name": "다섯 오",
@@ -918,6 +952,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "六",
     "meaning_ko": "여섯",
     "korean_name": "여섯 육",
@@ -945,6 +980,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "七",
     "meaning_ko": "일곱",
     "korean_name": "일곱 칠",
@@ -972,6 +1008,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "八",
     "meaning_ko": "여덟",
     "korean_name": "여덟 팔",
@@ -999,6 +1036,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "九",
     "meaning_ko": "아홉",
     "korean_name": "아홉 구",
@@ -1026,6 +1064,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "十",
     "meaning_ko": "열",
     "korean_name": "열 십",
@@ -1053,6 +1092,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "百",
     "meaning_ko": "백",
     "korean_name": "백 백",
@@ -1080,6 +1120,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "千",
     "meaning_ko": "천",
     "korean_name": "일천 천",
@@ -1107,6 +1148,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "円",
     "meaning_ko": "둥글다",
     "korean_name": "둥글 원",
@@ -1134,6 +1176,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "計",
     "meaning_ko": "셈하다",
     "korean_name": "셈할 계",
@@ -1161,6 +1204,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "算",
     "meaning_ko": "셈하다",
     "korean_name": "셈할 산",
@@ -1188,6 +1232,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "合",
     "meaning_ko": "합하다",
     "korean_name": "합할 합",
@@ -1215,6 +1260,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "札",
     "meaning_ko": "패, 표",
     "korean_name": "편지 찰",
@@ -1242,6 +1288,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "幌",
     "meaning_ko": "휘장, 포장",
     "korean_name": "휘장 황",
@@ -1269,6 +1316,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "新",
     "meaning_ko": "새롭다",
     "korean_name": "새 신",
@@ -1296,6 +1344,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "歳",
     "meaning_ko": "해, 나이",
     "korean_name": "해 세",
@@ -1323,6 +1372,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "旭",
     "meaning_ko": "아침 해",
     "korean_name": "아침해 욱",
@@ -1350,6 +1400,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "川",
     "meaning_ko": "내, 강",
     "korean_name": "내 천",
@@ -1377,6 +1428,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "函",
     "meaning_ko": "상자, 함",
     "korean_name": "함 함",
@@ -1404,6 +1456,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "館",
     "meaning_ko": "건물, 객사",
     "korean_name": "집 관",
@@ -1431,6 +1484,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "帯",
     "meaning_ko": "띠",
     "korean_name": "띠 대",
@@ -1458,6 +1512,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "広",
     "meaning_ko": "넓다",
     "korean_name": "넓을 광",
@@ -1485,6 +1540,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "森",
     "meaning_ko": "숲",
     "korean_name": "수풀 삼",
@@ -1512,6 +1568,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "仙",
     "meaning_ko": "신선",
     "korean_name": "신선 선",
@@ -1539,6 +1596,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "台",
     "meaning_ko": "대, 받침",
     "korean_name": "대 대",
@@ -1566,6 +1624,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "成",
     "meaning_ko": "이루다",
     "korean_name": "이룰 성",
@@ -1593,6 +1652,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "田",
     "meaning_ko": "밭, 논",
     "korean_name": "밭 전",
@@ -1620,6 +1680,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "羽",
     "meaning_ko": "깃, 날개",
     "korean_name": "깃 우",
@@ -1647,6 +1708,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "東",
     "meaning_ko": "동쪽",
     "korean_name": "동녘 동",
@@ -1674,6 +1736,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "京",
     "meaning_ko": "서울, 수도",
     "korean_name": "서울 경",
@@ -1701,6 +1764,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "潟",
     "meaning_ko": "개펄, 석호",
     "korean_name": "개펄 석",
@@ -1728,6 +1792,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "小",
     "meaning_ko": "작다",
     "korean_name": "작을 소",
@@ -1755,6 +1820,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "松",
     "meaning_ko": "소나무",
     "korean_name": "소나무 송",
@@ -1782,6 +1848,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "静",
     "meaning_ko": "고요하다",
     "korean_name": "고요할 정",
@@ -1809,6 +1876,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "岡",
     "meaning_ko": "언덕",
     "korean_name": "언덕 강",
@@ -1836,6 +1904,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "名",
     "meaning_ko": "이름",
     "korean_name": "이름 명",
@@ -1863,6 +1932,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "古",
     "meaning_ko": "옛",
     "korean_name": "옛 고",
@@ -1890,6 +1960,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "屋",
     "meaning_ko": "집, 지붕",
     "korean_name": "집 옥",
@@ -1917,6 +1988,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "中",
     "meaning_ko": "가운데",
     "korean_name": "가운데 중",
@@ -1944,6 +2016,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "部",
     "meaning_ko": "부분, 떼",
     "korean_name": "떼 부",
@@ -1971,6 +2044,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "大",
     "meaning_ko": "크다",
     "korean_name": "큰 대",
@@ -1998,6 +2072,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "阪",
     "meaning_ko": "비탈, 언덕",
     "korean_name": "언덕 판",
@@ -2025,6 +2100,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "関",
     "meaning_ko": "빗장, 관문",
     "korean_name": "빗장 관",
@@ -2052,6 +2128,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "西",
     "meaning_ko": "서쪽",
     "korean_name": "서녘 서",
@@ -2079,6 +2156,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "神",
     "meaning_ko": "신",
     "korean_name": "귀신 신",
@@ -2106,6 +2184,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "戸",
     "meaning_ko": "문, 집",
     "korean_name": "지게 호",
@@ -2133,6 +2212,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "山",
     "meaning_ko": "산",
     "korean_name": "메 산",
@@ -2160,6 +2240,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "米",
     "meaning_ko": "쌀",
     "korean_name": "쌀 미",
@@ -2187,6 +2268,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "島",
     "meaning_ko": "섬",
     "korean_name": "섬 도",
@@ -2214,6 +2296,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "高",
     "meaning_ko": "높다",
     "korean_name": "높을 고",
@@ -2241,6 +2324,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "徳",
     "meaning_ko": "덕",
     "korean_name": "덕 덕",
@@ -2268,6 +2352,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "北",
     "meaning_ko": "북쪽",
     "korean_name": "북녘 북",
@@ -2295,6 +2380,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "州",
     "meaning_ko": "고을, 모래톱",
     "korean_name": "고을 주",
@@ -2322,6 +2408,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "福",
     "meaning_ko": "복",
     "korean_name": "복 복",
@@ -2349,6 +2436,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "佐",
     "meaning_ko": "돕다",
     "korean_name": "도울 좌",
@@ -2376,6 +2464,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "賀",
     "meaning_ko": "축하하다",
     "korean_name": "하례할 하",
@@ -2403,6 +2492,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "長",
     "meaning_ko": "길다, 어른",
     "korean_name": "길 장",
@@ -2430,6 +2520,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "崎",
     "meaning_ko": "갑, 곶",
     "korean_name": "험할 기",
@@ -2457,6 +2548,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "熊",
     "meaning_ko": "곰",
     "korean_name": "곰 웅",
@@ -2484,6 +2576,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "本",
     "meaning_ko": "근본, 책",
     "korean_name": "근본 본",
@@ -2511,6 +2604,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "分",
     "meaning_ko": "나누다",
     "korean_name": "나눌 분",
@@ -2538,6 +2632,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "宮",
     "meaning_ko": "궁궐",
     "korean_name": "집 궁",
@@ -2565,6 +2660,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "鹿",
     "meaning_ko": "사슴",
     "korean_name": "사슴 록",
@@ -2592,6 +2688,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "児",
     "meaning_ko": "아이",
     "korean_name": "아이 아",
@@ -2619,6 +2716,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "那",
     "meaning_ko": "어찌",
     "korean_name": "어찌 나",
@@ -2646,6 +2744,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "覇",
     "meaning_ko": "으뜸, 패권",
     "korean_name": "으뜸 패",
@@ -2673,6 +2772,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "石",
     "meaning_ko": "돌",
     "korean_name": "돌 석",
@@ -2700,6 +2800,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "垣",
     "meaning_ko": "담, 울타리",
     "korean_name": "담 원",
@@ -2727,6 +2828,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "遠",
     "meaning_ko": "멀다",
     "korean_name": "멀다 원",
@@ -2754,6 +2856,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "私",
     "meaning_ko": "나",
     "korean_name": "나 사",
@@ -2781,6 +2884,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "少",
     "meaning_ko": "적다",
     "korean_name": "적다 소",
@@ -2808,6 +2912,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "遅",
     "meaning_ko": "늦다",
     "korean_name": "늦다 지",
@@ -2835,6 +2940,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "急",
     "meaning_ko": "급하다",
     "korean_name": "급하다 급",
@@ -2862,6 +2968,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "会",
     "meaning_ko": "모이다",
     "korean_name": "모이다 회",
@@ -2889,6 +2996,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "診",
     "meaning_ko": "진찰하다",
     "korean_name": "진찰하다 진",
@@ -2916,6 +3024,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "察",
     "meaning_ko": "살피다",
     "korean_name": "살피다 찰",
@@ -2943,6 +3052,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "室",
     "meaning_ko": "집,방",
     "korean_name": "집,방 실",
@@ -2970,6 +3080,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "前",
     "meaning_ko": "앞",
     "korean_name": "앞 전",
@@ -2997,6 +3108,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "手",
     "meaning_ko": "손",
     "korean_name": "손 수",
@@ -3024,6 +3136,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "洗",
     "meaning_ko": "씻다",
     "korean_name": "씻다 세",
@@ -3051,6 +3164,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "病",
     "meaning_ko": "병",
     "korean_name": "병 병",
@@ -3078,6 +3192,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "院",
     "meaning_ko": "집,기관",
     "korean_name": "집,기관 원",
@@ -3105,6 +3220,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "電",
     "meaning_ko": "번개,전기",
     "korean_name": "번개,전기 전",
@@ -3132,6 +3248,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "話",
     "meaning_ko": "말씀",
     "korean_name": "말씀 화",
@@ -3159,6 +3276,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "白",
     "meaning_ko": "희다",
     "korean_name": "희다 백",
@@ -3186,6 +3304,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "可",
     "meaning_ko": "옳다",
     "korean_name": "옳다 가",
@@ -3213,6 +3332,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "愛",
     "meaning_ko": "사랑",
     "korean_name": "사랑 애",
@@ -3240,6 +3360,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "猫",
     "meaning_ko": "고양이",
     "korean_name": "고양이 묘",
@@ -3267,6 +3388,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "目",
     "meaning_ko": "눈",
     "korean_name": "눈 목",
@@ -3294,6 +3416,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "動",
     "meaning_ko": "움직이다",
     "korean_name": "움직이다 동",
@@ -3321,6 +3444,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "猿",
     "meaning_ko": "원숭이",
     "korean_name": "원숭이 원",
@@ -3348,6 +3472,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "鼻",
     "meaning_ko": "코",
     "korean_name": "코 비",
@@ -3375,6 +3500,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "綿",
     "meaning_ko": "솜,면",
     "korean_name": "솜,면 면",
@@ -3402,6 +3528,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "買",
     "meaning_ko": "사다",
     "korean_name": "사다 매",
@@ -3429,6 +3556,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "週",
     "meaning_ko": "주일",
     "korean_name": "주일 주",
@@ -3456,6 +3584,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "末",
     "meaning_ko": "끝",
     "korean_name": "끝 말",
@@ -3483,6 +3612,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "園",
     "meaning_ko": "동산,정원",
     "korean_name": "동산,정원 원",
@@ -3510,6 +3640,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "行",
     "meaning_ko": "다니다",
     "korean_name": "다니다 행",
@@ -3537,6 +3668,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "去",
     "meaning_ko": "가다,지나다",
     "korean_name": "가다,지나다 거",
@@ -3564,6 +3696,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "年",
     "meaning_ko": "해,나이",
     "korean_name": "해,나이 년",
@@ -3591,6 +3724,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "日",
     "meaning_ko": "날,해",
     "korean_name": "날,해 일",
@@ -3618,6 +3752,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "来",
     "meaning_ko": "오다",
     "korean_name": "오다 래",
@@ -3645,6 +3780,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "先",
     "meaning_ko": "먼저",
     "korean_name": "먼저 선",
@@ -3672,6 +3808,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "有",
     "meaning_ko": "있다",
     "korean_name": "있다 유",
@@ -3699,6 +3836,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "絵",
     "meaning_ko": "그림",
     "korean_name": "그림 회",
@@ -3726,6 +3864,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "見",
     "meaning_ko": "보다",
     "korean_name": "보다 견",
@@ -3753,6 +3892,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "文",
     "meaning_ko": "글월",
     "korean_name": "글월 문",
@@ -3780,6 +3920,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "化",
     "meaning_ko": "되다,변하다",
     "korean_name": "되다,변하다 화",
@@ -3807,6 +3948,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "旅",
     "meaning_ko": "나그네,여행",
     "korean_name": "나그네,여행 려",
@@ -3834,6 +3976,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "昨",
     "meaning_ko": "어제,지난",
     "korean_name": "어제,지난 작",
@@ -3861,6 +4004,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "浅",
     "meaning_ko": "얕다",
     "korean_name": "얕다 천",
@@ -3888,6 +4032,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "草",
     "meaning_ko": "풀",
     "korean_name": "풀 초",
@@ -3915,6 +4060,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "美",
     "meaning_ko": "아름답다",
     "korean_name": "아름답다 미",
@@ -3942,6 +4088,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "味",
     "meaning_ko": "맛",
     "korean_name": "맛 미",
@@ -3969,6 +4116,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "欲",
     "meaning_ko": "하고자하다,욕심",
     "korean_name": "하고자하다,욕심 욕",
@@ -3996,6 +4144,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "光",
     "meaning_ko": "빛",
     "korean_name": "빛 광",
@@ -4023,6 +4172,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "万",
     "meaning_ko": "일만",
     "korean_name": "일만 만",
@@ -4050,6 +4200,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "洒",
     "meaning_ko": "물뿌리다(お洒落)",
     "korean_name": "물뿌리다(お洒落) 세",
@@ -4077,6 +4228,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "落",
     "meaning_ko": "떨어지다",
     "korean_name": "떨어지다 락",
@@ -4104,6 +4256,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "外",
     "meaning_ko": "바깥",
     "korean_name": "바깥 외",
@@ -4131,6 +4284,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "何",
     "meaning_ko": "어찌,무엇",
     "korean_name": "어찌,무엇 하",
@@ -4158,6 +4312,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "春",
     "meaning_ko": "봄",
     "korean_name": "봄 춘",
@@ -4185,6 +4340,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "桜",
     "meaning_ko": "앵두(벚꽃)",
     "korean_name": "앵두(벚꽃) 앵",
@@ -4212,6 +4368,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "月",
     "meaning_ko": "달",
     "korean_name": "달 월",
@@ -4239,6 +4396,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "暖",
     "meaning_ko": "따뜻하다",
     "korean_name": "따뜻하다 난",
@@ -4266,6 +4424,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "公",
     "meaning_ko": "공평하다,공적인",
     "korean_name": "공평하다,공적인 공",
@@ -4293,6 +4452,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "咲",
     "meaning_ko": "피어나다",
     "korean_name": "피어나다 소",
@@ -4320,6 +4480,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "綺",
     "meaning_ko": "비단",
     "korean_name": "비단 기",
@@ -4347,6 +4508,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "麗",
     "meaning_ko": "곱다,아름답다",
     "korean_name": "곱다,아름답다 려",
@@ -4374,6 +4536,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "上",
     "meaning_ko": "위",
     "korean_name": "위 상",
@@ -4401,6 +4564,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "野",
     "meaning_ko": "들",
     "korean_name": "들 야",
@@ -4428,6 +4592,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "家",
     "meaning_ko": "집",
     "korean_name": "집 가",
@@ -4455,6 +4620,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "賃",
     "meaning_ko": "품삯",
     "korean_name": "품삯 임",
@@ -4482,6 +4648,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "隣",
     "meaning_ko": "이웃",
     "korean_name": "이웃 린",
@@ -4509,6 +4676,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "人",
     "meaning_ko": "사람",
     "korean_name": "사람 인",
@@ -4536,6 +4704,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "同",
     "meaning_ko": "한가지,같다",
     "korean_name": "한가지,같다 동",
@@ -4563,6 +4732,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "僚",
     "meaning_ko": "동료",
     "korean_name": "동료 료",
@@ -4590,6 +4760,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "社",
     "meaning_ko": "모이다,회사",
     "korean_name": "모이다,회사 사",
@@ -4617,6 +4788,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "堂",
     "meaning_ko": "집,사당",
     "korean_name": "집,사당 당",
@@ -4644,6 +4816,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "親",
     "meaning_ko": "친하다,어버이",
     "korean_name": "친하다,어버이 친",
@@ -4671,6 +4844,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "切",
     "meaning_ko": "끊다",
     "korean_name": "끊다 절",
@@ -4698,6 +4872,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "受",
     "meaning_ko": "받다",
     "korean_name": "받을 수",
@@ -4725,6 +4900,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "付",
     "meaning_ko": "붙이다",
     "korean_name": "붙일 부",
@@ -4752,6 +4928,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "予",
     "meaning_ko": "미리",
     "korean_name": "미리 여",
@@ -4779,6 +4956,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "約",
     "meaning_ko": "약속",
     "korean_name": "약속할 약",
@@ -4806,6 +4984,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "好",
     "meaning_ko": "좋아하다",
     "korean_name": "좋을 호",
@@ -4833,6 +5012,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "座",
     "meaning_ko": "앉다",
     "korean_name": "앉을 좌",
@@ -4860,6 +5040,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "探",
     "meaning_ko": "찾다",
     "korean_name": "찾을 탐",
@@ -4887,6 +5068,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "休",
     "meaning_ko": "쉬다",
     "korean_name": "쉴 휴",
@@ -4914,6 +5096,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "怒",
     "meaning_ko": "화내다",
     "korean_name": "성낼 노",
@@ -4941,6 +5124,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "土",
     "meaning_ko": "흙",
     "korean_name": "흙 토",
@@ -4968,6 +5152,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "時",
     "meaning_ko": "때",
     "korean_name": "때 시",
@@ -4995,6 +5180,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "曜",
     "meaning_ko": "빛나다",
     "korean_name": "빛나다 요",
@@ -5022,6 +5208,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "言",
     "meaning_ko": "말씀",
     "korean_name": "말씀 언",
@@ -5049,6 +5236,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "読",
     "meaning_ko": "읽다",
     "korean_name": "읽다 독",
@@ -5076,6 +5264,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "今",
     "meaning_ko": "이제",
     "korean_name": "이제 금",
@@ -5103,6 +5292,7 @@
     "4열": ""
   },
   {
+    "duo_unit": "",
     "char": "昼",
     "meaning_ko": "낮",
     "korean_name": "낮 주",
@@ -5114,6 +5304,174 @@
     "onyomi": "ちゅう",
     "jlpt": "N3",
     "grade": "小2",
+    "tags": "",
+    "connected_word_ids": "",
+    "character_image": "",
+    "character_id": "",
+    "character_line_ja_1": "",
+    "character_line_ja_2": "",
+    "19열": "",
+    "20열": "",
+    "21열": "",
+    "22열": "",
+    "1열": "",
+    "2열": "",
+    "3열": "",
+    "4열": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "char": "布",
+    "meaning_ko": "천/베",
+    "korean_name": "베 포",
+    "debut_situation_id": "",
+    "radical": "巾",
+    "structure": "ナ(손 모양) + 巾(수건 건) - 손으로 천을 펼쳐 넌 모습에서 유래",
+    "note": "",
+    "kunyomi": "ぬの",
+    "onyomi": "ふ",
+    "jlpt": "",
+    "grade": "小5",
+    "tags": "",
+    "connected_word_ids": "",
+    "character_image": "",
+    "character_id": "",
+    "character_line_ja_1": "",
+    "character_line_ja_2": "",
+    "19열": "",
+    "20열": "",
+    "21열": "",
+    "22열": "",
+    "1열": "",
+    "2열": "",
+    "3열": "",
+    "4열": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "char": "団",
+    "meaning_ko": "모임/단체",
+    "korean_name": "둥글 단",
+    "debut_situation_id": "",
+    "radical": "囗",
+    "structure": "囗(에워쌀 위) + 寸(마디 촌) - 둘러싸서 모인 단체를 뜻함",
+    "note": "일본에서는 団(신자체)로 쓰지만, 한국 한자는 團(정자)이다.",
+    "kunyomi": "",
+    "onyomi": "だん, とん",
+    "jlpt": "",
+    "grade": "小5",
+    "tags": "",
+    "connected_word_ids": "",
+    "character_image": "",
+    "character_id": "",
+    "character_line_ja_1": "",
+    "character_line_ja_2": "",
+    "19열": "",
+    "20열": "",
+    "21열": "",
+    "22열": "",
+    "1열": "",
+    "2열": "",
+    "3열": "",
+    "4열": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "char": "寝",
+    "meaning_ko": "자다",
+    "korean_name": "잘 침",
+    "debut_situation_id": "",
+    "radical": "宀",
+    "structure": "宀(집 면) + 爿(평상 장) - 집안 침상에 눕는 모습에서 유래",
+    "note": "일본에서는 寝(신자체)로 쓰지만, 한국 한자는 寢(정자)이다.",
+    "kunyomi": "ねる",
+    "onyomi": "しん",
+    "jlpt": "",
+    "grade": "중・고(상용)",
+    "tags": "",
+    "connected_word_ids": "",
+    "character_image": "",
+    "character_id": "",
+    "character_line_ja_1": "",
+    "character_line_ja_2": "",
+    "19열": "",
+    "20열": "",
+    "21열": "",
+    "22열": "",
+    "1열": "",
+    "2열": "",
+    "3열": "",
+    "4열": ""
+  },
+  {
+    "duo_unit": "duo_3_11_휴식일 갖기",
+    "char": "作",
+    "meaning_ko": "만들다",
+    "korean_name": "지을 작",
+    "debut_situation_id": "",
+    "radical": "人",
+    "structure": "亻(사람 인) + 乍(잠깐 사, 발음) - 사람이 무언가를 짓는다는 뜻",
+    "note": "",
+    "kunyomi": "つくる",
+    "onyomi": "さく, さ",
+    "jlpt": "",
+    "grade": "小2",
+    "tags": "",
+    "connected_word_ids": "",
+    "character_image": "",
+    "character_id": "",
+    "character_line_ja_1": "",
+    "character_line_ja_2": "",
+    "19열": "",
+    "20열": "",
+    "21열": "",
+    "22열": "",
+    "1열": "",
+    "2열": "",
+    "3열": "",
+    "4열": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "char": "池",
+    "meaning_ko": "연못",
+    "korean_name": "못 지",
+    "debut_situation_id": "",
+    "radical": "水",
+    "structure": "氵(물 수) + 也(어조사 야, 발음) - 물이 고인 곳을 나타냄",
+    "note": "",
+    "kunyomi": "いけ",
+    "onyomi": "ち",
+    "jlpt": "",
+    "grade": "小2",
+    "tags": "",
+    "connected_word_ids": "",
+    "character_image": "",
+    "character_id": "",
+    "character_line_ja_1": "",
+    "character_line_ja_2": "",
+    "19열": "",
+    "20열": "",
+    "21열": "",
+    "22열": "",
+    "1열": "",
+    "2열": "",
+    "3열": "",
+    "4열": ""
+  },
+  {
+    "duo_unit": "duo_3_12_벚꽃 구경 계획하고 가기",
+    "char": "焼",
+    "meaning_ko": "굽다/타다",
+    "korean_name": "사를 소",
+    "debut_situation_id": "",
+    "radical": "火",
+    "structure": "火(불 화) + 尭(높을 요, 발음이 변형) - 불로 굽거나 태운다는 뜻",
+    "note": "일본에서는 焼(신자체)로 쓰지만, 한국 한자는 燒(정자)이다.",
+    "kunyomi": "やく",
+    "onyomi": "しょう",
+    "jlpt": "",
+    "grade": "小4",
     "tags": "",
     "connected_word_ids": "",
     "character_image": "",
